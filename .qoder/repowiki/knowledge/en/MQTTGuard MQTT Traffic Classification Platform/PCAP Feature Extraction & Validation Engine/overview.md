@@ -1,0 +1,1 @@
+Extracts the exact 33 TCP/MQTT features from PCAP/PCAPNG files via TShark and validates them against the trained Random Forest model's preprocessing pipeline.

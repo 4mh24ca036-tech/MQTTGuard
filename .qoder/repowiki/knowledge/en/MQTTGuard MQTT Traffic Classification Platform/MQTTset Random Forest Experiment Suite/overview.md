@@ -1,0 +1,1 @@
+Orchestrates the published MQTTset RF baseline replication and controlled class-weighted comparison experiments, with feature/probe scripts under experiments/ and frozen artifacts under models/.

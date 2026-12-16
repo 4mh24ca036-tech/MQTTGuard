@@ -1,0 +1,6 @@
+- Each completed run ships a byte-identical copy of `preprocessing.py` and `train_rf.py` into its own result directory, making runs independently reproducible without referencing the source tree.
+- All randomness is pinned through the module-level constant `SEED = 7`, reused for shuffling, train/test splitting, and the RandomForest constructor.
+- Input integrity is enforced by recording per-source sha256, file size, and mtime in `dataset_manifest.json` and re-checking them after training; any change raises `RuntimeError`.
+- Large numeric arrays are streamed to disk via `np.memmap` (`encoded_features.tmp`) and flushed before training, with explicit `gc.collect()` calls after releasing intermediate frames.
+- Artifacts are written as JSON/CSV/PNG/NPZ alongside a human-readable `RESULTS.md` table comparing this run against the paper targets stored in the `PAPER` dict.
+- The `FrozenCategoryEncoder` rejects unknown categories at transform time, raising a `ValueError` listing unseen values rather than silently mapping them.

@@ -1,0 +1,998 @@
+{
+  "contract_id": "mqttguard.experimental_feature_contract",
+  "schema_version": "1.0.0-draft",
+  "status": "draft_requires_approval",
+  "prediction_unit": {
+    "name": "reconstructed_mqtt_pdu",
+    "definition": "One complete MQTT protocol data unit/message reconstructed from a TCP byte stream.",
+    "not_a_prediction_unit": [
+      "TCP frame",
+      "TCP segment",
+      "whole capture",
+      "whole MQTT connection"
+    ],
+    "message_identity": "A unique PDU within one capture and TCP stream, with contributing frame references recorded in provenance.",
+    "unresolved": [
+      "How partially captured or incomplete MQTT PDUs are represented for monitoring: TBD.",
+      "Whether a PDU is emitted before or only after complete reassembly: TBD; default contract expectation is only after complete PDU reconstruction."
+    ]
+  },
+  "compatibility_schema": {
+    "schema_id": "mqttset_baseline_33",
+    "schema_version": "frozen-reference",
+    "purpose": "Reference-only schema preserving the baseline feature names and order. It does not define or authorize changes to the saved model.",
+    "feature_names_in_order": [
+      "tcp.flags",
+      "tcp.time_delta",
+      "tcp.len",
+      "mqtt.conack.flags",
+      "mqtt.conack.flags.reserved",
+      "mqtt.conack.flags.sp",
+      "mqtt.conack.val",
+      "mqtt.conflag.cleansess",
+      "mqtt.conflag.passwd",
+      "mqtt.conflag.qos",
+      "mqtt.conflag.reserved",
+      "mqtt.conflag.retain",
+      "mqtt.conflag.uname",
+      "mqtt.conflag.willflag",
+      "mqtt.conflags",
+      "mqtt.dupflag",
+      "mqtt.hdrflags",
+      "mqtt.kalive",
+      "mqtt.len",
+      "mqtt.msg",
+      "mqtt.msgid",
+      "mqtt.msgtype",
+      "mqtt.proto_len",
+      "mqtt.protoname",
+      "mqtt.qos",
+      "mqtt.retain",
+      "mqtt.sub.qos",
+      "mqtt.suback.qos",
+      "mqtt.ver",
+      "mqtt.willmsg",
+      "mqtt.willmsg_len",
+      "mqtt.willtopic",
+      "mqtt.willtopic_len"
+    ],
+    "source_dtype_qualification": "source_training_dtype reflects the Phase 3A manifest after fillna(0) and before category encoding; it is not guaranteed to be the raw PCAP/TShark type.",
+    "field_definitions": [
+      {"name":"tcp.flags","source_training_dtype":"object","raw_type":"TBD: TShark TCP flags field type/export representation","unit":"bit mask; raw exporter representation TBD","valid_domain":"TBD: protocol-defined TCP flag mask; malformed values are invalid, not zero","applies_when":"TCP header is decoded; TCP transport association for MQTT PDU is recorded"},
+      {"name":"tcp.time_delta","source_training_dtype":"float64","raw_type":"finite numeric duration","unit":"seconds; confirm TShark field semantics/version","valid_domain":"finite nonnegative duration when prior frame in same TCP stream is known; range TBD","applies_when":"TCP frame context exists; first-frame and reassembly attribution TBD"},
+      {"name":"tcp.len","source_training_dtype":"int64","raw_type":"integer","unit":"bytes","valid_domain":"nonnegative integer; maximum and TShark semantics TBD","applies_when":"TCP header is decoded"},
+      {"name":"mqtt.conack.flags","source_training_dtype":"object","raw_type":"TBD: TShark mask type/export representation","unit":"bit mask","valid_domain":"TBD: MQTT-version-specific CONNACK flags mask","applies_when":"CONNACK only"},
+      {"name":"mqtt.conack.flags.reserved","source_training_dtype":"float64","raw_type":"Boolean or integer bit value; exact TShark type TBD","unit":"dimensionless bit","valid_domain":"0 or 1 when decoded; reserved-bit validity policy TBD","applies_when":"CONNACK only"},
+      {"name":"mqtt.conack.flags.sp","source_training_dtype":"float64","raw_type":"Boolean or integer bit value; exact TShark type TBD","unit":"dimensionless bit","valid_domain":"0 or 1 when decoded; MQTT-version semantics TBD","applies_when":"CONNACK only"},
+      {"name":"mqtt.conack.val","source_training_dtype":"float64","raw_type":"integer protocol code","unit":"dimensionless code","valid_domain":"TBD: valid result/reason codes by MQTT version","applies_when":"CONNACK only"},
+      {"name":"mqtt.conflag.cleansess","source_training_dtype":"float64","raw_type":"Boolean or integer bit value","unit":"dimensionless bit","valid_domain":"0 or 1; version-specific meaning TBD","applies_when":"CONNECT only"},
+      {"name":"mqtt.conflag.passwd","source_training_dtype":"float64","raw_type":"Boolean or integer bit value","unit":"dimensionless bit","valid_domain":"0 or 1; credential contents are excluded","applies_when":"CONNECT only"},
+      {"name":"mqtt.conflag.qos","source_training_dtype":"float64","raw_type":"integer protocol code","unit":"dimensionless code","valid_domain":"TBD: allowed Will QoS values and relation to willflag","applies_when":"CONNECT; conditional on Will semantics"},
+      {"name":"mqtt.conflag.reserved","source_training_dtype":"float64","raw_type":"Boolean or integer bit value","unit":"dimensionless bit","valid_domain":"TBD: protocol-valid reserved-bit value; invalid values remain identifiable","applies_when":"CONNECT only"},
+      {"name":"mqtt.conflag.retain","source_training_dtype":"float64","raw_type":"Boolean or integer bit value","unit":"dimensionless bit","valid_domain":"0 or 1 when applicable; relation to willflag TBD","applies_when":"CONNECT; conditional on Will semantics"},
+      {"name":"mqtt.conflag.uname","source_training_dtype":"float64","raw_type":"Boolean or integer bit value","unit":"dimensionless bit","valid_domain":"0 or 1; username contents are excluded","applies_when":"CONNECT only"},
+      {"name":"mqtt.conflag.willflag","source_training_dtype":"float64","raw_type":"Boolean or integer bit value","unit":"dimensionless bit","valid_domain":"0 or 1 when decoded","applies_when":"CONNECT only"},
+      {"name":"mqtt.conflags","source_training_dtype":"object","raw_type":"TBD: TShark mask type/export representation","unit":"bit mask","valid_domain":"TBD: MQTT-version-specific CONNECT flags mask","applies_when":"CONNECT only"},
+      {"name":"mqtt.dupflag","source_training_dtype":"float64","raw_type":"Boolean or integer bit value","unit":"dimensionless bit","valid_domain":"0 or 1 where defined; packet/version applicability TBD","applies_when":"Packet-dependent; do not infer applicability from a blank cell"},
+      {"name":"mqtt.hdrflags","source_training_dtype":"object","raw_type":"TBD: TShark mask type/export representation","unit":"bit mask","valid_domain":"TBD: valid fixed-header flags depend on MQTT packet type/version","applies_when":"Decoded MQTT control packet"},
+      {"name":"mqtt.kalive","source_training_dtype":"float64","raw_type":"integer","unit":"seconds; confirm exporter semantics","valid_domain":"TBD: MQTT-version-specific allowed interval","applies_when":"CONNECT only"},
+      {"name":"mqtt.len","source_training_dtype":"float64","raw_type":"integer","unit":"bytes of MQTT Remaining Length; confirm TShark semantics","valid_domain":"TBD: MQTT Remaining Length domain and dissector limits","applies_when":"Decoded MQTT control packet"},
+      {"name":"mqtt.msg","source_training_dtype":"object in payload-bearing sources; float64 in slowite after fill","raw_type":"TBD: decoded bytes or exporter-rendered text; historical encoding unknown","unit":"bytes after canonical decoding; representation TBD","valid_domain":"Any captured payload bytes subject to size limits; raw content excluded from experimental output","applies_when":"PUBLISH payload primarily; exact version/dissector applicability TBD"},
+      {"name":"mqtt.msgid","source_training_dtype":"float64","raw_type":"integer protocol identifier","unit":"dimensionless identifier","valid_domain":"TBD: MQTT-version-specific identifier range and packet rules","applies_when":"Packet/QoS-dependent; exact applicability TBD"},
+      {"name":"mqtt.msgtype","source_training_dtype":"float64","raw_type":"integer protocol code","unit":"dimensionless code","valid_domain":"TBD: MQTT control packet types supported by pinned decoder","applies_when":"Every decoded MQTT control packet"},
+      {"name":"mqtt.proto_len","source_training_dtype":"float64","raw_type":"integer","unit":"bytes","valid_domain":"TBD: MQTT protocol-name length domain","applies_when":"CONNECT only"},
+      {"name":"mqtt.protoname","source_training_dtype":"object","raw_type":"decoded text/category; exact TShark encoding TBD","unit":"not applicable","valid_domain":"Protocol-defined name; unknown names retained as unknown categories, never aliased","applies_when":"CONNECT only"},
+      {"name":"mqtt.qos","source_training_dtype":"float64","raw_type":"integer protocol code","unit":"dimensionless code","valid_domain":"TBD: valid QoS values for applicable packet/version","applies_when":"Packet-dependent; exact applicability TBD"},
+      {"name":"mqtt.retain","source_training_dtype":"float64","raw_type":"Boolean or integer bit value","unit":"dimensionless bit","valid_domain":"0 or 1 where defined; exact applicability TBD","applies_when":"Packet-dependent; do not equate absence with false"},
+      {"name":"mqtt.sub.qos","source_training_dtype":"float64","raw_type":"integer protocol code; repeated-field behavior TBD","unit":"dimensionless code","valid_domain":"TBD: requested QoS values","applies_when":"SUBSCRIBE; multiple filters/cardinality TBD"},
+      {"name":"mqtt.suback.qos","source_training_dtype":"float64","raw_type":"integer protocol code; repeated-field behavior TBD","unit":"dimensionless code","valid_domain":"TBD: SUBACK grant/reason values by MQTT version","applies_when":"SUBACK; multiple entries/cardinality TBD"},
+      {"name":"mqtt.ver","source_training_dtype":"float64","raw_type":"integer protocol code","unit":"dimensionless code","valid_domain":"TBD: versions recognized by pinned decoder","applies_when":"CONNECT only"},
+      {"name":"mqtt.willmsg","source_training_dtype":"float64 after fill; no non-null values in the source files inspected","raw_type":"TBD: decoded payload bytes","unit":"bytes","valid_domain":"Any bounded payload bytes; raw content excluded from experimental output","applies_when":"CONNECT with Will present; applicability and decoding rules TBD"},
+      {"name":"mqtt.willmsg_len","source_training_dtype":"float64 after fill; no non-null values in the source files inspected","raw_type":"integer","unit":"bytes","valid_domain":"Nonnegative integer; maximum TBD","applies_when":"CONNECT with Will present"},
+      {"name":"mqtt.willtopic","source_training_dtype":"float64 after fill; no non-null values in the source files inspected","raw_type":"decoded text/category; exact encoding TBD","unit":"not applicable","valid_domain":"TBD: MQTT topic-name validity; raw topic excluded pending privacy approval","applies_when":"CONNECT with Will present"},
+      {"name":"mqtt.willtopic_len","source_training_dtype":"float64 after fill; no non-null values in the source files inspected","raw_type":"integer","unit":"bytes","valid_domain":"Nonnegative integer; maximum TBD","applies_when":"CONNECT with Will present"}
+    ]
+  },
+  "experimental_schema": {
+    "schema_id": "mqttguard_experimental_v1",
+    "schema_version": "1.0.0-draft",
+    "purpose": "Separate, privacy-conscious candidate representation for future experiments. It is not the baseline input schema and is not yet approved for training or deployment.",
+    "record_key": ["capture_id", "tcp_stream_id", "mqtt_message_index"],
+    "includes_raw_mqtt_payload": false,
+    "features": [
+      {"name":"tcp_flag_mask","source":["tcp.flags"],"type":"integer","unit":"bit mask","valid_domain":"TBD: validated TCP flag mask","missingness":"Six-state field status required","decision":"Candidate; bit definitions and mask policy TBD"},
+      {"name":"tcp_flag_bits","source":["tcp.flags"],"type":"Boolean vector","unit":"dimensionless","valid_domain":"One Boolean per protocol-defined flag; exact vector TBD","missingness":"Six-state source status propagated","decision":"Candidate derived feature; bit mapping requires approval"},
+      {"name":"tcp_time_delta_seconds","source":["tcp.time_delta"],"type":"finite number","unit":"seconds","valid_domain":"Nonnegative finite value where stream timing is known; range TBD","missingness":"No prior stream frame is not zero; six-state status required","decision":"Keep unrounded candidate; timestamp precision and frame-to-PDU attribution TBD"},
+      {"name":"tcp_time_delta_transform_candidate","source":["tcp.time_delta"],"type":"finite number","unit":"dimensionless after fitted scaling; exact unit TBD","valid_domain":"Finite output for valid finite input; exact transform, scaling, and domain TBD","missingness":"Transform valid values only; propagate source state; missingness propagation rules apply","decision":"Ablation candidate; exact mathematical transformation formula is unresolved (TBD); fit parameters on training groups only"},
+      {"name":"tcp_timing_causal_window_statistics","source":["tcp.time_delta"],"type":"numeric vector","unit":"seconds and/or events per time unit; each statistic TBD","valid_domain":"Finite values after defined warm-up; exact window and statistics TBD","missingness":"Per-stream warm-up/reset state required","decision":"Candidate; no future packets and no cross-stream state"},
+      {"name":"tcp_segment_payload_length_bytes","source":["tcp.len"],"type":"integer","unit":"bytes","valid_domain":"Nonnegative integer; maximum TBD","missingness":"Valid zero distinct from missing; distinguishes TCP segment payload length from MQTT application payload length"},
+      {"name":"mqtt_conack_flags_mask","source":["mqtt.conack.flags"],"type":"integer","unit":"bit mask","valid_domain":"TBD: valid CONNACK mask by protocol version","missingness":"Not applicable outside CONNACK; six-state status required"},
+      {"name":"mqtt_conack_flag_bits","source":["mqtt.conack.flags.reserved","mqtt.conack.flags.sp"],"type":"Boolean vector","unit":"dimensionless","valid_domain":"Boolean values only when decoded","missingness":"Not applicable outside CONNACK; valid false differs from missing"},
+      {"name":"mqtt_conack_result_code","source":["mqtt.conack.val"],"type":"category","unit":"not applicable","valid_domain":"TBD: valid result/reason codes by protocol version","missingness":"Not applicable outside CONNACK"},
+      {"name":"mqtt_connect_flags","source":["mqtt.conflag.cleansess","mqtt.conflag.passwd","mqtt.conflag.qos","mqtt.conflag.reserved","mqtt.conflag.retain","mqtt.conflag.uname","mqtt.conflag.willflag","mqtt.conflags"],"type":"Boolean vector plus optional integer mask","unit":"dimensionless bits","valid_domain":"Protocol-defined CONNECT flags; exact bit mapping and consistency rules TBD","missingness":"Not applicable outside CONNECT; Will fields conditional"},
+      {"name":"mqtt_fixed_header_flags","source":["mqtt.hdrflags","mqtt.dupflag"],"type":"integer mask plus packet-aware Boolean fields","unit":"dimensionless bits","valid_domain":"TBD by MQTT control packet type and protocol version","missingness":"Not applicable without decoded MQTT PDU; decoder failure distinguished"},
+      {"name":"mqtt_keep_alive_seconds","source":["mqtt.kalive"],"type":"integer","unit":"seconds","valid_domain":"TBD: protocol/version limits","missingness":"Not applicable outside CONNECT"},
+      {"name":"mqtt_remaining_length_bytes","source":["mqtt.len"],"type":"integer","unit":"bytes","valid_domain":"Nonnegative integer within decoder/protocol limit; exact cap TBD","missingness":"Complete decoded PDU required"},
+      {"name":"mqtt_payload_length_bytes","source":["mqtt.msg"],"type":"integer","unit":"bytes","valid_domain":"Nonnegative integer; maximum captured/processed size TBD","missingness":"Valid empty PUBLISH payload is length zero; not-applicable and decode failure distinct"},
+      {"name":"mqtt_payload_printable_ratio","source":["mqtt.msg"],"type":"finite number","unit":"ratio","valid_domain":"[0,1] for non-empty decoded payload; empty payload behavior TBD","missingness":"Requires complete payload bytes; encrypted/unavailable is not zero"},
+      {"name":"mqtt_payload_byte_diversity","source":["mqtt.msg"],"type":"integer or finite number","unit":"distinct byte values or proportion; representation TBD","valid_domain":"Distinct byte count 0..256 or proportion 0..1; final form TBD","missingness":"Requires complete payload bytes"},
+      {"name":"mqtt_payload_byte_entropy","source":["mqtt.msg"],"type":"finite number","unit":"bits per byte","valid_domain":"TBD: formula/base; theoretical 0..8 for byte Shannon entropy","missingness":"Empty payload behavior TBD; short-message limitations retained"},
+      {"name":"mqtt_payload_text_binary_indicators","source":["mqtt.msg"],"type":"Boolean vector","unit":"dimensionless","valid_domain":"Exact UTF-8/control-byte indicators TBD; do not imply threat classification","missingness":"Decode failure differs from binary classification"},
+      {"name":"mqtt_packet_identifier","source":["mqtt.msgid"],"type":"integer or transaction-derived feature","unit":"dimensionless protocol identifier","valid_domain":"TBD by MQTT version and packet type","missingness":"Packet/QoS-specific; raw identifier inclusion requires leakage review"},
+      {"name":"mqtt_packet_type","source":["mqtt.msgtype"],"type":"category","unit":"not applicable","valid_domain":"TBD: supported MQTT control packet codes","missingness":"Unknown/non-MQTT/decode failure distinct from valid code"},
+      {"name":"mqtt_protocol_name","source":["mqtt.protoname"],"type":"category","unit":"not applicable","valid_domain":"Decoded values preserved; unknown-category policy applies","missingness":"Not applicable outside CONNECT"},
+      {"name":"mqtt_protocol_name_length_bytes","source":["mqtt.proto_len"],"type":"integer","unit":"bytes","valid_domain":"Nonnegative integer; protocol limits TBD","missingness":"Not applicable outside CONNECT"},
+      {"name":"mqtt_qos_code","source":["mqtt.qos"],"type":"category","unit":"not applicable","valid_domain":"TBD by packet type/version","missingness":"Packet-dependent; absence not treated as QoS zero"},
+      {"name":"mqtt_retain_flag","source":["mqtt.retain"],"type":"Boolean","unit":"dimensionless","valid_domain":"0 or 1 where defined","missingness":"Packet-dependent; absence not false"},
+      {"name":"mqtt_subscribe_qos_codes","source":["mqtt.sub.qos"],"type":"ordered list or per-filter records","unit":"dimensionless protocol codes","valid_domain":"TBD: allowed QoS values","missingness":"SUBSCRIBE only; list cardinality policy TBD"},
+      {"name":"mqtt_suback_result_codes","source":["mqtt.suback.qos"],"type":"ordered list or per-entry records","unit":"dimensionless protocol codes","valid_domain":"TBD by MQTT version","missingness":"SUBACK only; list cardinality policy TBD"},
+      {"name":"mqtt_protocol_version","source":["mqtt.ver"],"type":"category","unit":"not applicable","valid_domain":"TBD: supported values","missingness":"Not applicable outside CONNECT"},
+      {"name":"mqtt_will_payload_length_bytes","source":["mqtt.willmsg_len"],"type":"integer","unit":"bytes","valid_domain":"Nonnegative integer; maximum TBD","missingness":"CONNECT with Will present only; no non-null training examples reported"},
+      {"name":"mqtt_will_topic_length_bytes","source":["mqtt.willtopic_len"],"type":"integer","unit":"bytes","valid_domain":"Nonnegative integer; maximum TBD","missingness":"CONNECT with Will present only; no non-null training examples reported"}
+    ],
+    "excluded_raw_fields": [
+      {"source":"mqtt.msg","reason":"Raw application payload may contain sensitive content; only approved byte summaries are candidates."},
+      {"source":"mqtt.willmsg","reason":"Raw Will payload may contain sensitive content; excluded pending privacy and training-support review."},
+      {"source":"mqtt.willtopic","reason":"Topic names can expose sensitive identifiers; raw value excluded pending privacy review."},
+      {"source":"mqtt.conflag.passwd","reason":"Only the presence flag is included; credential contents must never be collected by this contract."},
+      {"source":"mqtt.conflag.uname","reason":"Only the presence flag is included; username contents are not required by this contract."}
+    ]
+  },
+  "missingness": {
+    "states": [
+      {"name":"present","meaning":"Field was applicable and decoded to a nonzero/non-false value."},
+      {"name":"valid_zero","meaning":"Field was applicable and decoded to a valid numeric zero or Boolean false."},
+      {"name":"not_applicable","meaning":"Decoded packet type/protocol state does not define this field."},
+      {"name":"applicable_but_missing","meaning":"Field should apply, but no value was emitted; cause not established as a decode failure."},
+      {"name":"could_not_decode","meaning":"Evidence indicates the applicable bytes or field could not be decoded."},
+      {"name":"unknown","meaning":"Available evidence cannot determine applicability or why a value is absent."}
+    ],
+    "encoding_rule":"Every feature value is paired with exactly one status. Do not encode not_applicable, applicable_but_missing, could_not_decode, or unknown as numeric zero, false, or empty string.",
+    "imputation":"TBD. Any model imputation must be explicitly approved, fit on training groups only, and preserve the original status indicator.",
+    "applicability_source":"Use successfully decoded MQTT packet type, protocol version, and field semantics; do not infer not_applicable from a blank CSV cell alone."
+  },
+  "illustrative_output_structure": {
+    "description": "Illustrative, machine-readable output structure for extracted experimental records. Every feature is represented as a structured object containing 'value', 'status', and optional 'provenance' reference information. This is an explanatory schema specification and must not be implemented in production code.",
+    "field_structure": {
+      "value": {
+        "type": "any (numeric, string, boolean, array, or null)",
+        "description": "The extracted or derived feature value. Must be null when status is not_applicable, applicable_but_missing, could_not_decode, or unknown."
+      },
+      "status": {
+        "type": "string enum",
+        "allowed_values": [
+          "present",
+          "valid_zero",
+          "not_applicable",
+          "applicable_but_missing",
+          "could_not_decode",
+          "unknown"
+        ],
+        "description": "Exactly one of the six standard missingness states."
+      },
+      "provenance": {
+        "type": "object or null",
+        "description": "Optional reference metadata tracing the source field(s), contributing frame IDs, byte offsets, or derivation parameters.",
+        "properties": {
+          "source_fields": {
+            "type": "array of string",
+            "description": "Raw baseline or protocol field names contributing to this feature."
+          },
+          "contributing_frame_ids": {
+            "type": "array of integer",
+            "description": "Frame IDs that provided the underlying bytes or values."
+          },
+          "derivation_notes": {
+            "type": "string or null",
+            "description": "Optional notes on derivation or transformation."
+          }
+        }
+      }
+    },
+    "missingness_propagation_rules": {
+      "summary": "Rules governing how source field missingness states propagate to derived or transformed features. Missingness propagation must be defined individually for each derived feature based on its explicit dependencies. A universal precedence must not be applied blindly across all derived features.",
+      "principles": [
+        "Feature-Specific Dependency: Missingness propagation is defined individually for each derived feature based on which underlying source fields are strictly required for its calculation.",
+        "Non-Invalidation by Irrelevant or Inapplicable Sources: A derived feature may still have a valid value when one of its listed source fields is 'not_applicable' or missing, provided that source field is not required to calculate that particular derived feature. An irrelevant or unneeded source field must never invalidate an otherwise valid derived feature.",
+        "Required Input Unavailability: If a source field that is strictly required to calculate a derived feature is unavailable, the derived feature must reflect the appropriate missingness status (could_not_decode, applicable_but_missing, not_applicable, or unknown) and its value must be null.",
+        "Reference Precedence for Multiple Required Inputs: Where multiple required inputs genuinely affect the result and exhibit differing non-computable statuses, the tie-breaker precedence order is: could_not_decode > applicable_but_missing > not_applicable > unknown. This precedence serves only as a reference for conflicting required inputs and never overrides feature-specific dependency rules.",
+        "Preservation of Missingness States: All six standard missingness states (present, valid_zero, not_applicable, applicable_but_missing, could_not_decode, unknown) are preserved."
+      ],
+      "rules": [
+        {
+          "condition": "Required source field status is 'could_not_decode'",
+          "derived_status": "could_not_decode",
+          "derived_value": null,
+          "explanation": "If any strictly required source field could not be decoded, the derived feature cannot be computed and inherits could_not_decode."
+        },
+        {
+          "condition": "Required source field status is 'not_applicable'",
+          "derived_status": "not_applicable",
+          "derived_value": null,
+          "explanation": "If a strictly required source field does not apply to the current packet type or protocol context, the derived feature is not_applicable."
+        },
+        {
+          "condition": "Non-required or irrelevant source field status is 'not_applicable' or missing",
+          "derived_status": "Evaluated based on remaining required source fields (e.g., present or valid_zero)",
+          "derived_value": "computed value",
+          "explanation": "If an underlying source field is not_applicable or missing but is not required to compute the derived feature (for example, conditional Will flags in a multi-flag source vector when Will is inactive), the derived feature remains valid and is not invalidated."
+        },
+        {
+          "condition": "Required source field status is 'applicable_but_missing'",
+          "derived_status": "applicable_but_missing",
+          "derived_value": null,
+          "explanation": "If a strictly required source field was omitted without decode error, the derived feature cannot be computed and inherits applicable_but_missing."
+        },
+        {
+          "condition": "Required source field status is 'unknown'",
+          "derived_status": "unknown",
+          "derived_value": null,
+          "explanation": "If a strictly required source field's applicability or state cannot be established, the derived feature status remains unknown."
+        },
+        {
+          "condition": "Required source field status is 'valid_zero'",
+          "derived_status": "valid_zero or present (or not_applicable / TBD if undefined on zero/empty input)",
+          "derived_value": "computed value or null",
+          "explanation": "If the derived calculation is mathematically well-defined on zero or empty input, status is valid_zero (or present if non-zero). If undefined (such as entropy of a 0-byte payload), the contract's defined empty-input rule applies (TBD pending formal specification)."
+        },
+        {
+          "condition": "Required source field status is 'present'",
+          "derived_status": "present (or valid_zero if computation yields exact 0/false)",
+          "derived_value": "computed value",
+          "explanation": "Valid non-zero required source values yield computed output, with status present (or valid_zero if result is 0)."
+        },
+        {
+          "condition": "Multiple genuinely required inputs have mixed non-computable statuses",
+          "derived_status": "Precedence: could_not_decode > applicable_but_missing > not_applicable > unknown",
+          "derived_value": null,
+          "explanation": "When multiple inputs that are all strictly required to evaluate the derived feature cannot be evaluated, decoder errors take precedence over missingness, followed by protocol non-applicability, and finally unknown states. This precedence is a reference tie-breaker only and never overrides feature-specific dependencies."
+        }
+      ]
+    },
+    "example_record": {
+      "provenance": {
+        "capture_id": "pcap_2026_sample_01",
+        "tcp_stream_id": 0,
+        "mqtt_message_index": 2,
+        "mqtt_message_type": "PUBLISH",
+        "reassembly_status": "complete",
+        "decoder_status": "decoded"
+      },
+      "features": {
+        "tcp_segment_payload_length_bytes": {
+          "value": 128,
+          "status": "present",
+          "provenance": {
+            "source_fields": ["tcp.len"],
+            "contributing_frame_ids": [14]
+          }
+        },
+        "tcp_time_delta_seconds": {
+          "value": 0.00142,
+          "status": "present",
+          "provenance": {
+            "source_fields": ["tcp.time_delta"],
+            "contributing_frame_ids": [14]
+          }
+        },
+        "tcp_time_delta_transform_candidate": {
+          "value": null,
+          "status": "unknown",
+          "provenance": {
+            "source_fields": ["tcp.time_delta"],
+            "derivation_notes": "Transformation formula unresolved (TBD); not evaluated."
+          }
+        },
+        "mqtt_packet_type": {
+          "value": 3,
+          "status": "present",
+          "provenance": {
+            "source_fields": ["mqtt.msgtype"],
+            "contributing_frame_ids": [14]
+          }
+        },
+        "mqtt_payload_length_bytes": {
+          "value": 112,
+          "status": "present",
+          "provenance": {
+            "source_fields": ["mqtt.msg"],
+            "contributing_frame_ids": [14]
+          }
+        },
+        "mqtt_keep_alive_seconds": {
+          "value": null,
+          "status": "not_applicable",
+          "provenance": {
+            "source_fields": ["mqtt.kalive"],
+            "derivation_notes": "Field applies only to CONNECT packets."
+          }
+        }
+      }
+    }
+  },
+  "packet_applicability": {
+    "transport_note": "The TCP features apply only when the MQTT PDU is carried over decoded TCP. If MQTT is transported differently or TCP context is unavailable, TCP-field status is unknown/not applicable as established by transport metadata; exact policy TBD.",
+    "packet_types": {
+      "CONNECT": {
+        "message_type_code": 1,
+        "status": "draft_verified",
+        "applicable": [
+          "mqtt.msgtype",
+          "mqtt.hdrflags",
+          "mqtt.len",
+          "mqtt.conflag.cleansess",
+          "mqtt.conflag.passwd",
+          "mqtt.conflag.reserved",
+          "mqtt.conflag.uname",
+          "mqtt.conflag.willflag",
+          "mqtt.conflags",
+          "mqtt.kalive",
+          "mqtt.proto_len",
+          "mqtt.protoname",
+          "mqtt.ver"
+        ],
+        "conditional": [
+          "mqtt.conflag.qos",
+          "mqtt.conflag.retain",
+          "mqtt.willmsg",
+          "mqtt.willmsg_len",
+          "mqtt.willtopic",
+          "mqtt.willtopic_len"
+        ],
+        "not_applicable": [
+          "mqtt.conack.flags",
+          "mqtt.conack.flags.reserved",
+          "mqtt.conack.flags.sp",
+          "mqtt.conack.val",
+          "mqtt.sub.qos",
+          "mqtt.suback.qos"
+        ],
+        "tbd": [
+          "mqtt.dupflag",
+          "mqtt.msgid",
+          "mqtt.qos",
+          "mqtt.retain",
+          "mqtt.msg"
+        ],
+        "notes": "Will fields and Will flags (mqtt.conflag.qos, mqtt.conflag.retain) are conditional exclusively on mqtt.conflag.willflag == 1."
+      },
+      "CONNACK": {
+        "message_type_code": 2,
+        "status": "draft_verified",
+        "applicable": [
+          "mqtt.msgtype",
+          "mqtt.hdrflags",
+          "mqtt.len",
+          "mqtt.conack.flags",
+          "mqtt.conack.flags.reserved",
+          "mqtt.conack.flags.sp",
+          "mqtt.conack.val"
+        ],
+        "conditional": [],
+        "not_applicable": [
+          "mqtt.conflag.cleansess",
+          "mqtt.conflag.passwd",
+          "mqtt.conflag.qos",
+          "mqtt.conflag.reserved",
+          "mqtt.conflag.retain",
+          "mqtt.conflag.uname",
+          "mqtt.conflag.willflag",
+          "mqtt.conflags",
+          "mqtt.kalive",
+          "mqtt.proto_len",
+          "mqtt.protoname",
+          "mqtt.sub.qos",
+          "mqtt.suback.qos",
+          "mqtt.willmsg",
+          "mqtt.willmsg_len",
+          "mqtt.willtopic",
+          "mqtt.willtopic_len"
+        ],
+        "tbd": [
+          "mqtt.dupflag",
+          "mqtt.msgid",
+          "mqtt.qos",
+          "mqtt.retain",
+          "mqtt.msg",
+          "mqtt.ver"
+        ]
+      },
+      "PUBLISH": {
+        "message_type_code": 3,
+        "status": "draft_verified",
+        "applicable": [
+          "mqtt.msgtype",
+          "mqtt.hdrflags",
+          "mqtt.len",
+          "mqtt.msg",
+          "mqtt.qos",
+          "mqtt.dupflag",
+          "mqtt.retain"
+        ],
+        "conditional": [
+          "mqtt.msgid"
+        ],
+        "not_applicable": [
+          "mqtt.conack.flags",
+          "mqtt.conack.flags.reserved",
+          "mqtt.conack.flags.sp",
+          "mqtt.conack.val",
+          "mqtt.conflag.cleansess",
+          "mqtt.conflag.passwd",
+          "mqtt.conflag.qos",
+          "mqtt.conflag.reserved",
+          "mqtt.conflag.retain",
+          "mqtt.conflag.uname",
+          "mqtt.conflag.willflag",
+          "mqtt.conflags",
+          "mqtt.kalive",
+          "mqtt.proto_len",
+          "mqtt.protoname",
+          "mqtt.sub.qos",
+          "mqtt.suback.qos",
+          "mqtt.ver",
+          "mqtt.willmsg",
+          "mqtt.willmsg_len",
+          "mqtt.willtopic",
+          "mqtt.willtopic_len"
+        ],
+        "tbd": [],
+        "notes": "mqtt.msgid is conditional on mqtt.qos > 0."
+      },
+      "PUBACK": {
+        "message_type_code": 4,
+        "status": "unsupported",
+        "verification_status": "unverified_tbd",
+        "implementation_status": "not_implemented",
+        "applicable": [],
+        "conditional": [],
+        "not_applicable": [],
+        "tbd": [
+          "mqtt.conack.flags",
+          "mqtt.conack.flags.reserved",
+          "mqtt.conack.flags.sp",
+          "mqtt.conack.val",
+          "mqtt.conflag.cleansess",
+          "mqtt.conflag.passwd",
+          "mqtt.conflag.qos",
+          "mqtt.conflag.reserved",
+          "mqtt.conflag.retain",
+          "mqtt.conflag.uname",
+          "mqtt.conflag.willflag",
+          "mqtt.conflags",
+          "mqtt.dupflag",
+          "mqtt.hdrflags",
+          "mqtt.kalive",
+          "mqtt.len",
+          "mqtt.msg",
+          "mqtt.msgid",
+          "mqtt.msgtype",
+          "mqtt.proto_len",
+          "mqtt.protoname",
+          "mqtt.qos",
+          "mqtt.retain",
+          "mqtt.sub.qos",
+          "mqtt.suback.qos",
+          "mqtt.ver",
+          "mqtt.willmsg",
+          "mqtt.willmsg_len",
+          "mqtt.willtopic",
+          "mqtt.willtopic_len"
+        ],
+        "notes": "Valid standard MQTT control packet type (Publish acknowledgment, QoS 1). MQTTGuard feature applicability and extraction behavior remain to be verified; status is unsupported, implementation_status is not_implemented, and verification_status is unverified_tbd. All baseline fields remain TBD pending empirical validation and golden fixtures."
+      },
+      "PUBREC": {
+        "message_type_code": 5,
+        "status": "unsupported",
+        "verification_status": "unverified_tbd",
+        "implementation_status": "not_implemented",
+        "applicable": [],
+        "conditional": [],
+        "not_applicable": [],
+        "tbd": [
+          "mqtt.conack.flags",
+          "mqtt.conack.flags.reserved",
+          "mqtt.conack.flags.sp",
+          "mqtt.conack.val",
+          "mqtt.conflag.cleansess",
+          "mqtt.conflag.passwd",
+          "mqtt.conflag.qos",
+          "mqtt.conflag.reserved",
+          "mqtt.conflag.retain",
+          "mqtt.conflag.uname",
+          "mqtt.conflag.willflag",
+          "mqtt.conflags",
+          "mqtt.dupflag",
+          "mqtt.hdrflags",
+          "mqtt.kalive",
+          "mqtt.len",
+          "mqtt.msg",
+          "mqtt.msgid",
+          "mqtt.msgtype",
+          "mqtt.proto_len",
+          "mqtt.protoname",
+          "mqtt.qos",
+          "mqtt.retain",
+          "mqtt.sub.qos",
+          "mqtt.suback.qos",
+          "mqtt.ver",
+          "mqtt.willmsg",
+          "mqtt.willmsg_len",
+          "mqtt.willtopic",
+          "mqtt.willtopic_len"
+        ],
+        "notes": "Valid standard MQTT control packet type (Publish received, QoS 2 delivery part 1). MQTTGuard feature applicability and extraction behavior remain to be verified; status is unsupported, implementation_status is not_implemented, and verification_status is unverified_tbd. All baseline fields remain TBD pending empirical validation and golden fixtures."
+      },
+      "PUBREL": {
+        "message_type_code": 6,
+        "status": "unsupported",
+        "verification_status": "unverified_tbd",
+        "implementation_status": "not_implemented",
+        "applicable": [],
+        "conditional": [],
+        "not_applicable": [],
+        "tbd": [
+          "mqtt.conack.flags",
+          "mqtt.conack.flags.reserved",
+          "mqtt.conack.flags.sp",
+          "mqtt.conack.val",
+          "mqtt.conflag.cleansess",
+          "mqtt.conflag.passwd",
+          "mqtt.conflag.qos",
+          "mqtt.conflag.reserved",
+          "mqtt.conflag.retain",
+          "mqtt.conflag.uname",
+          "mqtt.conflag.willflag",
+          "mqtt.conflags",
+          "mqtt.dupflag",
+          "mqtt.hdrflags",
+          "mqtt.kalive",
+          "mqtt.len",
+          "mqtt.msg",
+          "mqtt.msgid",
+          "mqtt.msgtype",
+          "mqtt.proto_len",
+          "mqtt.protoname",
+          "mqtt.qos",
+          "mqtt.retain",
+          "mqtt.sub.qos",
+          "mqtt.suback.qos",
+          "mqtt.ver",
+          "mqtt.willmsg",
+          "mqtt.willmsg_len",
+          "mqtt.willtopic",
+          "mqtt.willtopic_len"
+        ],
+        "notes": "Valid standard MQTT control packet type (Publish release, QoS 2 delivery part 2). MQTTGuard feature applicability and extraction behavior remain to be verified; status is unsupported, implementation_status is not_implemented, and verification_status is unverified_tbd. All baseline fields remain TBD pending empirical validation and golden fixtures."
+      },
+      "PUBCOMP": {
+        "message_type_code": 7,
+        "status": "unsupported",
+        "verification_status": "unverified_tbd",
+        "implementation_status": "not_implemented",
+        "applicable": [],
+        "conditional": [],
+        "not_applicable": [],
+        "tbd": [
+          "mqtt.conack.flags",
+          "mqtt.conack.flags.reserved",
+          "mqtt.conack.flags.sp",
+          "mqtt.conack.val",
+          "mqtt.conflag.cleansess",
+          "mqtt.conflag.passwd",
+          "mqtt.conflag.qos",
+          "mqtt.conflag.reserved",
+          "mqtt.conflag.retain",
+          "mqtt.conflag.uname",
+          "mqtt.conflag.willflag",
+          "mqtt.conflags",
+          "mqtt.dupflag",
+          "mqtt.hdrflags",
+          "mqtt.kalive",
+          "mqtt.len",
+          "mqtt.msg",
+          "mqtt.msgid",
+          "mqtt.msgtype",
+          "mqtt.proto_len",
+          "mqtt.protoname",
+          "mqtt.qos",
+          "mqtt.retain",
+          "mqtt.sub.qos",
+          "mqtt.suback.qos",
+          "mqtt.ver",
+          "mqtt.willmsg",
+          "mqtt.willmsg_len",
+          "mqtt.willtopic",
+          "mqtt.willtopic_len"
+        ],
+        "notes": "Valid standard MQTT control packet type (Publish complete, QoS 2 delivery part 3). MQTTGuard feature applicability and extraction behavior remain to be verified; status is unsupported, implementation_status is not_implemented, and verification_status is unverified_tbd. All baseline fields remain TBD pending empirical validation and golden fixtures."
+      },
+      "SUBSCRIBE": {
+        "message_type_code": 8,
+        "status": "draft_verified",
+        "applicable": [
+          "mqtt.msgtype",
+          "mqtt.hdrflags",
+          "mqtt.len",
+          "mqtt.msgid",
+          "mqtt.sub.qos"
+        ],
+        "conditional": [],
+        "not_applicable": [
+          "mqtt.conack.flags",
+          "mqtt.conack.flags.reserved",
+          "mqtt.conack.flags.sp",
+          "mqtt.conack.val",
+          "mqtt.conflag.cleansess",
+          "mqtt.conflag.passwd",
+          "mqtt.conflag.qos",
+          "mqtt.conflag.reserved",
+          "mqtt.conflag.retain",
+          "mqtt.conflag.uname",
+          "mqtt.conflag.willflag",
+          "mqtt.conflags",
+          "mqtt.kalive",
+          "mqtt.proto_len",
+          "mqtt.protoname",
+          "mqtt.qos",
+          "mqtt.retain",
+          "mqtt.suback.qos",
+          "mqtt.ver",
+          "mqtt.willmsg",
+          "mqtt.willmsg_len",
+          "mqtt.willtopic",
+          "mqtt.willtopic_len"
+        ],
+        "tbd": [
+          "mqtt.dupflag",
+          "mqtt.msg"
+        ],
+        "notes": "mqtt.sub.qos is applicable to all valid SUBSCRIBE packets; duplicate classification removed from conditional. Multi-filter cardinality is TBD."
+      },
+      "SUBACK": {
+        "message_type_code": 9,
+        "status": "draft_verified",
+        "applicable": [
+          "mqtt.msgtype",
+          "mqtt.hdrflags",
+          "mqtt.len",
+          "mqtt.msgid",
+          "mqtt.suback.qos"
+        ],
+        "conditional": [],
+        "not_applicable": [
+          "mqtt.conack.flags",
+          "mqtt.conack.flags.reserved",
+          "mqtt.conack.flags.sp",
+          "mqtt.conack.val",
+          "mqtt.conflag.cleansess",
+          "mqtt.conflag.passwd",
+          "mqtt.conflag.qos",
+          "mqtt.conflag.reserved",
+          "mqtt.conflag.retain",
+          "mqtt.conflag.uname",
+          "mqtt.conflag.willflag",
+          "mqtt.conflags",
+          "mqtt.kalive",
+          "mqtt.proto_len",
+          "mqtt.protoname",
+          "mqtt.qos",
+          "mqtt.retain",
+          "mqtt.sub.qos",
+          "mqtt.ver",
+          "mqtt.willmsg",
+          "mqtt.willmsg_len",
+          "mqtt.willtopic",
+          "mqtt.willtopic_len"
+        ],
+        "tbd": [
+          "mqtt.dupflag",
+          "mqtt.msg"
+        ],
+        "notes": "mqtt.suback.qos is applicable to all valid SUBACK packets; duplicate classification removed from conditional. Multi-entry cardinality is TBD."
+      },
+      "UNSUBSCRIBE": {
+        "message_type_code": 10,
+        "status": "unsupported",
+        "verification_status": "unverified_tbd",
+        "implementation_status": "not_implemented",
+        "applicable": [],
+        "conditional": [],
+        "not_applicable": [],
+        "tbd": [
+          "mqtt.conack.flags",
+          "mqtt.conack.flags.reserved",
+          "mqtt.conack.flags.sp",
+          "mqtt.conack.val",
+          "mqtt.conflag.cleansess",
+          "mqtt.conflag.passwd",
+          "mqtt.conflag.qos",
+          "mqtt.conflag.reserved",
+          "mqtt.conflag.retain",
+          "mqtt.conflag.uname",
+          "mqtt.conflag.willflag",
+          "mqtt.conflags",
+          "mqtt.dupflag",
+          "mqtt.hdrflags",
+          "mqtt.kalive",
+          "mqtt.len",
+          "mqtt.msg",
+          "mqtt.msgid",
+          "mqtt.msgtype",
+          "mqtt.proto_len",
+          "mqtt.protoname",
+          "mqtt.qos",
+          "mqtt.retain",
+          "mqtt.sub.qos",
+          "mqtt.suback.qos",
+          "mqtt.ver",
+          "mqtt.willmsg",
+          "mqtt.willmsg_len",
+          "mqtt.willtopic",
+          "mqtt.willtopic_len"
+        ],
+        "notes": "Valid standard MQTT control packet type (Unsubscribe request). MQTTGuard feature applicability and extraction behavior remain to be verified; status is unsupported, implementation_status is not_implemented, and verification_status is unverified_tbd. All baseline fields remain TBD pending empirical validation and golden fixtures."
+      },
+      "UNSUBACK": {
+        "message_type_code": 11,
+        "status": "unsupported",
+        "verification_status": "unverified_tbd",
+        "implementation_status": "not_implemented",
+        "applicable": [],
+        "conditional": [],
+        "not_applicable": [],
+        "tbd": [
+          "mqtt.conack.flags",
+          "mqtt.conack.flags.reserved",
+          "mqtt.conack.flags.sp",
+          "mqtt.conack.val",
+          "mqtt.conflag.cleansess",
+          "mqtt.conflag.passwd",
+          "mqtt.conflag.qos",
+          "mqtt.conflag.reserved",
+          "mqtt.conflag.retain",
+          "mqtt.conflag.uname",
+          "mqtt.conflag.willflag",
+          "mqtt.conflags",
+          "mqtt.dupflag",
+          "mqtt.hdrflags",
+          "mqtt.kalive",
+          "mqtt.len",
+          "mqtt.msg",
+          "mqtt.msgid",
+          "mqtt.msgtype",
+          "mqtt.proto_len",
+          "mqtt.protoname",
+          "mqtt.qos",
+          "mqtt.retain",
+          "mqtt.sub.qos",
+          "mqtt.suback.qos",
+          "mqtt.ver",
+          "mqtt.willmsg",
+          "mqtt.willmsg_len",
+          "mqtt.willtopic",
+          "mqtt.willtopic_len"
+        ],
+        "notes": "Valid standard MQTT control packet type (Unsubscribe acknowledgment). MQTTGuard feature applicability and extraction behavior remain to be verified; status is unsupported, implementation_status is not_implemented, and verification_status is unverified_tbd. All baseline fields remain TBD pending empirical validation and golden fixtures."
+      },
+      "PINGREQ": {
+        "message_type_code": 12,
+        "status": "draft_verified",
+        "applicable": [
+          "mqtt.msgtype",
+          "mqtt.hdrflags",
+          "mqtt.len"
+        ],
+        "conditional": [],
+        "not_applicable": [
+          "mqtt.conack.flags",
+          "mqtt.conack.flags.reserved",
+          "mqtt.conack.flags.sp",
+          "mqtt.conack.val",
+          "mqtt.conflag.cleansess",
+          "mqtt.conflag.passwd",
+          "mqtt.conflag.qos",
+          "mqtt.conflag.reserved",
+          "mqtt.conflag.retain",
+          "mqtt.conflag.uname",
+          "mqtt.conflag.willflag",
+          "mqtt.conflags",
+          "mqtt.kalive",
+          "mqtt.msgid",
+          "mqtt.proto_len",
+          "mqtt.protoname",
+          "mqtt.qos",
+          "mqtt.retain",
+          "mqtt.sub.qos",
+          "mqtt.suback.qos",
+          "mqtt.ver",
+          "mqtt.willmsg",
+          "mqtt.willmsg_len",
+          "mqtt.willtopic",
+          "mqtt.willtopic_len"
+        ],
+        "tbd": [
+          "mqtt.dupflag",
+          "mqtt.msg"
+        ]
+      },
+      "PINGRESP": {
+        "message_type_code": 13,
+        "status": "draft_verified",
+        "applicable": [
+          "mqtt.msgtype",
+          "mqtt.hdrflags",
+          "mqtt.len"
+        ],
+        "conditional": [],
+        "not_applicable": [
+          "mqtt.conack.flags",
+          "mqtt.conack.flags.reserved",
+          "mqtt.conack.flags.sp",
+          "mqtt.conack.val",
+          "mqtt.conflag.cleansess",
+          "mqtt.conflag.passwd",
+          "mqtt.conflag.qos",
+          "mqtt.conflag.reserved",
+          "mqtt.conflag.retain",
+          "mqtt.conflag.uname",
+          "mqtt.conflag.willflag",
+          "mqtt.conflags",
+          "mqtt.kalive",
+          "mqtt.msgid",
+          "mqtt.proto_len",
+          "mqtt.protoname",
+          "mqtt.qos",
+          "mqtt.retain",
+          "mqtt.sub.qos",
+          "mqtt.suback.qos",
+          "mqtt.ver",
+          "mqtt.willmsg",
+          "mqtt.willmsg_len",
+          "mqtt.willtopic",
+          "mqtt.willtopic_len"
+        ],
+        "tbd": [
+          "mqtt.dupflag",
+          "mqtt.msg"
+        ]
+      },
+      "DISCONNECT": {
+        "message_type_code": 14,
+        "status": "draft_verified",
+        "applicable": [
+          "mqtt.msgtype",
+          "mqtt.hdrflags",
+          "mqtt.len"
+        ],
+        "conditional": [],
+        "not_applicable": [
+          "mqtt.conack.flags",
+          "mqtt.conack.flags.reserved",
+          "mqtt.conack.flags.sp",
+          "mqtt.conack.val",
+          "mqtt.conflag.cleansess",
+          "mqtt.conflag.passwd",
+          "mqtt.conflag.qos",
+          "mqtt.conflag.reserved",
+          "mqtt.conflag.retain",
+          "mqtt.conflag.uname",
+          "mqtt.conflag.willflag",
+          "mqtt.conflags",
+          "mqtt.kalive",
+          "mqtt.msgid",
+          "mqtt.proto_len",
+          "mqtt.protoname",
+          "mqtt.qos",
+          "mqtt.retain",
+          "mqtt.sub.qos",
+          "mqtt.suback.qos",
+          "mqtt.ver",
+          "mqtt.willmsg",
+          "mqtt.willmsg_len",
+          "mqtt.willtopic",
+          "mqtt.willtopic_len"
+        ],
+        "tbd": [
+          "mqtt.dupflag",
+          "mqtt.msg"
+        ]
+      }
+    },
+    "tcp_feature_rule": {
+      "applies_to": [
+        "tcp.flags",
+        "tcp.time_delta",
+        "tcp.len"
+      ],
+      "rule": "Attach only to a reconstructed MQTT PDU when contributing TCP frame/segment provenance is known. Aggregation across contributing segments is TBD; do not copy one segment value to multiple PDUs without a defined rule."
+    },
+    "tbd_note": "The packet matrix covers all 14 standard MQTT control packet types defined by the MQTT specification. The 8 packet types observed in Phase 3A (CONNECT, CONNACK, PUBLISH, SUBSCRIBE, SUBACK, PINGREQ, PINGRESP, DISCONNECT) retain draft-verified applicability. The remaining 6 packet types (PUBACK, PUBREC, PUBREL, PUBCOMP, UNSUBSCRIBE, UNSUBACK) are valid standard MQTT control packet types whose extraction support and feature applicability are not yet implemented in MQTTGuard (status: 'unsupported', implementation_status: 'not_implemented', verification_status: 'unverified_tbd'). Their feature applicability and extraction behavior remain to be verified against pinned specifications and golden fixtures, and all baseline fields remain categorized under tbd rather than guessing protocol or dissector semantics."
+  },
+  "stream_and_message_provenance": {
+    "required_fields": [
+      {"name":"capture_id","type":"string","meaning":"Stable identifier for the exact capture input; source file hash is also recorded."},
+      {"name":"capture_sha256","type":"string","meaning":"SHA-256 of exact PCAP/PCAPNG input; live capture uses a documented session/segment identifier."},
+      {"name":"source_kind","type":"enum","domain":["pcap","live_capture"]},
+      {"name":"tcp_stream_id","type":"string or integer","meaning":"Stream identifier scoped by capture/session; never assumed globally unique."},
+      {"name":"mqtt_message_index","type":"nonnegative integer","meaning":"Stable sequence number of reconstructed PDU within its stream."},
+      {"name":"mqtt_message_type","type":"category or null","meaning":"Decoded MQTT control-packet type; null accompanied by status."},
+      {"name":"direction","type":"enum","domain":["initiator_to_responder","responder_to_initiator","unknown"],"meaning":"Direction relative to a documented connection initiator; initiator definition TBD."},
+      {"name":"first_contributing_frame","type":"integer or null","meaning":"First source frame contributing bytes to the PDU, if available."},
+      {"name":"last_contributing_frame","type":"integer or null","meaning":"Last source frame contributing bytes to the PDU, if available."},
+      {"name":"contributing_frame_ids","type":"array of integer or string","meaning":"Ordered contributing frame references; live equivalent is packet sequence/reference IDs."},
+      {"name":"first_seen_timestamp","type":"timestamp or null","meaning":"Capture timestamp of first contributing byte/frame; precision and timezone recorded."},
+      {"name":"completion_timestamp","type":"timestamp or null","meaning":"Timestamp at which the full PDU became available; timestamp selection policy TBD."},
+      {"name":"protocol_version","type":"category or null","meaning":"Decoded version when known; otherwise status-bearing null."},
+      {"name":"reassembly_status","type":"enum","domain":["complete","incomplete","malformed","not_attempted","unknown"]},
+      {"name":"decoder_status","type":"enum","domain":["decoded","partial","failed","not_applicable","unknown"]},
+      {"name":"extractor_version","type":"string","meaning":"Extractor build/version."},
+      {"name":"feature_schema_version","type":"string","meaning":"Exact experimental schema version used."}
+    ],
+    "optional_dataset_group_fields": [
+      {"name":"session_id","type":"string or null","meaning":"Explicit MQTT connection/session identifier where supportable; source provenance, not model feature."},
+      {"name":"attack_run_id","type":"string or null","meaning":"Independent capture/attack-run group identifier where known; otherwise unknown."}
+    ],
+    "privacy":"Do not include credentials or raw application payload in provenance records."
+  },
+  "tcp_reassembly_and_pdu_cardinality": {
+    "fragmented_message":"Reassemble TCP byte stream and parse MQTT framing. Emit one feature record only for a complete reconstructed PDU by default. Incomplete/malformed data is reported with status and diagnostics, not silently discarded. Exact timeout, memory cap, and partial-record policy: TBD.",
+    "multiple_messages_in_one_segment":"Parse every complete MQTT PDU in stream order and emit one record per PDU. A single TCP segment may contribute bytes to multiple PDU records; contributing frame references are retained for each. Exact TCP-feature attribution/aggregation per PDU: TBD.",
+    "out_of_order_and_retransmission":"Use pinned dissection/reassembly semantics; document handling and verify through fixtures. Deduplication and conflicting overlap policy: TBD.",
+    "stream_scope":"State is isolated by capture/session and TCP stream; never carry parser state across streams or capture boundaries.",
+    "tls":"Encrypted MQTT payloads are not decoded by this contract unless authorized decryption is explicitly specified. Encrypted/unavailable is not an empty payload."
+  },
+  "payload_summaries": {
+    "raw_payload_retention": false,
+    "candidate_features": [
+      {"name":"mqtt_payload_length_bytes","definition":"Byte length of the fully reconstructed MQTT application payload, not TCP segment length or MQTT Remaining Length.","privacy":"Length only; no payload content.","unresolved":"Empty payload applicability and maximum size: TBD."},
+      {"name":"mqtt_payload_printable_ratio","definition":"Fraction of payload bytes in a precisely specified printable-byte set.","privacy":"Aggregate ratio only.","unresolved":"Printable-byte set, empty payload rule and encoding-independence: TBD."},
+      {"name":"mqtt_payload_byte_diversity","definition":"Distinct byte count or normalized proportion over the payload bytes.","privacy":"Aggregate statistic only.","unresolved":"Choose count versus proportion; empty payload rule: TBD."},
+      {"name":"mqtt_payload_byte_entropy","definition":"Shannon entropy over byte frequencies.","privacy":"Aggregate statistic only.","unresolved":"Log base/unit, short-payload behavior, empty payload rule and numeric precision: TBD."},
+      {"name":"mqtt_payload_text_binary_indicators","definition":"Candidate UTF-8-validity and/or control-byte indicators; not a threat label.","privacy":"Boolean indicators only.","unresolved":"Exact indicators and behavior for empty, mixed or undecodable payloads: TBD."}
+    ],
+    "limits_and_safety":"Maximum bytes buffered and summarized per PDU, truncation policy, privacy review, and logging policy are TBD. Truncated payload must not be presented as complete."
+  },
+  "unknown_category_policy": {
+    "policy":"No unknown value is silently mapped to a known category. Preserve the observed raw category in controlled processing only when privacy-approved; map to an explicit out_of_vocabulary status/token only after model-owner approval.",
+    "inference_behavior":"TBD: reject record, return an explicit unknown-category result, or use a trained unknown bucket. Do not default to a known category or silently coerce to zero.",
+    "training_behavior":"Fit category vocabularies on training groups only. Validation/test unknowns remain unknown and are reported, not added to fitted vocabularies.",
+    "baseline_behavior":"This contract does not alter the baseline FrozenCategoryEncoder or its exact-category behavior."
+  },
+  "determinism": {
+    "requirements": [
+      "Pin and record TShark version/build, executable, preferences, plugins, decode-as rules, reassembly settings, display filters, selected fields, field occurrence policy, locale, and exact arguments.",
+      "Record source hash, file size, source/session identifiers, schema and extractor versions, timestamps, exit status, stderr, warnings, record count, and partial-output status.",
+      "Use stable ordering by capture, stream, reconstructed message sequence, and field occurrence.",
+      "Use explicit timestamp precision/time zone and numeric serialization precision.",
+      "Repeated extraction of the same input under the same environment must produce identical canonical records and provenance manifest.",
+      "Surface missing binary, timeout, nonzero exit, malformed input, resource-limit, and partial-reassembly errors; do not return success-shaped partial results."
+    ],
+    "golden_fixture_expectations":"Small fixtures must assert exact reconstructed PDU count, field values/statuses, contributing frames, output order, and deterministic repeatability.",
+    "unresolved":"Pinned TShark version, numeric serialization precision, timeouts, memory bounds, and accepted semantic equivalence rules: TBD."
+  },
+  "compatibility_rules": [
+    "The 33 baseline names and their order in compatibility_schema.feature_names_in_order are immutable reference data for this contract version.",
+    "Experimental feature names and meanings are separate from the baseline schema; an experimental schema change requires a new schema version.",
+    "Do not replace, rename, reorder, transform in place, or remove a compatibility feature when producing a baseline-compatible record.",
+    "A compatibility record may contain sensitive raw payload-like baseline fields only under a separately approved controlled workflow; this experimental schema excludes raw MQTT and Will payloads.",
+    "Any backward-incompatible change to prediction unit, feature type, units, domains, missingness, packet applicability, provenance, reassembly, or serialization requires a major version increment and new golden fixtures.",
+    "A clarifying, backward-compatible optional provenance field may use a minor version increment; patch versions are limited to documentation corrections that do not alter semantics.",
+    "No baseline model, preprocessing artifact, API contract, dataset, or production source code is modified by this draft."
+  ],
+  "unresolved_decisions": [
+    "Pin TShark version/build and exact field/export settings.",
+    "Approve the full per-feature valid domains and MQTT-version-specific packet applicability matrix across all 14 standard MQTT control packet types.",
+    "Define mathematical transformation formula, scale, and domain for tcp_time_delta_transform_candidate (kept unresolved as TBD; fit parameters on training groups only).",
+    "Define machine-readable output serialization format and status propagation validation tooling (illustrative specification only; no production code implementation).",
+    "Empirically verify feature applicability and extractor behavior for the six valid MQTT control packet types whose extraction is not yet implemented (PUBACK, PUBREC, PUBREL, PUBCOMP, UNSUBSCRIBE, UNSUBACK; status: 'unsupported', implementation_status: 'not_implemented', verification_status: 'unverified_tbd') using pinned specifications and golden fixtures before implementation.",
+    "Define TCP timing precision and attribution of frame-level values to reconstructed MQTT PDUs.",
+    "Define TCP reassembly timeout, memory cap, malformed/incomplete PDU behavior, retransmission and overlap policies.",
+    "Choose final experimental feature subset, including whether high-cardinality mqtt.msg is excluded except for approved summaries.",
+    "Approve payload-summary formulas, empty-payload behavior, size limits, privacy and logging policy.",
+    "Define repeated SUBSCRIBE/SUBACK field cardinality and list representation.",
+    "Define unknown-category inference behavior.",
+    "Define explicit session/capture/attack-run ID generation and provenance sources.",
+    "Define transport and live-capture source for MQTT traffic."
+  ]
+}

@@ -1,0 +1,1 @@
+Pandas/NumPy-style tabular output (CSV + JSON manifests); scikit-learn-compatible artifacts (`classification_report`, `confusion_matrix`, `joblib` pipeline references in `actual_paths.frozen_pipeline`).

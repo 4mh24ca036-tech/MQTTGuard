@@ -1,0 +1,23 @@
+schema_version: 1
+module_path: ""
+title: MQTTGuard MQTT Traffic Classification Platform
+scope:
+    - FEATURE_COMPATIBILITY_ROOT_CAUSE_REPORT.md
+    - FEATURE_EXTRACTION_README.md
+    - FEATURE_REPRESENTATION_COMPARISON.md
+    - MODEL_FEATURE_COMPATIBILITY_REPORT.md
+    - PHASE_2C_DETAILED_FEATURE_DIAGNOSTIC.md
+    - PHASE_3A_DECISION_SUMMARY.md
+    - feature_design.json
+    - mosquitto-test.conf
+    - check_preprocessing_consistency.py
+    - evaluate_api.py
+    - inspect_pipeline.py
+    - inspect_predictions.py
+    - test_model.py
+    - test_prediction.py
+    - mqttguard_test.pcap
+    - nul
+source_files: []
+depends_on: []
+related_to: []

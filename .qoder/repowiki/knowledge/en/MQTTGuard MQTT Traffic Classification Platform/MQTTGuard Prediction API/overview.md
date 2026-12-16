@@ -1,0 +1,1 @@
+FastAPI service that loads a pre-trained scikit-learn Random Forest pipeline and exposes single-row and batch CSV prediction endpoints for MQTT traffic classification.

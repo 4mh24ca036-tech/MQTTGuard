@@ -1,0 +1,174 @@
+{
+  "actual": {
+    "mqtt_msgtype_rows": [
+      {
+        "frame": "5",
+        "mqtt.dupflag": "False",
+        "mqtt.len": "2397",
+        "mqtt.msgtype": "3",
+        "mqtt.qos": "0",
+        "mqtt.retain": "False",
+        "mqtt.topic_len": "14",
+        "tcp.ack": "5001",
+        "tcp.len": "1000",
+        "tcp.seq": "2401"
+      }
+    ],
+    "publish_field_summaries_from_json": [
+      {
+        "dupflag": null,
+        "msgtype": null,
+        "qos": null,
+        "remaining_length": "2397",
+        "retain": null,
+        "topic_field_present": true,
+        "topic_len": "14"
+      }
+    ],
+    "reassembled_in_observations": [],
+    "reassembled_length_observations": [
+      {
+        "frame": "5",
+        "tcp.reassembled.length": "2400"
+      }
+    ],
+    "reassembly_evidence": [
+      "frame 5 tcp.reassembled.length=2400",
+      "frame 5 tcp.segment.count=2 tcp.segment=4,5"
+    ],
+    "segment_count_observations": [
+      {
+        "frame": "5",
+        "tcp.segment": "4,5",
+        "tcp.segment.count": "2"
+      }
+    ],
+    "tcp_sequence_acknowledgement_length_mismatches": []
+  },
+  "commands": {
+    "full_capture_field_export": [
+      "-n",
+      "-r",
+      "C:\\MQTTGuard\\experiments\\phase_3b_golden_fixtures\\fixtures\\FIX-02_tcp_fragmented_pdu\\traffic.pcap",
+      "-o",
+      "tcp.relative_sequence_numbers:FALSE",
+      "-o",
+      "tcp.desegment_tcp_streams:TRUE",
+      "-o",
+      "tcp.check_checksum:TRUE",
+      "-T",
+      "fields",
+      "-E",
+      "separator=\t",
+      "-E",
+      "occurrence=a",
+      "-e",
+      "frame.number",
+      "-e",
+      "tcp.seq_raw",
+      "-e",
+      "tcp.ack_raw",
+      "-e",
+      "tcp.len",
+      "-e",
+      "tcp.reassembled_in",
+      "-e",
+      "tcp.reassembled.length",
+      "-e",
+      "tcp.segment",
+      "-e",
+      "tcp.segment.count",
+      "-e",
+      "mqtt.msgtype",
+      "-e",
+      "mqtt.len",
+      "-e",
+      "mqtt.qos",
+      "-e",
+      "mqtt.dupflag",
+      "-e",
+      "mqtt.retain",
+      "-e",
+      "mqtt.topic_len",
+      "-e",
+      "_ws.col.Protocol",
+      "-e",
+      "_ws.col.Info"
+    ],
+    "mqtt_json_export": [
+      "-n",
+      "-r",
+      "C:\\MQTTGuard\\experiments\\phase_3b_golden_fixtures\\fixtures\\FIX-02_tcp_fragmented_pdu\\traffic.pcap",
+      "-o",
+      "tcp.relative_sequence_numbers:FALSE",
+      "-o",
+      "tcp.desegment_tcp_streams:TRUE",
+      "-o",
+      "tcp.check_checksum:TRUE",
+      "-Y",
+      "mqtt",
+      "-T",
+      "json"
+    ]
+  },
+  "counts": {
+    "decoded_frame_count": 6,
+    "mqtt_display_filter_matching_frame_numbers": [
+      "5"
+    ],
+    "mqtt_display_filter_matching_frames": 1,
+    "mqtt_msgtype_field_occurrences": 1,
+    "mqtt_pdu_objects_in_json": 1,
+    "tcp_data_segments_expected": 2
+  },
+  "errors": [],
+  "expert": {
+    "errors_raw": [],
+    "meaningful_errors": [],
+    "meaningful_warnings": [],
+    "warnings_raw": []
+  },
+  "fixture_id": "FIX-02_tcp_fragmented_pdu",
+  "notes": [
+    "Confirmed: mqtt.desegment preference is absent in TShark 4.6.9; MQTT relies on TCP desegmentation",
+    "-Y mqtt matched 1 frame(s) ['5']; this is a frame match count, not a PDU count",
+    "JSON layer tree contains exactly 1 MQTT PDU object",
+    "TShark independently verified TCP reassembly for the MQTT PUBLISH PDU"
+  ],
+  "preferences_applied": {
+    "mqtt.desegment": "not_applicable_absent_in_4.6.9",
+    "tcp.check_checksum": "TRUE",
+    "tcp.desegment_tcp_streams": "TRUE",
+    "tcp.relative_sequence_numbers": "FALSE"
+  },
+  "preferences_discovered": {
+    "command_ok": true,
+    "mqtt_desegment_present": false,
+    "mqtt_preferences": {
+      "mqtt.default_version": "None",
+      "mqtt.show_msg_as_text": "FALSE"
+    },
+    "relevant_tcp_preferences": {
+      "tcp.analyze_sequence_numbers": "TRUE",
+      "tcp.check_checksum": "FALSE",
+      "tcp.desegment_tcp_streams": "TRUE",
+      "tcp.reassemble_out_of_order": "FALSE",
+      "tcp.relative_sequence_numbers": "TRUE"
+    },
+    "tcp_desegment_tcp_streams_default": "TRUE",
+    "tcp_desegment_tcp_streams_present": true
+  },
+  "raw_application_payload_retained": false,
+  "raw_topic_string_retained": false,
+  "status": "PASS",
+  "stderr": {
+    "expert_error": [],
+    "expert_warning": [],
+    "full_capture": [],
+    "json": []
+  },
+  "tshark_executable": "C:\\Program Files\\Wireshark\\tshark.exe",
+  "tshark_independently_verified_reassembly": true,
+  "tshark_version": "TShark (Wireshark) 4.6.9 (v4.6.9-0-g2d548b197c75).",
+  "validator": "TShark independent dissection with TCP desegmentation"
+}

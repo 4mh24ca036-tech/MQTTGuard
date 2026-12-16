@@ -1,0 +1,4224 @@
+{
+  "title": "MQTTGuard Phase 2C detailed feature diagnostic",
+  "created_by": "read-only diagnostic; no feature transformations applied",
+  "features_order": [
+    "tcp.flags",
+    "tcp.time_delta",
+    "tcp.len",
+    "mqtt.conack.flags",
+    "mqtt.conack.flags.reserved",
+    "mqtt.conack.flags.sp",
+    "mqtt.conack.val",
+    "mqtt.conflag.cleansess",
+    "mqtt.conflag.passwd",
+    "mqtt.conflag.qos",
+    "mqtt.conflag.reserved",
+    "mqtt.conflag.retain",
+    "mqtt.conflag.uname",
+    "mqtt.conflag.willflag",
+    "mqtt.conflags",
+    "mqtt.dupflag",
+    "mqtt.hdrflags",
+    "mqtt.kalive",
+    "mqtt.len",
+    "mqtt.msg",
+    "mqtt.msgid",
+    "mqtt.msgtype",
+    "mqtt.proto_len",
+    "mqtt.protoname",
+    "mqtt.qos",
+    "mqtt.retain",
+    "mqtt.sub.qos",
+    "mqtt.suback.qos",
+    "mqtt.ver",
+    "mqtt.willmsg",
+    "mqtt.willmsg_len",
+    "mqtt.willtopic",
+    "mqtt.willtopic_len"
+  ],
+  "actual_paths": {
+    "model_dir": "C:\\MQTTGuard\\models\\rf_baseline_seed7\\20261015_151127",
+    "features_json": "C:\\MQTTGuard\\models\\rf_baseline_seed7\\20261015_151127\\features.json",
+    "preprocessing_categories": "C:\\MQTTGuard\\models\\rf_baseline_seed7\\20261015_151127\\preprocessing.joblib",
+    "frozen_pipeline": "C:\\MQTTGuard\\models\\rf_baseline_seed7\\20261015_151127\\frozen_pipeline.joblib",
+    "training_sources": [
+      "C:\\MQTTGuard\\data\\Data\\CSV\\legitimate_1w.csv",
+      "C:\\MQTTGuard\\data\\Data\\CSV\\slowite.csv",
+      "C:\\MQTTGuard\\data\\Data\\CSV\\malaria.csv",
+      "C:\\MQTTGuard\\data\\Data\\CSV\\malformed.csv",
+      "C:\\MQTTGuard\\data\\Data\\CSV\\flood.csv",
+      "C:\\MQTTGuard\\data\\Data\\CSV\\bruteforce.csv"
+    ],
+    "test_a_csv": "results\\filter_compatibility_20261108\\test_a_mqtt_only.csv",
+    "test_b_csv": "results\\filter_compatibility_20261108\\test_b_tcp_port.csv",
+    "existing_reports": [
+      "C:\\MQTTGuard\\MODEL_FEATURE_COMPATIBILITY_REPORT.md",
+      "C:\\MQTTGuard\\FEATURE_REPRESENTATION_COMPARISON.md",
+      "C:\\MQTTGuard\\FEATURE_COMPATIBILITY_ROOT_CAUSE_REPORT.md"
+    ]
+  },
+  "dataset_rows_scanned": {
+    "legitimate_1w.csv": 11915716,
+    "slowite.csv": 9202,
+    "malaria.csv": 130223,
+    "malformed.csv": 10924,
+    "flood.csv": 613,
+    "bruteforce.csv": 14501
+  },
+  "dataset_rows_total_scanned": 12081179,
+  "source_dtype_manifest": {
+    "legitimate_1w.csv": {
+      "tcp.flags": "object",
+      "tcp.time_delta": "float64",
+      "tcp.len": "int64",
+      "mqtt.conack.flags": "object",
+      "mqtt.conack.flags.reserved": "float64",
+      "mqtt.conack.flags.sp": "float64",
+      "mqtt.conack.val": "float64",
+      "mqtt.conflag.cleansess": "float64",
+      "mqtt.conflag.passwd": "float64",
+      "mqtt.conflag.qos": "float64",
+      "mqtt.conflag.reserved": "float64",
+      "mqtt.conflag.retain": "float64",
+      "mqtt.conflag.uname": "float64",
+      "mqtt.conflag.willflag": "float64",
+      "mqtt.conflags": "object",
+      "mqtt.dupflag": "float64",
+      "mqtt.hdrflags": "object",
+      "mqtt.kalive": "float64",
+      "mqtt.len": "float64",
+      "mqtt.msg": "object",
+      "mqtt.msgid": "float64",
+      "mqtt.msgtype": "float64",
+      "mqtt.proto_len": "float64",
+      "mqtt.protoname": "object",
+      "mqtt.qos": "float64",
+      "mqtt.retain": "float64",
+      "mqtt.sub.qos": "float64",
+      "mqtt.suback.qos": "float64",
+      "mqtt.ver": "float64",
+      "mqtt.willmsg": "float64",
+      "mqtt.willmsg_len": "float64",
+      "mqtt.willtopic": "float64",
+      "mqtt.willtopic_len": "float64"
+    },
+    "slowite.csv": {
+      "tcp.flags": "object",
+      "tcp.time_delta": "float64",
+      "tcp.len": "int64",
+      "mqtt.conack.flags": "object",
+      "mqtt.conack.flags.reserved": "float64",
+      "mqtt.conack.flags.sp": "float64",
+      "mqtt.conack.val": "float64",
+      "mqtt.conflag.cleansess": "float64",
+      "mqtt.conflag.passwd": "float64",
+      "mqtt.conflag.qos": "float64",
+      "mqtt.conflag.reserved": "float64",
+      "mqtt.conflag.retain": "float64",
+      "mqtt.conflag.uname": "float64",
+      "mqtt.conflag.willflag": "float64",
+      "mqtt.conflags": "object",
+      "mqtt.dupflag": "float64",
+      "mqtt.hdrflags": "object",
+      "mqtt.kalive": "float64",
+      "mqtt.len": "float64",
+      "mqtt.msg": "float64",
+      "mqtt.msgid": "float64",
+      "mqtt.msgtype": "float64",
+      "mqtt.proto_len": "float64",
+      "mqtt.protoname": "object",
+      "mqtt.qos": "float64",
+      "mqtt.retain": "float64",
+      "mqtt.sub.qos": "float64",
+      "mqtt.suback.qos": "float64",
+      "mqtt.ver": "float64",
+      "mqtt.willmsg": "float64",
+      "mqtt.willmsg_len": "float64",
+      "mqtt.willtopic": "float64",
+      "mqtt.willtopic_len": "float64"
+    },
+    "malaria.csv": {
+      "tcp.flags": "object",
+      "tcp.time_delta": "float64",
+      "tcp.len": "int64",
+      "mqtt.conack.flags": "object",
+      "mqtt.conack.flags.reserved": "float64",
+      "mqtt.conack.flags.sp": "float64",
+      "mqtt.conack.val": "float64",
+      "mqtt.conflag.cleansess": "float64",
+      "mqtt.conflag.passwd": "float64",
+      "mqtt.conflag.qos": "float64",
+      "mqtt.conflag.reserved": "float64",
+      "mqtt.conflag.retain": "float64",
+      "mqtt.conflag.uname": "float64",
+      "mqtt.conflag.willflag": "float64",
+      "mqtt.conflags": "object",
+      "mqtt.dupflag": "float64",
+      "mqtt.hdrflags": "object",
+      "mqtt.kalive": "float64",
+      "mqtt.len": "float64",
+      "mqtt.msg": "object",
+      "mqtt.msgid": "float64",
+      "mqtt.msgtype": "float64",
+      "mqtt.proto_len": "float64",
+      "mqtt.protoname": "object",
+      "mqtt.qos": "float64",
+      "mqtt.retain": "float64",
+      "mqtt.sub.qos": "float64",
+      "mqtt.suback.qos": "float64",
+      "mqtt.ver": "float64",
+      "mqtt.willmsg": "float64",
+      "mqtt.willmsg_len": "float64",
+      "mqtt.willtopic": "float64",
+      "mqtt.willtopic_len": "float64"
+    },
+    "malformed.csv": {
+      "tcp.flags": "object",
+      "tcp.time_delta": "float64",
+      "tcp.len": "int64",
+      "mqtt.conack.flags": "object",
+      "mqtt.conack.flags.reserved": "float64",
+      "mqtt.conack.flags.sp": "float64",
+      "mqtt.conack.val": "float64",
+      "mqtt.conflag.cleansess": "float64",
+      "mqtt.conflag.passwd": "float64",
+      "mqtt.conflag.qos": "float64",
+      "mqtt.conflag.reserved": "float64",
+      "mqtt.conflag.retain": "float64",
+      "mqtt.conflag.uname": "float64",
+      "mqtt.conflag.willflag": "float64",
+      "mqtt.conflags": "object",
+      "mqtt.dupflag": "float64",
+      "mqtt.hdrflags": "object",
+      "mqtt.kalive": "float64",
+      "mqtt.len": "float64",
+      "mqtt.msg": "object",
+      "mqtt.msgid": "float64",
+      "mqtt.msgtype": "float64",
+      "mqtt.proto_len": "float64",
+      "mqtt.protoname": "object",
+      "mqtt.qos": "float64",
+      "mqtt.retain": "float64",
+      "mqtt.sub.qos": "float64",
+      "mqtt.suback.qos": "float64",
+      "mqtt.ver": "float64",
+      "mqtt.willmsg": "float64",
+      "mqtt.willmsg_len": "float64",
+      "mqtt.willtopic": "float64",
+      "mqtt.willtopic_len": "float64"
+    },
+    "flood.csv": {
+      "tcp.flags": "object",
+      "tcp.time_delta": "float64",
+      "tcp.len": "int64",
+      "mqtt.conack.flags": "object",
+      "mqtt.conack.flags.reserved": "float64",
+      "mqtt.conack.flags.sp": "float64",
+      "mqtt.conack.val": "float64",
+      "mqtt.conflag.cleansess": "float64",
+      "mqtt.conflag.passwd": "float64",
+      "mqtt.conflag.qos": "float64",
+      "mqtt.conflag.reserved": "float64",
+      "mqtt.conflag.retain": "float64",
+      "mqtt.conflag.uname": "float64",
+      "mqtt.conflag.willflag": "float64",
+      "mqtt.conflags": "object",
+      "mqtt.dupflag": "float64",
+      "mqtt.hdrflags": "object",
+      "mqtt.kalive": "float64",
+      "mqtt.len": "float64",
+      "mqtt.msg": "object",
+      "mqtt.msgid": "float64",
+      "mqtt.msgtype": "float64",
+      "mqtt.proto_len": "float64",
+      "mqtt.protoname": "object",
+      "mqtt.qos": "float64",
+      "mqtt.retain": "float64",
+      "mqtt.sub.qos": "float64",
+      "mqtt.suback.qos": "float64",
+      "mqtt.ver": "float64",
+      "mqtt.willmsg": "float64",
+      "mqtt.willmsg_len": "float64",
+      "mqtt.willtopic": "float64",
+      "mqtt.willtopic_len": "float64"
+    },
+    "bruteforce.csv": {
+      "tcp.flags": "object",
+      "tcp.time_delta": "float64",
+      "tcp.len": "int64",
+      "mqtt.conack.flags": "object",
+      "mqtt.conack.flags.reserved": "float64",
+      "mqtt.conack.flags.sp": "float64",
+      "mqtt.conack.val": "float64",
+      "mqtt.conflag.cleansess": "float64",
+      "mqtt.conflag.passwd": "float64",
+      "mqtt.conflag.qos": "float64",
+      "mqtt.conflag.reserved": "float64",
+      "mqtt.conflag.retain": "float64",
+      "mqtt.conflag.uname": "float64",
+      "mqtt.conflag.willflag": "float64",
+      "mqtt.conflags": "object",
+      "mqtt.dupflag": "float64",
+      "mqtt.hdrflags": "object",
+      "mqtt.kalive": "float64",
+      "mqtt.len": "float64",
+      "mqtt.msg": "object",
+      "mqtt.msgid": "float64",
+      "mqtt.msgtype": "float64",
+      "mqtt.proto_len": "float64",
+      "mqtt.protoname": "object",
+      "mqtt.qos": "float64",
+      "mqtt.retain": "float64",
+      "mqtt.sub.qos": "float64",
+      "mqtt.suback.qos": "float64",
+      "mqtt.ver": "float64",
+      "mqtt.willmsg": "float64",
+      "mqtt.willmsg_len": "float64",
+      "mqtt.willtopic": "float64",
+      "mqtt.willtopic_len": "float64"
+    }
+  },
+  "source_per_feature": {
+    "tcp.flags": {
+      "null_values": 0,
+      "distinct_nonnull_values": 8,
+      "examples": [
+        "0x00000002",
+        "0x00000012",
+        "0x00000010",
+        "0x00000018",
+        "0x00000011",
+        "0x00000004"
+      ],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 0,
+          "distinct_nonnull_values": 5,
+          "examples": [
+            "0x00000002",
+            "0x00000012",
+            "0x00000010",
+            "0x00000018"
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 0,
+          "distinct_nonnull_values": 6,
+          "examples": [
+            "0x00000002",
+            "0x00000012",
+            "0x00000010",
+            "0x00000018"
+          ]
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 0,
+          "distinct_nonnull_values": 5,
+          "examples": [
+            "0x00000002",
+            "0x00000012",
+            "0x00000010",
+            "0x00000018"
+          ]
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 0,
+          "distinct_nonnull_values": 8,
+          "examples": [
+            "0x00000002",
+            "0x00000012",
+            "0x00000010",
+            "0x00000018"
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 0,
+          "distinct_nonnull_values": 5,
+          "examples": [
+            "0x00000002",
+            "0x00000012",
+            "0x00000010",
+            "0x00000018"
+          ]
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 0,
+          "distinct_nonnull_values": 5,
+          "examples": [
+            "0x00000002",
+            "0x00000012",
+            "0x00000010",
+            "0x00000018"
+          ]
+        }
+      }
+    },
+    "tcp.time_delta": {
+      "null_values": 0,
+      "distinct_nonnull_values": 23393,
+      "examples": [
+        "0.0",
+        "1.2e-05",
+        "1e-05",
+        "1.1e-05",
+        "9e-06",
+        "1.3e-05"
+      ],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 0,
+          "distinct_nonnull_values": 16232,
+          "examples": [
+            "0.0",
+            "1.2e-05",
+            "1e-05",
+            "1.1e-05"
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 0,
+          "distinct_nonnull_values": 1860,
+          "examples": [
+            "0.0",
+            "5.2e-05",
+            "1.2e-05",
+            "1e-05"
+          ]
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 0,
+          "distinct_nonnull_values": 5122,
+          "examples": [
+            "0.0",
+            "0.018431",
+            "0.018048",
+            "8.2e-05"
+          ]
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 0,
+          "distinct_nonnull_values": 2655,
+          "examples": [
+            "0.0",
+            "0.001304",
+            "0.000116",
+            "0.000302"
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 0,
+          "distinct_nonnull_values": 160,
+          "examples": [
+            "0.0",
+            "1.2e-05",
+            "1.1e-05",
+            "0.005738"
+          ]
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 0,
+          "distinct_nonnull_values": 2811,
+          "examples": [
+            "0.0",
+            "0.026297",
+            "9.5e-05",
+            "0.0003"
+          ]
+        }
+      }
+    },
+    "tcp.len": {
+      "null_values": 0,
+      "distinct_nonnull_values": 773,
+      "examples": [
+        "0",
+        "37",
+        "4",
+        "12",
+        "5",
+        "16"
+      ],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 0,
+          "distinct_nonnull_values": 17,
+          "examples": [
+            "0",
+            "37",
+            "4",
+            "12"
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 0,
+          "distinct_nonnull_values": 9,
+          "examples": [
+            "0",
+            "30",
+            "2",
+            "4"
+          ]
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 0,
+          "distinct_nonnull_values": 653,
+          "examples": [
+            "0",
+            "50",
+            "4",
+            "51"
+          ]
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 0,
+          "distinct_nonnull_values": 81,
+          "examples": [
+            "0",
+            "14",
+            "4",
+            "8"
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 0,
+          "distinct_nonnull_values": 85,
+          "examples": [
+            "0",
+            "37",
+            "4",
+            "32760"
+          ]
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 0,
+          "distinct_nonnull_values": 43,
+          "examples": [
+            "0",
+            "14",
+            "4",
+            "24"
+          ]
+        }
+      }
+    },
+    "mqtt.conack.flags": {
+      "null_values": 12077887,
+      "distinct_nonnull_values": 1,
+      "examples": [
+        "0x00000000"
+      ],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 11915706,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0x00000000"
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 8186,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0x00000000"
+          ]
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 130208,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0x00000000"
+          ]
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 10104,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0x00000000"
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 612,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0x00000000"
+          ]
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 13071,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0x00000000"
+          ]
+        }
+      }
+    },
+    "mqtt.conack.flags.reserved": {
+      "null_values": 12077887,
+      "distinct_nonnull_values": 1,
+      "examples": [
+        "0.0"
+      ],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 11915706,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 8186,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 130208,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 10104,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 612,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 13071,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        }
+      }
+    },
+    "mqtt.conack.flags.sp": {
+      "null_values": 12077887,
+      "distinct_nonnull_values": 1,
+      "examples": [
+        "0.0"
+      ],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 11915706,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 8186,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 130208,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 10104,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 612,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 13071,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        }
+      }
+    },
+    "mqtt.conack.val": {
+      "null_values": 12077887,
+      "distinct_nonnull_values": 2,
+      "examples": [
+        "0.0",
+        "5.0"
+      ],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 11915706,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 8186,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 130208,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 10104,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 612,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 13071,
+          "distinct_nonnull_values": 2,
+          "examples": [
+            "5.0",
+            "0.0"
+          ]
+        }
+      }
+    },
+    "mqtt.conflag.cleansess": {
+      "null_values": 12077887,
+      "distinct_nonnull_values": 1,
+      "examples": [
+        "1.0"
+      ],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 11915706,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "1.0"
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 8186,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "1.0"
+          ]
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 130208,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "1.0"
+          ]
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 10104,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "1.0"
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 612,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "1.0"
+          ]
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 13071,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "1.0"
+          ]
+        }
+      }
+    },
+    "mqtt.conflag.passwd": {
+      "null_values": 12077887,
+      "distinct_nonnull_values": 2,
+      "examples": [
+        "0.0",
+        "1.0"
+      ],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 11915706,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 8186,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 130208,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 10104,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 612,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 13071,
+          "distinct_nonnull_values": 2,
+          "examples": [
+            "0.0",
+            "1.0"
+          ]
+        }
+      }
+    },
+    "mqtt.conflag.qos": {
+      "null_values": 12077887,
+      "distinct_nonnull_values": 1,
+      "examples": [
+        "0.0"
+      ],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 11915706,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 8186,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 130208,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 10104,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 612,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 13071,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        }
+      }
+    },
+    "mqtt.conflag.reserved": {
+      "null_values": 12077887,
+      "distinct_nonnull_values": 1,
+      "examples": [
+        "0.0"
+      ],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 11915706,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 8186,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 130208,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 10104,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 612,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 13071,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        }
+      }
+    },
+    "mqtt.conflag.retain": {
+      "null_values": 12077887,
+      "distinct_nonnull_values": 1,
+      "examples": [
+        "0.0"
+      ],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 11915706,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 8186,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 130208,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 10104,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 612,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 13071,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        }
+      }
+    },
+    "mqtt.conflag.uname": {
+      "null_values": 12077887,
+      "distinct_nonnull_values": 2,
+      "examples": [
+        "0.0",
+        "1.0"
+      ],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 11915706,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 8186,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 130208,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 10104,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 612,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 13071,
+          "distinct_nonnull_values": 2,
+          "examples": [
+            "0.0",
+            "1.0"
+          ]
+        }
+      }
+    },
+    "mqtt.conflag.willflag": {
+      "null_values": 12077887,
+      "distinct_nonnull_values": 1,
+      "examples": [
+        "0.0"
+      ],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 11915706,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 8186,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 130208,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 10104,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 612,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 13071,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        }
+      }
+    },
+    "mqtt.conflags": {
+      "null_values": 12077887,
+      "distinct_nonnull_values": 3,
+      "examples": [
+        "0x00000002",
+        "0x00000082",
+        "0x000000c2"
+      ],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 11915706,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0x00000002"
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 8186,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0x00000002"
+          ]
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 130208,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0x00000002"
+          ]
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 10104,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0x00000002"
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 612,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0x00000002"
+          ]
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 13071,
+          "distinct_nonnull_values": 3,
+          "examples": [
+            "0x00000002",
+            "0x00000082",
+            "0x000000c2"
+          ]
+        }
+      }
+    },
+    "mqtt.dupflag": {
+      "null_values": 4716821,
+      "distinct_nonnull_values": 2,
+      "examples": [
+        "0.0",
+        "1.0"
+      ],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 4607919,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 9202,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 75792,
+          "distinct_nonnull_values": 2,
+          "examples": [
+            "0.0",
+            "1.0"
+          ]
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 9147,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 315,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 14446,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        }
+      }
+    },
+    "mqtt.hdrflags": {
+      "null_values": 4469419,
+      "distinct_nonnull_values": 13,
+      "examples": [
+        "0x00000010",
+        "0x00000020",
+        "0x00000082",
+        "0x00000090",
+        "0x00000030",
+        "0x000000c0"
+      ],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 4406185,
+          "distinct_nonnull_values": 7,
+          "examples": [
+            "0x00000010",
+            "0x00000020",
+            "0x00000082",
+            "0x00000090"
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 7170,
+          "distinct_nonnull_values": 2,
+          "examples": [
+            "0x00000010",
+            "0x00000020"
+          ]
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 36906,
+          "distinct_nonnull_values": 6,
+          "examples": [
+            "0x00000010",
+            "0x00000020",
+            "0x00000032",
+            "0x00000040"
+          ]
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 7268,
+          "distinct_nonnull_values": 9,
+          "examples": [
+            "0x00000010",
+            "0x00000020",
+            "0x00000082",
+            "0x00000090"
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 310,
+          "distinct_nonnull_values": 5,
+          "examples": [
+            "0x00000010",
+            "0x00000020",
+            "0x00000030",
+            "0x000000c0"
+          ]
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 11580,
+          "distinct_nonnull_values": 7,
+          "examples": [
+            "0x00000010",
+            "0x00000020",
+            "0x000000e0",
+            "0x00000082"
+          ]
+        }
+      }
+    },
+    "mqtt.kalive": {
+      "null_values": 12077887,
+      "distinct_nonnull_values": 6,
+      "examples": [
+        "60.0",
+        "65535.0",
+        "1.0",
+        "2.0",
+        "3.0",
+        "234.0"
+      ],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 11915706,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "60.0"
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 8186,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "65535.0"
+          ]
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 130208,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "60.0"
+          ]
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 10104,
+          "distinct_nonnull_values": 5,
+          "examples": [
+            "60.0",
+            "1.0",
+            "2.0",
+            "3.0"
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 612,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "60.0"
+          ]
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 13071,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "60.0"
+          ]
+        }
+      }
+    },
+    "mqtt.len": {
+      "null_values": 4469419,
+      "distinct_nonnull_values": 93,
+      "examples": [
+        "35.0",
+        "2.0",
+        "10.0",
+        "3.0",
+        "14.0",
+        "13.0"
+      ],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 4406185,
+          "distinct_nonnull_values": 16,
+          "examples": [
+            "35.0",
+            "2.0",
+            "10.0",
+            "3.0"
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 7170,
+          "distinct_nonnull_values": 2,
+          "examples": [
+            "30.0",
+            "2.0"
+          ]
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 36906,
+          "distinct_nonnull_values": 46,
+          "examples": [
+            "48.0",
+            "2.0",
+            "49.0",
+            "158.0"
+          ]
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 7268,
+          "distinct_nonnull_values": 38,
+          "examples": [
+            "12.0",
+            "2.0",
+            "6.0",
+            "3.0"
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 310,
+          "distinct_nonnull_values": 6,
+          "examples": [
+            "35.0",
+            "2.0",
+            "16.0",
+            "15.0"
+          ]
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 11580,
+          "distinct_nonnull_values": 34,
+          "examples": [
+            "12.0",
+            "2.0",
+            "22.0",
+            "26.0"
+          ]
+        }
+      }
+    },
+    "mqtt.msg": {
+      "null_values": 4716821,
+      "distinct_nonnull_values": 49961,
+      "examples": [
+        "2d3432",
+        "32",
+        "30",
+        "3738",
+        "31",
+        "3438"
+      ],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 4607919,
+          "distinct_nonnull_values": 505,
+          "examples": [
+            "2d3432",
+            "32",
+            "30",
+            "3738"
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 9202,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 75792,
+          "distinct_nonnull_values": 49366,
+          "examples": [
+            "6442613832306346364632444446663346364237306143643833333143413939613535384539464530356431454662466238666636334162326165386366656562624363644243304330354166664543464145453765316133396536",
+            "62623645654446613261463733464641356642463436413345343533643045434145453941443244653045636634314337394139364537443161454337343663413666314244663765306145656466663444424364653961374334663363616430326237456145393844",
+            "64626245663246454266653232383636324544323030433735364245383834383231463730356639374465454461653136324234666662306431656566624661446642373133614532466332634139334665436630666346416235343966426543",
+            "376143304232643866653843636233326634304535446366323761334143396532633239436533376136424541443544363336654139306666386635343935464231423245364235634362314232336530663237394639444437393837334362"
+          ]
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 9147,
+          "distinct_nonnull_values": 85,
+          "examples": [
+            "6d6f7371756974746f2076657273696f6e20312e362e39",
+            "3430",
+            "3435313630",
+            "74657374"
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 315,
+          "distinct_nonnull_values": 81,
+          "examples": [
+            "2d3432",
+            "313438",
+            "3334",
+            "3938"
+          ]
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 14446,
+          "distinct_nonnull_values": 16,
+          "examples": [
+            "6d6f7371756974746f2076657273696f6e20312e362e39",
+            "32323535207365636f6e6473",
+            "33372e3237",
+            "32323636207365636f6e6473"
+          ]
+        }
+      }
+    },
+    "mqtt.msgid": {
+      "null_values": 11987612,
+      "distinct_nonnull_values": 9998,
+      "examples": [
+        "2.0",
+        "3.0",
+        "5.0",
+        "7.0",
+        "4.0",
+        "8.0"
+      ],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 11915702,
+          "distinct_nonnull_values": 7,
+          "examples": [
+            "2.0",
+            "3.0",
+            "5.0",
+            "7.0"
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 9202,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 36951,
+          "distinct_nonnull_values": 9998,
+          "examples": [
+            "1.0",
+            "2.0",
+            "10.0",
+            "11.0"
+          ]
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 10647,
+          "distinct_nonnull_values": 4,
+          "examples": [
+            "1.0",
+            "2.0",
+            "11.0",
+            "12.0"
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 613,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 14497,
+          "distinct_nonnull_values": 2,
+          "examples": [
+            "1.0",
+            "2.0"
+          ]
+        }
+      }
+    },
+    "mqtt.msgtype": {
+      "null_values": 4469419,
+      "distinct_nonnull_values": 10,
+      "examples": [
+        "1.0",
+        "2.0",
+        "8.0",
+        "9.0",
+        "3.0",
+        "12.0"
+      ],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 4406185,
+          "distinct_nonnull_values": 7,
+          "examples": [
+            "1.0",
+            "2.0",
+            "8.0",
+            "9.0"
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 7170,
+          "distinct_nonnull_values": 2,
+          "examples": [
+            "1.0",
+            "2.0"
+          ]
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 36906,
+          "distinct_nonnull_values": 5,
+          "examples": [
+            "1.0",
+            "2.0",
+            "3.0",
+            "4.0"
+          ]
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 7268,
+          "distinct_nonnull_values": 8,
+          "examples": [
+            "1.0",
+            "2.0",
+            "8.0",
+            "9.0"
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 310,
+          "distinct_nonnull_values": 5,
+          "examples": [
+            "1.0",
+            "2.0",
+            "3.0",
+            "12.0"
+          ]
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 11580,
+          "distinct_nonnull_values": 6,
+          "examples": [
+            "1.0",
+            "2.0",
+            "14.0",
+            "8.0"
+          ]
+        }
+      }
+    },
+    "mqtt.proto_len": {
+      "null_values": 12077887,
+      "distinct_nonnull_values": 1,
+      "examples": [
+        "4.0"
+      ],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 11915706,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "4.0"
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 8186,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "4.0"
+          ]
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 130208,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "4.0"
+          ]
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 10104,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "4.0"
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 612,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "4.0"
+          ]
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 13071,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "4.0"
+          ]
+        }
+      }
+    },
+    "mqtt.protoname": {
+      "null_values": 12077887,
+      "distinct_nonnull_values": 1,
+      "examples": [
+        "MQTT"
+      ],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 11915706,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "MQTT"
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 8186,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "MQTT"
+          ]
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 130208,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "MQTT"
+          ]
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 10104,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "MQTT"
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 612,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "MQTT"
+          ]
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 13071,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "MQTT"
+          ]
+        }
+      }
+    },
+    "mqtt.qos": {
+      "null_values": 4716821,
+      "distinct_nonnull_values": 2,
+      "examples": [
+        "0.0",
+        "1.0"
+      ],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 4607919,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 9202,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 75792,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "1.0"
+          ]
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 9147,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 315,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 14446,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        }
+      }
+    },
+    "mqtt.retain": {
+      "null_values": 4716821,
+      "distinct_nonnull_values": 2,
+      "examples": [
+        "0.0",
+        "1.0"
+      ],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 4607919,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 9202,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 75792,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 9147,
+          "distinct_nonnull_values": 2,
+          "examples": [
+            "1.0",
+            "0.0"
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 315,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 14446,
+          "distinct_nonnull_values": 2,
+          "examples": [
+            "1.0",
+            "0.0"
+          ]
+        }
+      }
+    },
+    "mqtt.sub.qos": {
+      "null_values": 12081090,
+      "distinct_nonnull_values": 1,
+      "examples": [
+        "0.0"
+      ],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 11915709,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 9202,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 130223,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 10844,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 613,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 14499,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        }
+      }
+    },
+    "mqtt.suback.qos": {
+      "null_values": 12081090,
+      "distinct_nonnull_values": 1,
+      "examples": [
+        "0.0"
+      ],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 11915709,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 9202,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 130223,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 10844,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 613,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 14499,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "0.0"
+          ]
+        }
+      }
+    },
+    "mqtt.ver": {
+      "null_values": 12077887,
+      "distinct_nonnull_values": 1,
+      "examples": [
+        "4.0"
+      ],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 11915706,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "4.0"
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 8186,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "4.0"
+          ]
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 130208,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "4.0"
+          ]
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 10104,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "4.0"
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 612,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "4.0"
+          ]
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 13071,
+          "distinct_nonnull_values": 1,
+          "examples": [
+            "4.0"
+          ]
+        }
+      }
+    },
+    "mqtt.willmsg": {
+      "null_values": 12081179,
+      "distinct_nonnull_values": 0,
+      "examples": [],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 11915716,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 9202,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 130223,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 10924,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 613,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 14501,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        }
+      }
+    },
+    "mqtt.willmsg_len": {
+      "null_values": 12081179,
+      "distinct_nonnull_values": 0,
+      "examples": [],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 11915716,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 9202,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 130223,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 10924,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 613,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 14501,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        }
+      }
+    },
+    "mqtt.willtopic": {
+      "null_values": 12081179,
+      "distinct_nonnull_values": 0,
+      "examples": [],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 11915716,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 9202,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 130223,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 10924,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 613,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 14501,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        }
+      }
+    },
+    "mqtt.willtopic_len": {
+      "null_values": 12081179,
+      "distinct_nonnull_values": 0,
+      "examples": [],
+      "by_dataset": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_values": 11915716,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_values": 9202,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_values": 130223,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_values": 10924,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_values": 613,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_values": 14501,
+          "distinct_nonnull_values": 0,
+          "examples": []
+        }
+      }
+    }
+  },
+  "extracted_experiments": {
+    "A": {
+      "file": "results\\filter_compatibility_20261108\\test_a_mqtt_only.csv",
+      "rows": 21,
+      "features": {
+        "tcp.flags": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 21,
+          "empty_strings": 0,
+          "distinct_raw_values_including_empty": 1,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 1,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "0x0018"
+          ],
+          "raw_examples": [
+            "0x0018"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 0,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 1,
+          "inferred_match_examples": [],
+          "inferred_unmatched_examples": [
+            "0x0018"
+          ]
+        },
+        "tcp.time_delta": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 21,
+          "empty_strings": 0,
+          "distinct_raw_values_including_empty": 21,
+          "distinct_nonempty_values": 21,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 21,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "0.001333200",
+            "0.000931300",
+            "0.000132500",
+            "0.000024300",
+            "0.000000000",
+            "0.000747800"
+          ],
+          "raw_examples": [
+            "0.001333200",
+            "0.000931300",
+            "0.000132500",
+            "0.000024300",
+            "0.000000000",
+            "0.000747800"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 4,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 17,
+          "inferred_match_examples": [
+            "0.0",
+            "0.000772",
+            "0.000124",
+            "0.000569"
+          ],
+          "inferred_unmatched_examples": [
+            "0.0013332",
+            "0.0009313",
+            "0.0001325",
+            "2.43e-05",
+            "0.0007478",
+            "0.0002574"
+          ]
+        },
+        "tcp.len": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "int64",
+          "rows": 21,
+          "empty_strings": 0,
+          "distinct_raw_values_including_empty": 5,
+          "distinct_nonempty_values": 5,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 5,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "14",
+            "4",
+            "40",
+            "2",
+            "35"
+          ],
+          "raw_examples": [
+            "14",
+            "4",
+            "40",
+            "2",
+            "35"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 5,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "14",
+            "4",
+            "40",
+            "2",
+            "35"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.conack.flags": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 21,
+          "empty_strings": 17,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "0x00"
+          ],
+          "raw_examples": [
+            "",
+            "0x00"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 1,
+          "inferred_match_examples": [
+            "0"
+          ],
+          "inferred_unmatched_examples": [
+            "0x00"
+          ]
+        },
+        "mqtt.conack.flags.reserved": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 21,
+          "empty_strings": 17,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "False"
+          ],
+          "raw_examples": [
+            "",
+            "False"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.conack.flags.sp": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 21,
+          "empty_strings": 17,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "False"
+          ],
+          "raw_examples": [
+            "",
+            "False"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.conack.val": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 21,
+          "empty_strings": 17,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "0"
+          ],
+          "raw_examples": [
+            "",
+            "0"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0.0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.conflag.cleansess": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 21,
+          "empty_strings": 17,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "True",
+            ""
+          ],
+          "raw_examples": [
+            "True",
+            ""
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 2,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "True",
+            "0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.conflag.passwd": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 21,
+          "empty_strings": 17,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "False",
+            ""
+          ],
+          "raw_examples": [
+            "False",
+            ""
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 0,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 1,
+          "inferred_match_examples": [],
+          "inferred_unmatched_examples": [
+            "False"
+          ]
+        },
+        "mqtt.conflag.qos": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 21,
+          "empty_strings": 17,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "0",
+            ""
+          ],
+          "raw_examples": [
+            "0",
+            ""
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0.0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.conflag.reserved": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 21,
+          "empty_strings": 17,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "False",
+            ""
+          ],
+          "raw_examples": [
+            "False",
+            ""
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 0,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 1,
+          "inferred_match_examples": [],
+          "inferred_unmatched_examples": [
+            "False"
+          ]
+        },
+        "mqtt.conflag.retain": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 21,
+          "empty_strings": 17,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "False",
+            ""
+          ],
+          "raw_examples": [
+            "False",
+            ""
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 0,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 1,
+          "inferred_match_examples": [],
+          "inferred_unmatched_examples": [
+            "False"
+          ]
+        },
+        "mqtt.conflag.uname": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 21,
+          "empty_strings": 17,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "False",
+            ""
+          ],
+          "raw_examples": [
+            "False",
+            ""
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 0,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 1,
+          "inferred_match_examples": [],
+          "inferred_unmatched_examples": [
+            "False"
+          ]
+        },
+        "mqtt.conflag.willflag": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 21,
+          "empty_strings": 17,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "False",
+            ""
+          ],
+          "raw_examples": [
+            "False",
+            ""
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 0,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 1,
+          "inferred_match_examples": [],
+          "inferred_unmatched_examples": [
+            "False"
+          ]
+        },
+        "mqtt.conflags": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 21,
+          "empty_strings": 17,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "0x02",
+            ""
+          ],
+          "raw_examples": [
+            "0x02",
+            ""
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 1,
+          "inferred_match_examples": [
+            "0"
+          ],
+          "inferred_unmatched_examples": [
+            "0x02"
+          ]
+        },
+        "mqtt.dupflag": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 21,
+          "empty_strings": 14,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "False"
+          ],
+          "raw_examples": [
+            "",
+            "False"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.hdrflags": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 21,
+          "empty_strings": 0,
+          "distinct_raw_values_including_empty": 6,
+          "distinct_nonempty_values": 6,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 6,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "0x10",
+            "0x20",
+            "0x30",
+            "0xe0",
+            "0xc0",
+            "0xd0"
+          ],
+          "raw_examples": [
+            "0x10",
+            "0x20",
+            "0x30",
+            "0xe0",
+            "0xc0",
+            "0xd0"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 0,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 6,
+          "inferred_match_examples": [],
+          "inferred_unmatched_examples": [
+            "0x10",
+            "0x20",
+            "0x30",
+            "0xe0",
+            "0xc0",
+            "0xd0"
+          ]
+        },
+        "mqtt.kalive": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 21,
+          "empty_strings": 17,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "60",
+            ""
+          ],
+          "raw_examples": [
+            "60",
+            ""
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 2,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "60.0",
+            "0.0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.len": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "int64",
+          "rows": 21,
+          "empty_strings": 0,
+          "distinct_raw_values_including_empty": 5,
+          "distinct_nonempty_values": 5,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 5,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "12",
+            "2",
+            "38",
+            "0",
+            "33"
+          ],
+          "raw_examples": [
+            "12",
+            "2",
+            "38",
+            "0",
+            "33"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 5,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "12",
+            "2",
+            "38",
+            "0",
+            "33"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.msg": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 21,
+          "empty_strings": 14,
+          "distinct_raw_values_including_empty": 3,
+          "distinct_nonempty_values": 2,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 3,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "4d51545447756172642074657374206d657373616765",
+            "54656d70657261747572653a203238"
+          ],
+          "raw_examples": [
+            "",
+            "4d51545447756172642074657374206d657373616765",
+            "54656d70657261747572653a203238"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 2,
+          "inferred_match_examples": [
+            "0"
+          ],
+          "inferred_unmatched_examples": [
+            "4d51545447756172642074657374206d657373616765",
+            "54656d70657261747572653a203238"
+          ]
+        },
+        "mqtt.msgid": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 21,
+          "empty_strings": 21,
+          "distinct_raw_values_including_empty": 1,
+          "distinct_nonempty_values": 0,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 1,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            ""
+          ],
+          "raw_examples": [
+            ""
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0.0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.msgtype": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "int64",
+          "rows": 21,
+          "empty_strings": 0,
+          "distinct_raw_values_including_empty": 6,
+          "distinct_nonempty_values": 6,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 6,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "1",
+            "2",
+            "3",
+            "14",
+            "12",
+            "13"
+          ],
+          "raw_examples": [
+            "1",
+            "2",
+            "3",
+            "14",
+            "12",
+            "13"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 6,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "1",
+            "2",
+            "3",
+            "14",
+            "12",
+            "13"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.proto_len": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 21,
+          "empty_strings": 17,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "4",
+            ""
+          ],
+          "raw_examples": [
+            "4",
+            ""
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 2,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "4.0",
+            "0.0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.protoname": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 21,
+          "empty_strings": 17,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 1,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 1,
+          "occurrences_found_exactly_in_saved_vocabulary": 4,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 17,
+          "exact_match_examples": [
+            "MQTT"
+          ],
+          "exact_unmatched_examples": [
+            ""
+          ],
+          "raw_examples": [
+            "MQTT",
+            ""
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 2,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "MQTT",
+            "0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.qos": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 21,
+          "empty_strings": 14,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "0"
+          ],
+          "raw_examples": [
+            "",
+            "0"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0.0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.retain": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 21,
+          "empty_strings": 14,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "False"
+          ],
+          "raw_examples": [
+            "",
+            "False"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.sub.qos": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 21,
+          "empty_strings": 21,
+          "distinct_raw_values_including_empty": 1,
+          "distinct_nonempty_values": 0,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 1,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            ""
+          ],
+          "raw_examples": [
+            ""
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0.0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.suback.qos": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 21,
+          "empty_strings": 21,
+          "distinct_raw_values_including_empty": 1,
+          "distinct_nonempty_values": 0,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 1,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            ""
+          ],
+          "raw_examples": [
+            ""
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0.0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.ver": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 21,
+          "empty_strings": 17,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "4",
+            ""
+          ],
+          "raw_examples": [
+            "4",
+            ""
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 2,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "4.0",
+            "0.0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.willmsg": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 21,
+          "empty_strings": 21,
+          "distinct_raw_values_including_empty": 1,
+          "distinct_nonempty_values": 0,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 1,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            ""
+          ],
+          "raw_examples": [
+            ""
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0.0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.willmsg_len": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 21,
+          "empty_strings": 21,
+          "distinct_raw_values_including_empty": 1,
+          "distinct_nonempty_values": 0,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 1,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            ""
+          ],
+          "raw_examples": [
+            ""
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0.0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.willtopic": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 21,
+          "empty_strings": 21,
+          "distinct_raw_values_including_empty": 1,
+          "distinct_nonempty_values": 0,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 1,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            ""
+          ],
+          "raw_examples": [
+            ""
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0.0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.willtopic_len": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 21,
+          "empty_strings": 21,
+          "distinct_raw_values_including_empty": 1,
+          "distinct_nonempty_values": 0,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 1,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 21,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            ""
+          ],
+          "raw_examples": [
+            ""
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0.0"
+          ],
+          "inferred_unmatched_examples": []
+        }
+      }
+    },
+    "B": {
+      "file": "results\\filter_compatibility_20261108\\test_b_tcp_port.csv",
+      "rows": 70,
+      "features": {
+        "tcp.flags": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 70,
+          "empty_strings": 0,
+          "distinct_raw_values_including_empty": 5,
+          "distinct_nonempty_values": 5,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 5,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "0x0002",
+            "0x0012",
+            "0x0010",
+            "0x0018",
+            "0x0011"
+          ],
+          "raw_examples": [
+            "0x0002",
+            "0x0012",
+            "0x0010",
+            "0x0018",
+            "0x0011"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 0,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 5,
+          "inferred_match_examples": [],
+          "inferred_unmatched_examples": [
+            "0x0002",
+            "0x0012",
+            "0x0010",
+            "0x0018",
+            "0x0011"
+          ]
+        },
+        "tcp.time_delta": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 70,
+          "empty_strings": 0,
+          "distinct_raw_values_including_empty": 64,
+          "distinct_nonempty_values": 64,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 64,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "0.000000000",
+            "0.000097100",
+            "0.000043000",
+            "0.001333200",
+            "0.000028400",
+            "0.000931300"
+          ],
+          "raw_examples": [
+            "0.000000000",
+            "0.000097100",
+            "0.000043000",
+            "0.001333200",
+            "0.000028400",
+            "0.000931300"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 8,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 56,
+          "inferred_match_examples": [
+            "0.0",
+            "4.3e-05",
+            "1.4e-05",
+            "0.000772",
+            "0.000124",
+            "1.5e-05"
+          ],
+          "inferred_unmatched_examples": [
+            "9.71e-05",
+            "0.0013332",
+            "2.84e-05",
+            "0.0009313",
+            "6.34e-05",
+            "0.0001325"
+          ]
+        },
+        "tcp.len": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "int64",
+          "rows": 70,
+          "empty_strings": 0,
+          "distinct_raw_values_including_empty": 6,
+          "distinct_nonempty_values": 6,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 6,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "0",
+            "14",
+            "4",
+            "40",
+            "2",
+            "35"
+          ],
+          "raw_examples": [
+            "0",
+            "14",
+            "4",
+            "40",
+            "2",
+            "35"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 6,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0",
+            "14",
+            "4",
+            "40",
+            "2",
+            "35"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.conack.flags": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 70,
+          "empty_strings": 66,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "0x00"
+          ],
+          "raw_examples": [
+            "",
+            "0x00"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 1,
+          "inferred_match_examples": [
+            "0"
+          ],
+          "inferred_unmatched_examples": [
+            "0x00"
+          ]
+        },
+        "mqtt.conack.flags.reserved": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 70,
+          "empty_strings": 66,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "False"
+          ],
+          "raw_examples": [
+            "",
+            "False"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.conack.flags.sp": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 70,
+          "empty_strings": 66,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "False"
+          ],
+          "raw_examples": [
+            "",
+            "False"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.conack.val": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 70,
+          "empty_strings": 66,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "0"
+          ],
+          "raw_examples": [
+            "",
+            "0"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0.0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.conflag.cleansess": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 70,
+          "empty_strings": 66,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "True"
+          ],
+          "raw_examples": [
+            "",
+            "True"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 2,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0",
+            "True"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.conflag.passwd": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 70,
+          "empty_strings": 66,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "False"
+          ],
+          "raw_examples": [
+            "",
+            "False"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.conflag.qos": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 70,
+          "empty_strings": 66,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "0"
+          ],
+          "raw_examples": [
+            "",
+            "0"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0.0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.conflag.reserved": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 70,
+          "empty_strings": 66,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "False"
+          ],
+          "raw_examples": [
+            "",
+            "False"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.conflag.retain": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 70,
+          "empty_strings": 66,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "False"
+          ],
+          "raw_examples": [
+            "",
+            "False"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.conflag.uname": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 70,
+          "empty_strings": 66,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "False"
+          ],
+          "raw_examples": [
+            "",
+            "False"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.conflag.willflag": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 70,
+          "empty_strings": 66,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "False"
+          ],
+          "raw_examples": [
+            "",
+            "False"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.conflags": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 70,
+          "empty_strings": 66,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "0x02"
+          ],
+          "raw_examples": [
+            "",
+            "0x02"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 1,
+          "inferred_match_examples": [
+            "0"
+          ],
+          "inferred_unmatched_examples": [
+            "0x02"
+          ]
+        },
+        "mqtt.dupflag": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 70,
+          "empty_strings": 63,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "False"
+          ],
+          "raw_examples": [
+            "",
+            "False"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.hdrflags": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 70,
+          "empty_strings": 49,
+          "distinct_raw_values_including_empty": 7,
+          "distinct_nonempty_values": 6,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 7,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "0x10",
+            "0x20",
+            "0x30",
+            "0xe0",
+            "0xc0"
+          ],
+          "raw_examples": [
+            "",
+            "0x10",
+            "0x20",
+            "0x30",
+            "0xe0",
+            "0xc0"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 6,
+          "inferred_match_examples": [
+            "0"
+          ],
+          "inferred_unmatched_examples": [
+            "0x10",
+            "0x20",
+            "0x30",
+            "0xe0",
+            "0xc0",
+            "0xd0"
+          ]
+        },
+        "mqtt.kalive": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 70,
+          "empty_strings": 66,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "60"
+          ],
+          "raw_examples": [
+            "",
+            "60"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 2,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0.0",
+            "60.0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.len": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 70,
+          "empty_strings": 49,
+          "distinct_raw_values_including_empty": 6,
+          "distinct_nonempty_values": 5,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 6,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "12",
+            "2",
+            "38",
+            "0",
+            "33"
+          ],
+          "raw_examples": [
+            "",
+            "12",
+            "2",
+            "38",
+            "0",
+            "33"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 5,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0.0",
+            "12.0",
+            "2.0",
+            "38.0",
+            "33.0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.msg": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 70,
+          "empty_strings": 63,
+          "distinct_raw_values_including_empty": 3,
+          "distinct_nonempty_values": 2,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 3,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "4d51545447756172642074657374206d657373616765",
+            "54656d70657261747572653a203238"
+          ],
+          "raw_examples": [
+            "",
+            "4d51545447756172642074657374206d657373616765",
+            "54656d70657261747572653a203238"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 2,
+          "inferred_match_examples": [
+            "0"
+          ],
+          "inferred_unmatched_examples": [
+            "4d51545447756172642074657374206d657373616765",
+            "54656d70657261747572653a203238"
+          ]
+        },
+        "mqtt.msgid": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 70,
+          "empty_strings": 70,
+          "distinct_raw_values_including_empty": 1,
+          "distinct_nonempty_values": 0,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 1,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            ""
+          ],
+          "raw_examples": [
+            ""
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0.0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.msgtype": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 70,
+          "empty_strings": 49,
+          "distinct_raw_values_including_empty": 7,
+          "distinct_nonempty_values": 6,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 7,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "1",
+            "2",
+            "3",
+            "14",
+            "12"
+          ],
+          "raw_examples": [
+            "",
+            "1",
+            "2",
+            "3",
+            "14",
+            "12"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 7,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0.0",
+            "1.0",
+            "2.0",
+            "3.0",
+            "14.0",
+            "12.0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.proto_len": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 70,
+          "empty_strings": 66,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "4"
+          ],
+          "raw_examples": [
+            "",
+            "4"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 2,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0.0",
+            "4.0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.protoname": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 70,
+          "empty_strings": 66,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 1,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 1,
+          "occurrences_found_exactly_in_saved_vocabulary": 4,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 66,
+          "exact_match_examples": [
+            "MQTT"
+          ],
+          "exact_unmatched_examples": [
+            ""
+          ],
+          "raw_examples": [
+            "",
+            "MQTT"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 2,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0",
+            "MQTT"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.qos": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 70,
+          "empty_strings": 63,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "0"
+          ],
+          "raw_examples": [
+            "",
+            "0"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0.0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.retain": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "object",
+          "rows": 70,
+          "empty_strings": 63,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "False"
+          ],
+          "raw_examples": [
+            "",
+            "False"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.sub.qos": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 70,
+          "empty_strings": 70,
+          "distinct_raw_values_including_empty": 1,
+          "distinct_nonempty_values": 0,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 1,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            ""
+          ],
+          "raw_examples": [
+            ""
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0.0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.suback.qos": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 70,
+          "empty_strings": 70,
+          "distinct_raw_values_including_empty": 1,
+          "distinct_nonempty_values": 0,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 1,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            ""
+          ],
+          "raw_examples": [
+            ""
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0.0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.ver": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 70,
+          "empty_strings": 66,
+          "distinct_raw_values_including_empty": 2,
+          "distinct_nonempty_values": 1,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 2,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            "",
+            "4"
+          ],
+          "raw_examples": [
+            "",
+            "4"
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 2,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0.0",
+            "4.0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.willmsg": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 70,
+          "empty_strings": 70,
+          "distinct_raw_values_including_empty": 1,
+          "distinct_nonempty_values": 0,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 1,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            ""
+          ],
+          "raw_examples": [
+            ""
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0.0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.willmsg_len": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 70,
+          "empty_strings": 70,
+          "distinct_raw_values_including_empty": 1,
+          "distinct_nonempty_values": 0,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 1,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            ""
+          ],
+          "raw_examples": [
+            ""
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0.0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.willtopic": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 70,
+          "empty_strings": 70,
+          "distinct_raw_values_including_empty": 1,
+          "distinct_nonempty_values": 0,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 1,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            ""
+          ],
+          "raw_examples": [
+            ""
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0.0"
+          ],
+          "inferred_unmatched_examples": []
+        },
+        "mqtt.willtopic_len": {
+          "extracted_dtype_raw": "object",
+          "extracted_dtype_pandas_inferred": "float64",
+          "rows": 70,
+          "empty_strings": 70,
+          "distinct_raw_values_including_empty": 1,
+          "distinct_nonempty_values": 0,
+          "distinct_values_found_exactly_in_saved_vocabulary": 0,
+          "distinct_values_not_found_exactly_in_saved_vocabulary": 1,
+          "occurrences_found_exactly_in_saved_vocabulary": 0,
+          "occurrences_not_found_exactly_in_saved_vocabulary": 70,
+          "exact_match_examples": [],
+          "exact_unmatched_examples": [
+            ""
+          ],
+          "raw_examples": [
+            ""
+          ],
+          "distinct_values_found_after_pandas_inference_and_null_fill": 1,
+          "distinct_values_not_found_after_pandas_inference_and_null_fill": 0,
+          "inferred_match_examples": [
+            "0.0"
+          ],
+          "inferred_unmatched_examples": []
+        }
+      }
+    }
+  },
+  "interpretation": {
+    "raw_exact_membership": "TShark CSV cells are strings; exact membership uses saved pandas categories with empty strings preserved as values.",
+    "inferred_membership": "Separate diagnostic-only read using pandas CSV type inference and training null-fill value 0; no values were written back or used for predictions.",
+    "original_distinct": "Distinct non-null source scalars across all six full CSVs, counted by each source's dtype recorded in dataset_manifest.json.",
+    "vocabulary": "preprocessing.joblib categories are the saved frozen vocabularies; no model artifact was changed."
+  }
+}

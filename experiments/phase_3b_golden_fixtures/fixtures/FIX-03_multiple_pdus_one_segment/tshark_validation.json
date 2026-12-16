@@ -1,0 +1,207 @@
+{
+  "actual": {
+    "json_field_summaries": [
+      {
+        "dupflag": "0",
+        "len": "26",
+        "msgtype": "3",
+        "payload_match_alpha": false,
+        "payload_match_beta": false,
+        "qos": "0",
+        "retain": "0",
+        "topic_len": "12",
+        "topic_match_alpha": false,
+        "topic_match_beta": true
+      }
+    ],
+    "occurrence_summary": {
+      "frame": "4",
+      "mqtt.dupflag_occurrences": [
+        "False",
+        "False"
+      ],
+      "mqtt.len_occurrences": [
+        "28",
+        "26"
+      ],
+      "mqtt.msgtype_occurrences": [
+        "3",
+        "3"
+      ],
+      "mqtt.qos_occurrences": [
+        "0",
+        "0"
+      ],
+      "mqtt.retain_occurrences": [
+        "False",
+        "False"
+      ],
+      "mqtt.topic_len_occurrences": [
+        "13",
+        "12"
+      ],
+      "mqtt_msg_export_encoding": "hex_bytes_normalized_to_utf8_for_comparison",
+      "payload_match_order": [
+        true,
+        true
+      ],
+      "payload_occurrence_count": 2,
+      "pdu_a_payload_match": true,
+      "pdu_a_topic_match": true,
+      "pdu_b_payload_match": true,
+      "pdu_b_topic_match": true,
+      "topic_match_order": [
+        true,
+        true
+      ],
+      "topic_occurrence_count": 2
+    },
+    "tcp_sequence_acknowledgement_length_mismatches": []
+  },
+  "commands": {
+    "full_capture_field_export": [
+      "-n",
+      "-r",
+      "C:\\MQTTGuard\\experiments\\phase_3b_golden_fixtures\\fixtures\\FIX-03_multiple_pdus_one_segment\\traffic.pcap",
+      "-o",
+      "tcp.relative_sequence_numbers:FALSE",
+      "-o",
+      "tcp.desegment_tcp_streams:TRUE",
+      "-o",
+      "tcp.check_checksum:TRUE",
+      "-T",
+      "fields",
+      "-E",
+      "separator=\t",
+      "-E",
+      "occurrence=a",
+      "-E",
+      "aggregator=,",
+      "-E",
+      "quote=n",
+      "-e",
+      "frame.number",
+      "-e",
+      "tcp.seq_raw",
+      "-e",
+      "tcp.ack_raw",
+      "-e",
+      "tcp.len",
+      "-e",
+      "mqtt.msgtype",
+      "-e",
+      "mqtt.len",
+      "-e",
+      "mqtt.qos",
+      "-e",
+      "mqtt.dupflag",
+      "-e",
+      "mqtt.retain",
+      "-e",
+      "mqtt.topic_len",
+      "-e",
+      "mqtt.topic",
+      "-e",
+      "mqtt.msg",
+      "-e",
+      "_ws.col.Protocol"
+    ],
+    "mqtt_json_export": [
+      "-n",
+      "-r",
+      "C:\\MQTTGuard\\experiments\\phase_3b_golden_fixtures\\fixtures\\FIX-03_multiple_pdus_one_segment\\traffic.pcap",
+      "-o",
+      "tcp.relative_sequence_numbers:FALSE",
+      "-o",
+      "tcp.desegment_tcp_streams:TRUE",
+      "-o",
+      "tcp.check_checksum:TRUE",
+      "-Y",
+      "mqtt",
+      "-T",
+      "json"
+    ],
+    "mqtt_pdml_export": [
+      "-n",
+      "-r",
+      "C:\\MQTTGuard\\experiments\\phase_3b_golden_fixtures\\fixtures\\FIX-03_multiple_pdus_one_segment\\traffic.pcap",
+      "-o",
+      "tcp.relative_sequence_numbers:FALSE",
+      "-o",
+      "tcp.desegment_tcp_streams:TRUE",
+      "-o",
+      "tcp.check_checksum:TRUE",
+      "-Y",
+      "mqtt",
+      "-T",
+      "pdml"
+    ]
+  },
+  "counts": {
+    "decoded_frame_count": 5,
+    "mqtt_display_filter_matching_frame_numbers": [
+      "4"
+    ],
+    "mqtt_display_filter_matching_frames": 1,
+    "mqtt_msgtype_field_occurrences": 2,
+    "mqtt_pdu_objects_in_json": 1,
+    "mqtt_proto_blocks_in_pdml": 2,
+    "tcp_data_segments_expected": 1
+  },
+  "errors": [],
+  "expert": {
+    "errors_raw": [],
+    "meaningful_errors": [],
+    "meaningful_warnings": [],
+    "warnings_raw": []
+  },
+  "fixture_id": "FIX-03_multiple_pdus_one_segment",
+  "notes": [
+    "Confirmed: mqtt.desegment preference is absent in TShark 4.6.9",
+    "-Y mqtt matched 1 frame(s) ['4']; this is a frame match count, not a PDU count",
+    "PDU counts \u2014 field occurrence mqtt.msgtype=2, JSON mqtt objects=1, PDML mqtt proto blocks=2",
+    "Field export shows exactly two PUBLISH (msgtype=3) occurrences on frame 4",
+    "JSON mqtt object count is 1 (may differ from field occurrence count depending on how this TShark version nests repeated PDUs)",
+    "JSON object count mismatch tolerated only if field+PDML both show 2 PDUs",
+    "PDML contains exactly 2 mqtt protocol blocks",
+    "Both PDUs belong to the same TCP data segment (frame 4)",
+    "TShark independently verified exactly two separate MQTT PUBLISH PDUs in one TCP segment"
+  ],
+  "preferences_applied": {
+    "mqtt.desegment": "not_applicable_absent_in_4.6.9",
+    "tcp.check_checksum": "TRUE",
+    "tcp.desegment_tcp_streams": "TRUE",
+    "tcp.relative_sequence_numbers": "FALSE"
+  },
+  "preferences_discovered": {
+    "command_ok": true,
+    "mqtt_desegment_present": false,
+    "mqtt_preferences": {
+      "mqtt.default_version": "None",
+      "mqtt.show_msg_as_text": "FALSE"
+    },
+    "relevant_tcp_preferences": {
+      "tcp.analyze_sequence_numbers": "TRUE",
+      "tcp.check_checksum": "FALSE",
+      "tcp.desegment_tcp_streams": "TRUE",
+      "tcp.reassemble_out_of_order": "FALSE",
+      "tcp.relative_sequence_numbers": "TRUE"
+    },
+    "tcp_desegment_tcp_streams_default": "TRUE",
+    "tcp_desegment_tcp_streams_present": true
+  },
+  "raw_application_payload_retained": false,
+  "raw_topic_string_retained": false,
+  "status": "PASS",
+  "stderr": {
+    "expert_error": [],
+    "expert_warning": [],
+    "full_capture": [],
+    "json": [],
+    "pdml": []
+  },
+  "tshark_executable": "C:\\Program Files\\Wireshark\\tshark.exe",
+  "tshark_independently_verified_two_separate_pdus": true,
+  "tshark_version": "TShark (Wireshark) 4.6.9 (v4.6.9-0-g2d548b197c75).",
+  "validator": "TShark independent multi-PDU dissection"
+}

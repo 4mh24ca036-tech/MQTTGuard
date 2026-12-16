@@ -1,0 +1,1 @@
+FastAPI + Uvicorn ASGI server, scikit-learn pipeline loaded via joblib, pandas for chunked CSV processing; model artifacts are serialized as `frozen_pipeline.joblib` plus JSON feature/label metadata.

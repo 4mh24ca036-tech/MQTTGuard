@@ -1,0 +1,143 @@
+{
+  "capture": {
+    "expected_mqtt_pdu_count": 1,
+    "format": "libpcap 2.4",
+    "linktype": "Ethernet (1)",
+    "packet_count": 6,
+    "sha256": "67208fedb4b12f1463be6db2033b0ff2aa964e00d7c18743258665306892128c",
+    "tcp_data_segment_count": 2,
+    "tcp_handshake_frames": 3,
+    "timestamp_epoch_utc": "2024-01-01T00:00:00Z",
+    "timestamp_precision": "microseconds"
+  },
+  "design_reconciliation": {
+    "connection_semantics": "The task prose mentions one MQTT 3.1.1 connection; the approved FIX-02 frame map contains handshake + fragmented PUBLISH only (no CONNECT/CONNACK). This fixture follows the design: exactly one reconstructed PUBLISH PDU on port 1883.",
+    "remaining_length_varint": "The design states Fixed Header bytes 0x30, 0xDF, 0x12 for Remaining Length 2397. The correct MQTT Variable Byte Integer encoding of 2397 is 0xDD, 0x12 (93 + 18*128). 0xDF, 0x12 encodes 2399. This fixture uses 0xDD, 0x12 so the Remaining Length matches the 2400-byte PDU (3 header bytes + 2397).",
+    "status": "documented_deviation_required_for_valid_mqtt_encoding",
+    "teardown": "The design's explicit six-frame map ends with a broker ACK and has no FIN/RST. Consistent with that map, this fixture includes no TCP teardown frames."
+  },
+  "fixture_id": "FIX-02_tcp_fragmented_pdu",
+  "fixture_version": "1.0",
+  "fragmentation": {
+    "dup": 0,
+    "mqtt_pdu_wire_length_bytes": 2400,
+    "payload_length_bytes": 2381,
+    "qos": 0,
+    "remaining_length_bytes": 2397,
+    "remaining_length_varint_hex": "dd12",
+    "retain": 0,
+    "segment_1_sequence_range_inclusive": [
+      1001,
+      2400
+    ],
+    "segment_1_tcp_payload_length_bytes": 1400,
+    "segment_2_sequence_range_inclusive": [
+      2401,
+      3400
+    ],
+    "segment_2_tcp_payload_length_bytes": 1000,
+    "topic_length_bytes": 14
+  },
+  "generation_method": "Python 3 standard library handcrafted classic libpcap; Ethernet II, IPv4, TCP, and MQTT 3.1.1 bytes with computed IPv4/TCP checksums; one PUBLISH PDU split across two TCP segments",
+  "network": {
+    "initiator": {
+      "ip_address": "192.0.2.10",
+      "mac_address": "02:00:00:00:00:10",
+      "port": 54321
+    },
+    "responder": {
+      "ip_address": "192.0.2.20",
+      "mac_address": "02:00:00:00:00:20",
+      "port": 1883
+    },
+    "tcp_stream_id": "flow-192.0.2.10:54321-192.0.2.20:1883"
+  },
+  "packet_order": [
+    {
+      "direction": "initiator_to_responder",
+      "frame": 1,
+      "tcp_acknowledgement_number": 0,
+      "tcp_flags": "SYN",
+      "tcp_payload_length_bytes": 0,
+      "tcp_sequence_number": 1000,
+      "timestamp_offset_us": 0
+    },
+    {
+      "direction": "responder_to_initiator",
+      "frame": 2,
+      "tcp_acknowledgement_number": 1001,
+      "tcp_flags": "SYN,ACK",
+      "tcp_payload_length_bytes": 0,
+      "tcp_sequence_number": 5000,
+      "timestamp_offset_us": 5000
+    },
+    {
+      "direction": "initiator_to_responder",
+      "frame": 3,
+      "tcp_acknowledgement_number": 5001,
+      "tcp_flags": "ACK",
+      "tcp_payload_length_bytes": 0,
+      "tcp_sequence_number": 1001,
+      "timestamp_offset_us": 6000
+    },
+    {
+      "direction": "initiator_to_responder",
+      "frame": 4,
+      "mqtt_fragment": "publish_bytes_0_1399",
+      "mqtt_message_index": 0,
+      "mqtt_packet_type": "PUBLISH",
+      "note": "Incomplete MQTT PDU fragment; Fixed Header and topic present.",
+      "tcp_acknowledgement_number": 5001,
+      "tcp_flags": "ACK",
+      "tcp_payload_length_bytes": 1400,
+      "tcp_sequence_number": 1001,
+      "timestamp_offset_us": 10000
+    },
+    {
+      "direction": "initiator_to_responder",
+      "frame": 5,
+      "mqtt_fragment": "publish_bytes_1400_2399",
+      "mqtt_message_index": 0,
+      "mqtt_packet_type": "PUBLISH",
+      "note": "Completing fragment; reassembly yields one PUBLISH PDU.",
+      "tcp_acknowledgement_number": 5001,
+      "tcp_flags": "PSH,ACK",
+      "tcp_payload_length_bytes": 1000,
+      "tcp_sequence_number": 2401,
+      "timestamp_offset_us": 12000
+    },
+    {
+      "direction": "responder_to_initiator",
+      "frame": 6,
+      "tcp_acknowledgement_number": 3401,
+      "tcp_flags": "ACK",
+      "tcp_payload_length_bytes": 0,
+      "tcp_sequence_number": 5001,
+      "timestamp_offset_us": 15000
+    }
+  ],
+  "privacy": {
+    "note": "Metadata records only protocol fields, flags, lengths, and hashes.",
+    "raw_application_payload_retained_outside_traffic_pcap": false,
+    "raw_credentials_retained": false,
+    "raw_topic_string_retained_in_metadata": false
+  },
+  "python": {
+    "executable": "C:\\Users\\ACER\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "version": "3.13.7"
+  },
+  "tshark": {
+    "availability": "available",
+    "executable": "C:\\Program Files\\Wireshark\\tshark.exe",
+    "version": "TShark (Wireshark) 4.6.9 (v4.6.9-0-g2d548b197c75)."
+  },
+  "tshark_preferences_verified": {
+    "mqtt.desegment": "not present in TShark 4.6.9 preference catalog",
+    "mqtt_preferences_present": [
+      "mqtt.default_version",
+      "mqtt.show_msg_as_text"
+    ],
+    "tcp.desegment_tcp_streams": "TRUE (default; required for MQTT spanning segments)",
+    "tcp.relative_sequence_numbers": "forced FALSE during validation for absolute seq checks"
+  }
+}

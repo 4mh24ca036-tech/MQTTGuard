@@ -1,0 +1,110 @@
+# 知识卡导出索引文件
+schema_version: 1
+locale: en-US
+branch: Q0DeR-MaG1C-BrAnCh-Fo2-NoN-GiT-Or-No-C0MmIt
+nodes_managed: true
+exported_at: "2026-11-14T15:32:30Z"
+modules:
+    "":
+        dir_name: MQTTGuard MQTT Traffic Classification Platform
+        title: MQTTGuard MQTT Traffic Classification Platform
+        scope:
+            - FEATURE_COMPATIBILITY_ROOT_CAUSE_REPORT.md
+            - FEATURE_EXTRACTION_README.md
+            - FEATURE_REPRESENTATION_COMPARISON.md
+            - MODEL_FEATURE_COMPATIBILITY_REPORT.md
+            - PHASE_2C_DETAILED_FEATURE_DIAGNOSTIC.md
+            - PHASE_3A_DECISION_SUMMARY.md
+            - feature_design.json
+            - mosquitto-test.conf
+            - check_preprocessing_consistency.py
+            - evaluate_api.py
+            - inspect_pipeline.py
+            - inspect_predictions.py
+            - test_model.py
+            - test_prediction.py
+            - mqttguard_test.pcap
+            - nul
+        source_files: []
+        children:
+            - backend_api
+            - dashboard
+            - datasets
+            - feature_extraction
+            - ml_experiments
+            - results
+        depends_on: []
+        related_to: []
+    backend_api:
+        dir_name: MQTTGuard Prediction API
+        title: MQTTGuard Prediction API
+        scope:
+            - backend/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: dashboard
+            - path: results
+    dashboard:
+        dir_name: MQTTGuard Model Dashboard
+        title: MQTTGuard Model Dashboard
+        scope:
+            - dashboard/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: backend_api
+    datasets:
+        dir_name: MQTT Network Traffic Datasets & Recovery Artifacts
+        title: MQTT Network Traffic Datasets & Recovery Artifacts
+        scope:
+            - data/
+            - recovery/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to: []
+    feature_extraction:
+        dir_name: PCAP Feature Extraction & Validation Engine
+        title: PCAP Feature Extraction & Validation Engine
+        scope:
+            - src/
+            - tests/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: ml_experiments
+    ml_experiments:
+        dir_name: MQTTset Random Forest Experiment Suite
+        title: MQTTset Random Forest Experiment Suite
+        scope:
+            - experiments/
+            - models/
+        source_files: []
+        children:
+            - ml_experiments/rf_experiments
+        depends_on: []
+        related_to:
+            - path: feature_extraction
+    ml_experiments/rf_experiments:
+        dir_name: MQTTset Random Forest Baseline Replication
+        title: MQTTset Random Forest Baseline Replication
+        scope:
+            - models/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to: []
+    results:
+        dir_name: MQTTGuard Evaluation & Diagnostic Results Archive
+        title: MQTTGuard Evaluation & Diagnostic Results Archive
+        scope:
+            - results/
+        source_files: []
+        children: []
+        depends_on: []
+        related_to:
+            - path: backend_api

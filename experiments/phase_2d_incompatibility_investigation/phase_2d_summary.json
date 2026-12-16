@@ -1,0 +1,7005 @@
+{
+  "phase": "2D",
+  "read_only": true,
+  "predictions_made": false,
+  "model_modified": false,
+  "features": [
+    "tcp.flags",
+    "tcp.time_delta",
+    "tcp.len",
+    "mqtt.conack.flags",
+    "mqtt.conack.flags.reserved",
+    "mqtt.conack.flags.sp",
+    "mqtt.conack.val",
+    "mqtt.conflag.cleansess",
+    "mqtt.conflag.passwd",
+    "mqtt.conflag.qos",
+    "mqtt.conflag.reserved",
+    "mqtt.conflag.retain",
+    "mqtt.conflag.uname",
+    "mqtt.conflag.willflag",
+    "mqtt.conflags",
+    "mqtt.dupflag",
+    "mqtt.hdrflags",
+    "mqtt.kalive",
+    "mqtt.len",
+    "mqtt.msg",
+    "mqtt.msgid",
+    "mqtt.msgtype",
+    "mqtt.proto_len",
+    "mqtt.protoname",
+    "mqtt.qos",
+    "mqtt.retain",
+    "mqtt.sub.qos",
+    "mqtt.suback.qos",
+    "mqtt.ver",
+    "mqtt.willmsg",
+    "mqtt.willmsg_len",
+    "mqtt.willtopic",
+    "mqtt.willtopic_len"
+  ],
+  "inputs": {
+    "phase_2c_report": "C:\\MQTTGuard\\experiments\\phase_2c_representation_probe\\PHASE_2C_REPRESENTATION_PROBE_REPORT.md",
+    "phase_2c_code": "C:\\MQTTGuard\\experiments\\phase_2c_representation_probe\\representation_probe.py",
+    "phase_2c_summary": "C:\\MQTTGuard\\experiments\\phase_2c_representation_probe\\representation_probe_summary.json",
+    "features_json": "C:\\MQTTGuard\\models\\rf_baseline_seed7\\20261015_151127\\features.json",
+    "dataset_manifest": "C:\\MQTTGuard\\models\\rf_baseline_seed7\\20261015_151127\\dataset_manifest.json",
+    "preprocessing_implementation": "C:\\MQTTGuard\\models\\rf_baseline_seed7\\20261015_151127\\preprocessing.py",
+    "training_script": "C:\\MQTTGuard\\models\\rf_baseline_seed7\\20261015_151127\\train_rf.py",
+    "test_a_csv": "C:\\MQTTGuard\\results\\filter_compatibility_20261108\\test_a_mqtt_only.csv",
+    "test_b_csv": "C:\\MQTTGuard\\results\\filter_compatibility_20261108\\test_b_tcp_port.csv",
+    "original_dataset_csvs": [
+      "C:\\MQTTGuard\\data\\Data\\CSV\\legitimate_1w.csv",
+      "C:\\MQTTGuard\\data\\Data\\CSV\\slowite.csv",
+      "C:\\MQTTGuard\\data\\Data\\CSV\\malaria.csv",
+      "C:\\MQTTGuard\\data\\Data\\CSV\\malformed.csv",
+      "C:\\MQTTGuard\\data\\Data\\CSV\\flood.csv",
+      "C:\\MQTTGuard\\data\\Data\\CSV\\bruteforce.csv"
+    ],
+    "pcap_files_found_at_root_and_data": [
+      "C:\\MQTTGuard\\mqttguard_test.pcap"
+    ]
+  },
+  "original_dataset": {
+    "rows_scanned": 12081179,
+    "by_source": [
+      {
+        "source_file": "C:\\MQTTGuard\\data\\Data\\CSV\\legitimate_1w.csv",
+        "label": "legitimate",
+        "rows": 11915716,
+        "tcp_time_delta": {
+          "rows": 11915716,
+          "null_or_empty_count": 0,
+          "invalid_or_nonfinite_count": 0,
+          "numeric_count": 11915716,
+          "unique_numeric_values": 16232,
+          "minimum_seconds": 0.0,
+          "maximum_seconds": 60.001888,
+          "mean_seconds": 0.5078185146061721,
+          "median_seconds": 7.5e-05,
+          "quantiles_seconds": {
+            "min": 0.0,
+            "q1": 4e-06,
+            "median": 7.5e-05,
+            "q3": 0.998879,
+            "max": 60.001888
+          },
+          "absolute_magnitude_distribution": {
+            "less_than_or_equal_1us": 4737,
+            "greater_1us_to_100us": 7001211,
+            "greater_100us_to_1ms": 1733902,
+            "greater_1ms_to_10ms": 15,
+            "greater_10ms_to_1s": 2434597,
+            "at_least_1s": 741254
+          },
+          "written_decimal_places_distribution": {
+            "9": 11915716
+          },
+          "unique_raw_numeric_spellings": 16232,
+          "representative_values": [
+            "0.000003000",
+            "0.000004000",
+            "0.000002000",
+            "0.000005000",
+            "0.000008000",
+            "0.000007000",
+            "0.000009000",
+            "0.000010000",
+            "0.000006000",
+            "0.000011000",
+            "0.000019000",
+            "0.000018000"
+          ],
+          "most_common_values": [
+            {
+              "value": "0.000003000",
+              "count": 2086697
+            },
+            {
+              "value": "0.000004000",
+              "count": 643263
+            },
+            {
+              "value": "0.000002000",
+              "count": 596468
+            },
+            {
+              "value": "0.000005000",
+              "count": 513091
+            },
+            {
+              "value": "0.000007000",
+              "count": 275554
+            },
+            {
+              "value": "0.000008000",
+              "count": 257459
+            },
+            {
+              "value": "0.000009000",
+              "count": 212485
+            },
+            {
+              "value": "0.000010000",
+              "count": 207522
+            },
+            {
+              "value": "0.000006000",
+              "count": 179917
+            },
+            {
+              "value": "0.000018000",
+              "count": 85713
+            }
+          ]
+        },
+        "mqtt_field_empty_counts": {
+          "mqtt.conack.flags": 11915706,
+          "mqtt.conack.flags.reserved": 11915706,
+          "mqtt.conack.flags.sp": 11915706,
+          "mqtt.conack.val": 11915706,
+          "mqtt.conflag.cleansess": 11915706,
+          "mqtt.conflag.passwd": 11915706,
+          "mqtt.conflag.qos": 11915706,
+          "mqtt.conflag.reserved": 11915706,
+          "mqtt.conflag.retain": 11915706,
+          "mqtt.conflag.uname": 11915706,
+          "mqtt.conflag.willflag": 11915706,
+          "mqtt.conflags": 11915706,
+          "mqtt.dupflag": 4607919,
+          "mqtt.hdrflags": 4406185,
+          "mqtt.kalive": 11915706,
+          "mqtt.len": 4406185,
+          "mqtt.msg": 4607919,
+          "mqtt.msgid": 11915702,
+          "mqtt.msgtype": 4406185,
+          "mqtt.proto_len": 11915706,
+          "mqtt.protoname": 11915706,
+          "mqtt.qos": 4607919,
+          "mqtt.retain": 4607919,
+          "mqtt.sub.qos": 11915709,
+          "mqtt.suback.qos": 11915709,
+          "mqtt.ver": 11915706,
+          "mqtt.willmsg": 11915716,
+          "mqtt.willmsg_len": 11915716,
+          "mqtt.willtopic": 11915716,
+          "mqtt.willtopic_len": 11915716
+        },
+        "mqtt_field_null_counts": {
+          "tcp.time_delta": 0,
+          "mqtt.conack.flags": 11915706,
+          "mqtt.conack.flags.reserved": 11915706,
+          "mqtt.conack.flags.sp": 11915706,
+          "mqtt.conack.val": 11915706,
+          "mqtt.conflag.cleansess": 11915706,
+          "mqtt.conflag.passwd": 11915706,
+          "mqtt.conflag.qos": 11915706,
+          "mqtt.conflag.reserved": 11915706,
+          "mqtt.conflag.retain": 11915706,
+          "mqtt.conflag.uname": 11915706,
+          "mqtt.conflag.willflag": 11915706,
+          "mqtt.conflags": 11915706,
+          "mqtt.dupflag": 4607919,
+          "mqtt.hdrflags": 4406185,
+          "mqtt.kalive": 11915706,
+          "mqtt.len": 4406185,
+          "mqtt.msg": 4607919,
+          "mqtt.msgid": 11915702,
+          "mqtt.msgtype": 4406185,
+          "mqtt.proto_len": 11915706,
+          "mqtt.protoname": 11915706,
+          "mqtt.qos": 4607919,
+          "mqtt.retain": 4607919,
+          "mqtt.sub.qos": 11915709,
+          "mqtt.suback.qos": 11915709,
+          "mqtt.ver": 11915706,
+          "mqtt.willmsg": 11915716,
+          "mqtt.willmsg_len": 11915716,
+          "mqtt.willtopic": 11915716,
+          "mqtt.willtopic_len": 11915716
+        },
+        "packet_type_counts": {
+          "1": 10,
+          "12": 100850,
+          "13": 100850,
+          "2": 10,
+          "3": 7307797,
+          "8": 7,
+          "9": 7,
+          "<missing>": 4406185
+        },
+        "payload_nonnull_rows": 7307797,
+        "payload_distinct_values": 505,
+        "payload_examples": [
+          {
+            "value": "30",
+            "count": 2841430,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 1,
+            "utf8_text": "0",
+            "utf8_decodable": true
+          },
+          {
+            "value": "31",
+            "count": 1626135,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 1,
+            "utf8_text": "1",
+            "utf8_decodable": true
+          },
+          {
+            "value": "32",
+            "count": 1618310,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 1,
+            "utf8_text": "2",
+            "utf8_decodable": true
+          },
+          {
+            "value": "3331",
+            "count": 3067,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 2,
+            "utf8_text": "31",
+            "utf8_decodable": true
+          },
+          {
+            "value": "34",
+            "count": 3035,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 1,
+            "utf8_text": "4",
+            "utf8_decodable": true
+          },
+          {
+            "value": "3232",
+            "count": 3014,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 2,
+            "utf8_text": "22",
+            "utf8_decodable": true
+          },
+          {
+            "value": "3931",
+            "count": 2966,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 2,
+            "utf8_text": "91",
+            "utf8_decodable": true
+          },
+          {
+            "value": "3633",
+            "count": 2965,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 2,
+            "utf8_text": "63",
+            "utf8_decodable": true
+          }
+        ],
+        "source_csv": "legitimate_1w.csv",
+        "mqtt_msg_training_dtype": "object"
+      },
+      {
+        "source_file": "C:\\MQTTGuard\\data\\Data\\CSV\\slowite.csv",
+        "label": "slowite",
+        "rows": 9202,
+        "tcp_time_delta": {
+          "rows": 9202,
+          "null_or_empty_count": 0,
+          "invalid_or_nonfinite_count": 0,
+          "numeric_count": 9202,
+          "unique_numeric_values": 1860,
+          "minimum_seconds": 0.0,
+          "maximum_seconds": 0.204933,
+          "mean_seconds": 0.007857234514236035,
+          "median_seconds": 9.1e-05,
+          "quantiles_seconds": {
+            "min": 0.0,
+            "q1": 1e-05,
+            "median": 9.1e-05,
+            "q3": 0.000379,
+            "max": 0.204933
+          },
+          "absolute_magnitude_distribution": {
+            "less_than_or_equal_1us": 1024,
+            "greater_1us_to_100us": 3621,
+            "greater_100us_to_1ms": 3335,
+            "greater_1ms_to_10ms": 392,
+            "greater_10ms_to_1s": 830,
+            "at_least_1s": 0
+          },
+          "written_decimal_places_distribution": {
+            "9": 9202
+          },
+          "unique_raw_numeric_spellings": 1860,
+          "representative_values": [
+            "0.000000000",
+            "0.000010000",
+            "0.000009000",
+            "0.000011000",
+            "0.000006000",
+            "0.000008000",
+            "0.000007000",
+            "0.000012000",
+            "0.000014000",
+            "0.000015000",
+            "0.000013000",
+            "0.000005000"
+          ],
+          "most_common_values": [
+            {
+              "value": "0.000000000",
+              "count": 1024
+            },
+            {
+              "value": "0.000010000",
+              "count": 402
+            },
+            {
+              "value": "0.000009000",
+              "count": 256
+            },
+            {
+              "value": "0.000011000",
+              "count": 246
+            },
+            {
+              "value": "0.000006000",
+              "count": 236
+            },
+            {
+              "value": "0.000008000",
+              "count": 230
+            },
+            {
+              "value": "0.000007000",
+              "count": 216
+            },
+            {
+              "value": "0.000012000",
+              "count": 136
+            },
+            {
+              "value": "0.000014000",
+              "count": 133
+            },
+            {
+              "value": "0.000015000",
+              "count": 132
+            }
+          ]
+        },
+        "mqtt_field_empty_counts": {
+          "mqtt.conack.flags": 8186,
+          "mqtt.conack.flags.reserved": 8186,
+          "mqtt.conack.flags.sp": 8186,
+          "mqtt.conack.val": 8186,
+          "mqtt.conflag.cleansess": 8186,
+          "mqtt.conflag.passwd": 8186,
+          "mqtt.conflag.qos": 8186,
+          "mqtt.conflag.reserved": 8186,
+          "mqtt.conflag.retain": 8186,
+          "mqtt.conflag.uname": 8186,
+          "mqtt.conflag.willflag": 8186,
+          "mqtt.conflags": 8186,
+          "mqtt.dupflag": 9202,
+          "mqtt.hdrflags": 7170,
+          "mqtt.kalive": 8186,
+          "mqtt.len": 7170,
+          "mqtt.msg": 9202,
+          "mqtt.msgid": 9202,
+          "mqtt.msgtype": 7170,
+          "mqtt.proto_len": 8186,
+          "mqtt.protoname": 8186,
+          "mqtt.qos": 9202,
+          "mqtt.retain": 9202,
+          "mqtt.sub.qos": 9202,
+          "mqtt.suback.qos": 9202,
+          "mqtt.ver": 8186,
+          "mqtt.willmsg": 9202,
+          "mqtt.willmsg_len": 9202,
+          "mqtt.willtopic": 9202,
+          "mqtt.willtopic_len": 9202
+        },
+        "mqtt_field_null_counts": {
+          "tcp.time_delta": 0,
+          "mqtt.conack.flags": 8186,
+          "mqtt.conack.flags.reserved": 8186,
+          "mqtt.conack.flags.sp": 8186,
+          "mqtt.conack.val": 8186,
+          "mqtt.conflag.cleansess": 8186,
+          "mqtt.conflag.passwd": 8186,
+          "mqtt.conflag.qos": 8186,
+          "mqtt.conflag.reserved": 8186,
+          "mqtt.conflag.retain": 8186,
+          "mqtt.conflag.uname": 8186,
+          "mqtt.conflag.willflag": 8186,
+          "mqtt.conflags": 8186,
+          "mqtt.dupflag": 9202,
+          "mqtt.hdrflags": 7170,
+          "mqtt.kalive": 8186,
+          "mqtt.len": 7170,
+          "mqtt.msg": 9202,
+          "mqtt.msgid": 9202,
+          "mqtt.msgtype": 7170,
+          "mqtt.proto_len": 8186,
+          "mqtt.protoname": 8186,
+          "mqtt.qos": 9202,
+          "mqtt.retain": 9202,
+          "mqtt.sub.qos": 9202,
+          "mqtt.suback.qos": 9202,
+          "mqtt.ver": 8186,
+          "mqtt.willmsg": 9202,
+          "mqtt.willmsg_len": 9202,
+          "mqtt.willtopic": 9202,
+          "mqtt.willtopic_len": 9202
+        },
+        "packet_type_counts": {
+          "1": 1016,
+          "2": 1016,
+          "<missing>": 7170
+        },
+        "payload_nonnull_rows": 0,
+        "payload_distinct_values": 0,
+        "payload_examples": [],
+        "source_csv": "slowite.csv",
+        "mqtt_msg_training_dtype": "float64"
+      },
+      {
+        "source_file": "C:\\MQTTGuard\\data\\Data\\CSV\\malaria.csv",
+        "label": "dos",
+        "rows": 130223,
+        "tcp_time_delta": {
+          "rows": 130223,
+          "null_or_empty_count": 0,
+          "invalid_or_nonfinite_count": 0,
+          "numeric_count": 130223,
+          "unique_numeric_values": 5122,
+          "minimum_seconds": 0.0,
+          "maximum_seconds": 9.051672,
+          "mean_seconds": 0.01216016125415633,
+          "median_seconds": 3e-06,
+          "quantiles_seconds": {
+            "min": 0.0,
+            "q1": 1e-06,
+            "median": 3e-06,
+            "q3": 6.4e-05,
+            "max": 9.051672
+          },
+          "absolute_magnitude_distribution": {
+            "less_than_or_equal_1us": 58724,
+            "greater_1us_to_100us": 48791,
+            "greater_100us_to_1ms": 14736,
+            "greater_1ms_to_10ms": 6716,
+            "greater_10ms_to_1s": 814,
+            "at_least_1s": 442
+          },
+          "written_decimal_places_distribution": {
+            "9": 130223
+          },
+          "unique_raw_numeric_spellings": 5122,
+          "representative_values": [
+            "0.000001000",
+            "0.000000000",
+            "0.000003000",
+            "0.000002000",
+            "0.000004000",
+            "0.000005000",
+            "0.000061000",
+            "0.000062000",
+            "0.000063000",
+            "0.000027000",
+            "0.000006000",
+            "0.000060000"
+          ],
+          "most_common_values": [
+            {
+              "value": "0.000001000",
+              "count": 31492
+            },
+            {
+              "value": "0.000000000",
+              "count": 27232
+            },
+            {
+              "value": "0.000003000",
+              "count": 4890
+            },
+            {
+              "value": "0.000002000",
+              "count": 3612
+            },
+            {
+              "value": "0.000004000",
+              "count": 2237
+            },
+            {
+              "value": "0.000005000",
+              "count": 1317
+            },
+            {
+              "value": "0.000061000",
+              "count": 1163
+            },
+            {
+              "value": "0.000062000",
+              "count": 1153
+            },
+            {
+              "value": "0.000063000",
+              "count": 1092
+            },
+            {
+              "value": "0.000027000",
+              "count": 1078
+            }
+          ]
+        },
+        "mqtt_field_empty_counts": {
+          "mqtt.conack.flags": 130208,
+          "mqtt.conack.flags.reserved": 130208,
+          "mqtt.conack.flags.sp": 130208,
+          "mqtt.conack.val": 130208,
+          "mqtt.conflag.cleansess": 130208,
+          "mqtt.conflag.passwd": 130208,
+          "mqtt.conflag.qos": 130208,
+          "mqtt.conflag.reserved": 130208,
+          "mqtt.conflag.retain": 130208,
+          "mqtt.conflag.uname": 130208,
+          "mqtt.conflag.willflag": 130208,
+          "mqtt.conflags": 130208,
+          "mqtt.dupflag": 75792,
+          "mqtt.hdrflags": 36906,
+          "mqtt.kalive": 130208,
+          "mqtt.len": 36906,
+          "mqtt.msg": 75792,
+          "mqtt.msgid": 36951,
+          "mqtt.msgtype": 36906,
+          "mqtt.proto_len": 130208,
+          "mqtt.protoname": 130208,
+          "mqtt.qos": 75792,
+          "mqtt.retain": 75792,
+          "mqtt.sub.qos": 130223,
+          "mqtt.suback.qos": 130223,
+          "mqtt.ver": 130208,
+          "mqtt.willmsg": 130223,
+          "mqtt.willmsg_len": 130223,
+          "mqtt.willtopic": 130223,
+          "mqtt.willtopic_len": 130223
+        },
+        "mqtt_field_null_counts": {
+          "tcp.time_delta": 0,
+          "mqtt.conack.flags": 130208,
+          "mqtt.conack.flags.reserved": 130208,
+          "mqtt.conack.flags.sp": 130208,
+          "mqtt.conack.val": 130208,
+          "mqtt.conflag.cleansess": 130208,
+          "mqtt.conflag.passwd": 130208,
+          "mqtt.conflag.qos": 130208,
+          "mqtt.conflag.reserved": 130208,
+          "mqtt.conflag.retain": 130208,
+          "mqtt.conflag.uname": 130208,
+          "mqtt.conflag.willflag": 130208,
+          "mqtt.conflags": 130208,
+          "mqtt.dupflag": 75792,
+          "mqtt.hdrflags": 36906,
+          "mqtt.kalive": 130208,
+          "mqtt.len": 36906,
+          "mqtt.msg": 75792,
+          "mqtt.msgid": 36951,
+          "mqtt.msgtype": 36906,
+          "mqtt.proto_len": 130208,
+          "mqtt.protoname": 130208,
+          "mqtt.qos": 75792,
+          "mqtt.retain": 75792,
+          "mqtt.sub.qos": 130223,
+          "mqtt.suback.qos": 130223,
+          "mqtt.ver": 130208,
+          "mqtt.willmsg": 130223,
+          "mqtt.willmsg_len": 130223,
+          "mqtt.willtopic": 130223,
+          "mqtt.willtopic_len": 130223
+        },
+        "packet_type_counts": {
+          "1": 15,
+          "14": 15,
+          "2": 15,
+          "3": 54431,
+          "4": 38841,
+          "<missing>": 36906
+        },
+        "payload_nonnull_rows": 54431,
+        "payload_distinct_values": 49366,
+        "payload_examples": [
+          {
+            "value": "6643333943633062634537644146374331336544326537643534623644363039466238373834423465326261654645353839634664426439413145446566416541313141453641316665364664314532424339393034663245613444",
+            "count": 2,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 92,
+            "utf8_text": "fC39Cc0bcE7dAF7C13eD2e7d54b6D609Fb8784B4e2baeFE589cFdBd9A1EDefAeA11AE6A1fe6Fd1E2BC9904f2Ea4D",
+            "utf8_decodable": true
+          },
+          {
+            "value": "34643436443662454542324231644242304142424139393944336446666232624231323446624442616631626662463245663531303936373163333937633245343136646344386336394362344535446533384244646636434642463930",
+            "count": 2,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 94,
+            "utf8_text": "4d46D6bEEB2B1dBB0ABBA999D3dFfb2bB124FbDBaf1bfbF2Ef5109671c397c2E416dcD8c69Cb4E5De38BDdf6CFBF90",
+            "utf8_decodable": true
+          },
+          {
+            "value": "346432343432303444663932323632653641323841373766463746613730376339446545454539333936643166464432664233413742373641356446423136413436623863443962314542394341454365323844663262353233443532393435453636",
+            "count": 2,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 99,
+            "utf8_text": "4d244204Df92262e6A28A77fF7Fa707c9DeEEE9396d1fFD2fB3A7B76A5dFB16A46b8cD9b1EB9CAECe28Df2b523D52945E66",
+            "utf8_decodable": true
+          },
+          {
+            "value": "3163323562453032383232643438394441333763356663303135396162643536413037356630333041424134443245646339633963654242396132623445446342374434416430653262383031453063643861636664653365446532466165",
+            "count": 2,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 95,
+            "utf8_text": "1c25bE02822d489DA37c5fc0159abd56A075f030ABA4D2Edc9c9ceBB9a2b4EDcB7D4Ad0e2b801E0cd8acfde3eDe2Fae",
+            "utf8_decodable": true
+          },
+          {
+            "value": "3034633437363430394442323366324141444442394646454266613430634239664564343943373144443444653241614131333037643462316363664365656134653666433363393638444263433033623563383146414143316441453031373237623263453141653437396634",
+            "count": 2,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 110,
+            "utf8_text": "04c476409DB23f2AADDB9FFEBfa40cB9fEd49C71DD4De2AaA1307d4b1ccfCeea4e6fC3c968DBcC03b5c81FAAC1dAE01727b2cE1Ae479f4",
+            "utf8_decodable": true
+          },
+          {
+            "value": "624132393345624433393745333930314343463043644364333532616542313943383137623065413735383234304265613433613966333631363842426563383034444239633561313736356362386463626130323739353446463163",
+            "count": 2,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 93,
+            "utf8_text": "bA293EbD397E3901CCF0CdCd352aeB19C817b0eA758240Bea43a9f36168BBec804DB9c5a1765cb8dcba027954FF1c",
+            "utf8_decodable": true
+          },
+          {
+            "value": "333463463030373063464562373832373836393165633643323346654361413637363835373745336562453430464333653136443036374632456238464143616530393539343762316364354431423232463741634437333446384145336566376562",
+            "count": 2,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 99,
+            "utf8_text": "34cF0070cFEb78278691ec6C23FeCaA6768577E3ebE40FC3e16D067F2Eb8FACae095947b1cd5D1B22F7AcD734F8AE3ef7eb",
+            "utf8_decodable": true
+          },
+          {
+            "value": "633437364264614363366466436146426434416544644262656237386446376434616264386346423864644332463764363765444532366630373163386135623142356631353746664335333465443365326446424445646661413734436645",
+            "count": 2,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 96,
+            "utf8_text": "c476BdaCc6dfCaFBd4AeDdBbeb78dF7d4abd8cFB8ddC2F7d67eDE26f071c8a5b1B5f157FfC534eD3e2dFBDEdfaA74CfE",
+            "utf8_decodable": true
+          }
+        ],
+        "source_csv": "malaria.csv",
+        "mqtt_msg_training_dtype": "object"
+      },
+      {
+        "source_file": "C:\\MQTTGuard\\data\\Data\\CSV\\malformed.csv",
+        "label": "malformed",
+        "rows": 10924,
+        "tcp_time_delta": {
+          "rows": 10924,
+          "null_or_empty_count": 0,
+          "invalid_or_nonfinite_count": 0,
+          "numeric_count": 10924,
+          "unique_numeric_values": 2655,
+          "minimum_seconds": 0.0,
+          "maximum_seconds": 11.276017,
+          "mean_seconds": 0.024580016752105457,
+          "median_seconds": 0.000136,
+          "quantiles_seconds": {
+            "min": 0.0,
+            "q1": 4e-05,
+            "median": 0.000136,
+            "q3": 0.00100325,
+            "max": 11.276017
+          },
+          "absolute_magnitude_distribution": {
+            "less_than_or_equal_1us": 1313,
+            "greater_1us_to_100us": 3344,
+            "greater_100us_to_1ms": 3526,
+            "greater_1ms_to_10ms": 2428,
+            "greater_10ms_to_1s": 271,
+            "at_least_1s": 42
+          },
+          "written_decimal_places_distribution": {
+            "9": 10924
+          },
+          "unique_raw_numeric_spellings": 2655,
+          "representative_values": [
+            "0.000000000",
+            "0.000001000",
+            "0.000002000",
+            "0.000003000",
+            "0.000005000",
+            "0.000004000",
+            "0.000037000",
+            "0.000047000",
+            "0.000028000",
+            "0.000035000",
+            "0.000081000",
+            "0.000034000"
+          ],
+          "most_common_values": [
+            {
+              "value": "0.000000000",
+              "count": 1054
+            },
+            {
+              "value": "0.000001000",
+              "count": 259
+            },
+            {
+              "value": "0.000002000",
+              "count": 153
+            },
+            {
+              "value": "0.000003000",
+              "count": 128
+            },
+            {
+              "value": "0.000005000",
+              "count": 123
+            },
+            {
+              "value": "0.000004000",
+              "count": 121
+            },
+            {
+              "value": "0.000037000",
+              "count": 50
+            },
+            {
+              "value": "0.000047000",
+              "count": 50
+            },
+            {
+              "value": "0.000028000",
+              "count": 50
+            },
+            {
+              "value": "0.000035000",
+              "count": 49
+            }
+          ]
+        },
+        "mqtt_field_empty_counts": {
+          "mqtt.conack.flags": 10104,
+          "mqtt.conack.flags.reserved": 10104,
+          "mqtt.conack.flags.sp": 10104,
+          "mqtt.conack.val": 10104,
+          "mqtt.conflag.cleansess": 10104,
+          "mqtt.conflag.passwd": 10104,
+          "mqtt.conflag.qos": 10104,
+          "mqtt.conflag.reserved": 10104,
+          "mqtt.conflag.retain": 10104,
+          "mqtt.conflag.uname": 10104,
+          "mqtt.conflag.willflag": 10104,
+          "mqtt.conflags": 10104,
+          "mqtt.dupflag": 9147,
+          "mqtt.hdrflags": 7268,
+          "mqtt.kalive": 10104,
+          "mqtt.len": 7268,
+          "mqtt.msg": 9147,
+          "mqtt.msgid": 10647,
+          "mqtt.msgtype": 7268,
+          "mqtt.proto_len": 10104,
+          "mqtt.protoname": 10104,
+          "mqtt.qos": 9147,
+          "mqtt.retain": 9147,
+          "mqtt.sub.qos": 10844,
+          "mqtt.suback.qos": 10844,
+          "mqtt.ver": 10104,
+          "mqtt.willmsg": 10924,
+          "mqtt.willmsg_len": 10924,
+          "mqtt.willtopic": 10924,
+          "mqtt.willtopic_len": 10924
+        },
+        "mqtt_field_null_counts": {
+          "tcp.time_delta": 0,
+          "mqtt.conack.flags": 10104,
+          "mqtt.conack.flags.reserved": 10104,
+          "mqtt.conack.flags.sp": 10104,
+          "mqtt.conack.val": 10104,
+          "mqtt.conflag.cleansess": 10104,
+          "mqtt.conflag.passwd": 10104,
+          "mqtt.conflag.qos": 10104,
+          "mqtt.conflag.reserved": 10104,
+          "mqtt.conflag.retain": 10104,
+          "mqtt.conflag.uname": 10104,
+          "mqtt.conflag.willflag": 10104,
+          "mqtt.conflags": 10104,
+          "mqtt.dupflag": 9147,
+          "mqtt.hdrflags": 7268,
+          "mqtt.kalive": 10104,
+          "mqtt.len": 7268,
+          "mqtt.msg": 9147,
+          "mqtt.msgid": 10647,
+          "mqtt.msgtype": 7268,
+          "mqtt.proto_len": 10104,
+          "mqtt.protoname": 10104,
+          "mqtt.qos": 9147,
+          "mqtt.retain": 9147,
+          "mqtt.sub.qos": 10844,
+          "mqtt.suback.qos": 10844,
+          "mqtt.ver": 10104,
+          "mqtt.willmsg": 10924,
+          "mqtt.willmsg_len": 10924,
+          "mqtt.willtopic": 10924,
+          "mqtt.willtopic_len": 10924
+        },
+        "packet_type_counts": {
+          "1": 820,
+          "14": 1,
+          "2": 820,
+          "3": 1777,
+          "4": 39,
+          "5": 39,
+          "8": 80,
+          "9": 80,
+          "<missing>": 7268
+        },
+        "payload_nonnull_rows": 1777,
+        "payload_distinct_values": 85,
+        "payload_examples": [
+          {
+            "value": "74657374",
+            "count": 1559,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 4,
+            "utf8_text": "test",
+            "utf8_decodable": true
+          },
+          {
+            "value": "746573747465737474657374",
+            "count": 43,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 12,
+            "utf8_text": "testtesttest",
+            "utf8_decodable": true
+          },
+          {
+            "value": "6d6f7371756974746f2076657273696f6e20312e362e39",
+            "count": 40,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 23,
+            "utf8_text": "mosquitto version 1.6.9",
+            "utf8_decodable": true
+          },
+          {
+            "value": "3434",
+            "count": 15,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 2,
+            "utf8_text": "44",
+            "utf8_decodable": true
+          },
+          {
+            "value": "30",
+            "count": 12,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 1,
+            "utf8_text": "0",
+            "utf8_decodable": true
+          },
+          {
+            "value": "3433",
+            "count": 7,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 2,
+            "utf8_text": "43",
+            "utf8_decodable": true
+          },
+          {
+            "value": "32",
+            "count": 6,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 1,
+            "utf8_text": "2",
+            "utf8_decodable": true
+          },
+          {
+            "value": "3535333932",
+            "count": 4,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 5,
+            "utf8_text": "55392",
+            "utf8_decodable": true
+          }
+        ],
+        "source_csv": "malformed.csv",
+        "mqtt_msg_training_dtype": "object"
+      },
+      {
+        "source_file": "C:\\MQTTGuard\\data\\Data\\CSV\\flood.csv",
+        "label": "flood",
+        "rows": 613,
+        "tcp_time_delta": {
+          "rows": 613,
+          "null_or_empty_count": 0,
+          "invalid_or_nonfinite_count": 0,
+          "numeric_count": 613,
+          "unique_numeric_values": 160,
+          "minimum_seconds": -2e-06,
+          "maximum_seconds": 2.876853,
+          "mean_seconds": 0.33834962969004895,
+          "median_seconds": 1.7e-05,
+          "quantiles_seconds": {
+            "min": -2e-06,
+            "q1": 5e-06,
+            "median": 1.7e-05,
+            "q3": 3.8e-05,
+            "max": 2.876853
+          },
+          "absolute_magnitude_distribution": {
+            "less_than_or_equal_1us": 2,
+            "greater_1us_to_100us": 500,
+            "greater_100us_to_1ms": 1,
+            "greater_1ms_to_10ms": 3,
+            "greater_10ms_to_1s": 4,
+            "at_least_1s": 103
+          },
+          "written_decimal_places_distribution": {
+            "9": 613
+          },
+          "unique_raw_numeric_spellings": 160,
+          "representative_values": [
+            "0.000005000",
+            "0.000003000",
+            "0.000016000",
+            "0.000017000",
+            "0.000004000",
+            "0.000036000",
+            "0.000037000",
+            "0.000015000",
+            "0.000018000",
+            "0.000014000",
+            "0.000038000",
+            "0.000035000"
+          ],
+          "most_common_values": [
+            {
+              "value": "0.000005000",
+              "count": 69
+            },
+            {
+              "value": "0.000003000",
+              "count": 60
+            },
+            {
+              "value": "0.000016000",
+              "count": 44
+            },
+            {
+              "value": "0.000017000",
+              "count": 43
+            },
+            {
+              "value": "0.000004000",
+              "count": 43
+            },
+            {
+              "value": "0.000036000",
+              "count": 22
+            },
+            {
+              "value": "0.000037000",
+              "count": 21
+            },
+            {
+              "value": "0.000015000",
+              "count": 18
+            },
+            {
+              "value": "0.000018000",
+              "count": 16
+            },
+            {
+              "value": "0.000014000",
+              "count": 13
+            }
+          ]
+        },
+        "mqtt_field_empty_counts": {
+          "mqtt.conack.flags": 612,
+          "mqtt.conack.flags.reserved": 612,
+          "mqtt.conack.flags.sp": 612,
+          "mqtt.conack.val": 612,
+          "mqtt.conflag.cleansess": 612,
+          "mqtt.conflag.passwd": 612,
+          "mqtt.conflag.qos": 612,
+          "mqtt.conflag.reserved": 612,
+          "mqtt.conflag.retain": 612,
+          "mqtt.conflag.uname": 612,
+          "mqtt.conflag.willflag": 612,
+          "mqtt.conflags": 612,
+          "mqtt.dupflag": 315,
+          "mqtt.hdrflags": 310,
+          "mqtt.kalive": 612,
+          "mqtt.len": 310,
+          "mqtt.msg": 315,
+          "mqtt.msgid": 613,
+          "mqtt.msgtype": 310,
+          "mqtt.proto_len": 612,
+          "mqtt.protoname": 612,
+          "mqtt.qos": 315,
+          "mqtt.retain": 315,
+          "mqtt.sub.qos": 613,
+          "mqtt.suback.qos": 613,
+          "mqtt.ver": 612,
+          "mqtt.willmsg": 613,
+          "mqtt.willmsg_len": 613,
+          "mqtt.willtopic": 613,
+          "mqtt.willtopic_len": 613
+        },
+        "mqtt_field_null_counts": {
+          "tcp.time_delta": 0,
+          "mqtt.conack.flags": 612,
+          "mqtt.conack.flags.reserved": 612,
+          "mqtt.conack.flags.sp": 612,
+          "mqtt.conack.val": 612,
+          "mqtt.conflag.cleansess": 612,
+          "mqtt.conflag.passwd": 612,
+          "mqtt.conflag.qos": 612,
+          "mqtt.conflag.reserved": 612,
+          "mqtt.conflag.retain": 612,
+          "mqtt.conflag.uname": 612,
+          "mqtt.conflag.willflag": 612,
+          "mqtt.conflags": 612,
+          "mqtt.dupflag": 315,
+          "mqtt.hdrflags": 310,
+          "mqtt.kalive": 612,
+          "mqtt.len": 310,
+          "mqtt.msg": 315,
+          "mqtt.msgid": 613,
+          "mqtt.msgtype": 310,
+          "mqtt.proto_len": 612,
+          "mqtt.protoname": 612,
+          "mqtt.qos": 315,
+          "mqtt.retain": 315,
+          "mqtt.sub.qos": 613,
+          "mqtt.suback.qos": 613,
+          "mqtt.ver": 612,
+          "mqtt.willmsg": 613,
+          "mqtt.willmsg_len": 613,
+          "mqtt.willtopic": 613,
+          "mqtt.willtopic_len": 613
+        },
+        "packet_type_counts": {
+          "1": 1,
+          "12": 3,
+          "13": 3,
+          "2": 1,
+          "3": 295,
+          "<missing>": 310
+        },
+        "payload_nonnull_rows": 298,
+        "payload_distinct_values": 81,
+        "payload_examples": [
+          {
+            "value": "2d3337",
+            "count": 9,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 3,
+            "utf8_text": "-37",
+            "utf8_decodable": true
+          },
+          {
+            "value": "2d3230",
+            "count": 9,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 3,
+            "utf8_text": "-20",
+            "utf8_decodable": true
+          },
+          {
+            "value": "313436",
+            "count": 8,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 3,
+            "utf8_text": "146",
+            "utf8_decodable": true
+          },
+          {
+            "value": "313334",
+            "count": 7,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 3,
+            "utf8_text": "134",
+            "utf8_decodable": true
+          },
+          {
+            "value": "2d3135",
+            "count": 7,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 3,
+            "utf8_text": "-15",
+            "utf8_decodable": true
+          },
+          {
+            "value": "313338",
+            "count": 7,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 3,
+            "utf8_text": "138",
+            "utf8_decodable": true
+          },
+          {
+            "value": "3634",
+            "count": 6,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 2,
+            "utf8_text": "64",
+            "utf8_decodable": true
+          },
+          {
+            "value": "3736",
+            "count": 6,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 2,
+            "utf8_text": "76",
+            "utf8_decodable": true
+          }
+        ],
+        "source_csv": "flood.csv",
+        "mqtt_msg_training_dtype": "object"
+      },
+      {
+        "source_file": "C:\\MQTTGuard\\data\\Data\\CSV\\bruteforce.csv",
+        "label": "bruteforce",
+        "rows": 14501,
+        "tcp_time_delta": {
+          "rows": 14501,
+          "null_or_empty_count": 0,
+          "invalid_or_nonfinite_count": 0,
+          "numeric_count": 14501,
+          "unique_numeric_values": 2811,
+          "minimum_seconds": 0.0,
+          "maximum_seconds": 11.003791,
+          "mean_seconds": 0.0058058253223915585,
+          "median_seconds": 0.000133,
+          "quantiles_seconds": {
+            "min": 0.0,
+            "q1": 5.1e-05,
+            "median": 0.000133,
+            "q3": 0.001058,
+            "max": 11.003791
+          },
+          "absolute_magnitude_distribution": {
+            "less_than_or_equal_1us": 1961,
+            "greater_1us_to_100us": 4439,
+            "greater_100us_to_1ms": 4228,
+            "greater_1ms_to_10ms": 3599,
+            "greater_10ms_to_1s": 267,
+            "at_least_1s": 7
+          },
+          "written_decimal_places_distribution": {
+            "9": 14501
+          },
+          "unique_raw_numeric_spellings": 2811,
+          "representative_values": [
+            "0.000000000",
+            "0.000001000",
+            "0.000004000",
+            "0.000003000",
+            "0.000005000",
+            "0.000006000",
+            "0.000069000",
+            "0.000068000",
+            "0.000078000",
+            "0.000079000",
+            "0.000062000",
+            "0.000074000"
+          ],
+          "most_common_values": [
+            {
+              "value": "0.000000000",
+              "count": 1627
+            },
+            {
+              "value": "0.000001000",
+              "count": 334
+            },
+            {
+              "value": "0.000004000",
+              "count": 309
+            },
+            {
+              "value": "0.000003000",
+              "count": 128
+            },
+            {
+              "value": "0.000005000",
+              "count": 111
+            },
+            {
+              "value": "0.000006000",
+              "count": 87
+            },
+            {
+              "value": "0.000069000",
+              "count": 81
+            },
+            {
+              "value": "0.000068000",
+              "count": 80
+            },
+            {
+              "value": "0.000078000",
+              "count": 80
+            },
+            {
+              "value": "0.000079000",
+              "count": 78
+            }
+          ]
+        },
+        "mqtt_field_empty_counts": {
+          "mqtt.conack.flags": 13071,
+          "mqtt.conack.flags.reserved": 13071,
+          "mqtt.conack.flags.sp": 13071,
+          "mqtt.conack.val": 13071,
+          "mqtt.conflag.cleansess": 13071,
+          "mqtt.conflag.passwd": 13071,
+          "mqtt.conflag.qos": 13071,
+          "mqtt.conflag.reserved": 13071,
+          "mqtt.conflag.retain": 13071,
+          "mqtt.conflag.uname": 13071,
+          "mqtt.conflag.willflag": 13071,
+          "mqtt.conflags": 13071,
+          "mqtt.dupflag": 14446,
+          "mqtt.hdrflags": 11580,
+          "mqtt.kalive": 13071,
+          "mqtt.len": 11580,
+          "mqtt.msg": 14446,
+          "mqtt.msgid": 14497,
+          "mqtt.msgtype": 11580,
+          "mqtt.proto_len": 13071,
+          "mqtt.protoname": 13071,
+          "mqtt.qos": 14446,
+          "mqtt.retain": 14446,
+          "mqtt.sub.qos": 14499,
+          "mqtt.suback.qos": 14499,
+          "mqtt.ver": 13071,
+          "mqtt.willmsg": 14501,
+          "mqtt.willmsg_len": 14501,
+          "mqtt.willtopic": 14501,
+          "mqtt.willtopic_len": 14501
+        },
+        "mqtt_field_null_counts": {
+          "tcp.time_delta": 0,
+          "mqtt.conack.flags": 13071,
+          "mqtt.conack.flags.reserved": 13071,
+          "mqtt.conack.flags.sp": 13071,
+          "mqtt.conack.val": 13071,
+          "mqtt.conflag.cleansess": 13071,
+          "mqtt.conflag.passwd": 13071,
+          "mqtt.conflag.qos": 13071,
+          "mqtt.conflag.reserved": 13071,
+          "mqtt.conflag.retain": 13071,
+          "mqtt.conflag.uname": 13071,
+          "mqtt.conflag.willflag": 13071,
+          "mqtt.conflags": 13071,
+          "mqtt.dupflag": 14446,
+          "mqtt.hdrflags": 11580,
+          "mqtt.kalive": 13071,
+          "mqtt.len": 11580,
+          "mqtt.msg": 14446,
+          "mqtt.msgid": 14497,
+          "mqtt.msgtype": 11580,
+          "mqtt.proto_len": 13071,
+          "mqtt.protoname": 13071,
+          "mqtt.qos": 14446,
+          "mqtt.retain": 14446,
+          "mqtt.sub.qos": 14499,
+          "mqtt.suback.qos": 14499,
+          "mqtt.ver": 13071,
+          "mqtt.willmsg": 14501,
+          "mqtt.willmsg_len": 14501,
+          "mqtt.willtopic": 14501,
+          "mqtt.willtopic_len": 14501
+        },
+        "packet_type_counts": {
+          "1": 1430,
+          "14": 2,
+          "2": 1430,
+          "3": 55,
+          "8": 2,
+          "9": 2,
+          "<missing>": 11580
+        },
+        "payload_nonnull_rows": 55,
+        "payload_distinct_values": 16,
+        "payload_examples": [
+          {
+            "value": "746573747465737474657374",
+            "count": 40,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 12,
+            "utf8_text": "testtesttest",
+            "utf8_decodable": true
+          },
+          {
+            "value": "6d6f7371756974746f2076657273696f6e20312e362e39",
+            "count": 1,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 23,
+            "utf8_text": "mosquitto version 1.6.9",
+            "utf8_decodable": true
+          },
+          {
+            "value": "33372e3237",
+            "count": 1,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 5,
+            "utf8_text": "37.27",
+            "utf8_decodable": true
+          },
+          {
+            "value": "32323535207365636f6e6473",
+            "count": 1,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 12,
+            "utf8_text": "2255 seconds",
+            "utf8_decodable": true
+          },
+          {
+            "value": "33312e3033",
+            "count": 1,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 5,
+            "utf8_text": "31.03",
+            "utf8_decodable": true
+          },
+          {
+            "value": "32323737207365636f6e6473",
+            "count": 1,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 12,
+            "utf8_text": "2277 seconds",
+            "utf8_decodable": true
+          },
+          {
+            "value": "32352e3833",
+            "count": 1,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 5,
+            "utf8_text": "25.83",
+            "utf8_decodable": true
+          },
+          {
+            "value": "32323636207365636f6e6473",
+            "count": 1,
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 12,
+            "utf8_text": "2266 seconds",
+            "utf8_decodable": true
+          }
+        ],
+        "source_csv": "bruteforce.csv",
+        "mqtt_msg_training_dtype": "object"
+      }
+    ],
+    "training_dtype_by_source": [
+      {
+        "source_csv": "legitimate_1w.csv",
+        "label": "legitimate",
+        "rows": 11915716,
+        "tcp_time_delta_training_dtype": "float64",
+        "mqtt_msg_training_dtype": "object"
+      },
+      {
+        "source_csv": "slowite.csv",
+        "label": "slowite",
+        "rows": 9202,
+        "tcp_time_delta_training_dtype": "float64",
+        "mqtt_msg_training_dtype": "float64"
+      },
+      {
+        "source_csv": "malaria.csv",
+        "label": "dos",
+        "rows": 130223,
+        "tcp_time_delta_training_dtype": "float64",
+        "mqtt_msg_training_dtype": "object"
+      },
+      {
+        "source_csv": "malformed.csv",
+        "label": "malformed",
+        "rows": 10924,
+        "tcp_time_delta_training_dtype": "float64",
+        "mqtt_msg_training_dtype": "object"
+      },
+      {
+        "source_csv": "flood.csv",
+        "label": "flood",
+        "rows": 613,
+        "tcp_time_delta_training_dtype": "float64",
+        "mqtt_msg_training_dtype": "object"
+      },
+      {
+        "source_csv": "bruteforce.csv",
+        "label": "bruteforce",
+        "rows": 14501,
+        "tcp_time_delta_training_dtype": "float64",
+        "mqtt_msg_training_dtype": "object"
+      }
+    ],
+    "missing_counts_by_feature": {
+      "tcp.time_delta": 0,
+      "mqtt.conack.flags": 12077887,
+      "mqtt.conack.flags.reserved": 12077887,
+      "mqtt.conack.flags.sp": 12077887,
+      "mqtt.conack.val": 12077887,
+      "mqtt.conflag.cleansess": 12077887,
+      "mqtt.conflag.passwd": 12077887,
+      "mqtt.conflag.qos": 12077887,
+      "mqtt.conflag.reserved": 12077887,
+      "mqtt.conflag.retain": 12077887,
+      "mqtt.conflag.uname": 12077887,
+      "mqtt.conflag.willflag": 12077887,
+      "mqtt.conflags": 12077887,
+      "mqtt.dupflag": 4716821,
+      "mqtt.hdrflags": 4469419,
+      "mqtt.kalive": 12077887,
+      "mqtt.len": 4469419,
+      "mqtt.msg": 4716821,
+      "mqtt.msgid": 11987612,
+      "mqtt.msgtype": 4469419,
+      "mqtt.proto_len": 12077887,
+      "mqtt.protoname": 12077887,
+      "mqtt.qos": 4716821,
+      "mqtt.retain": 4716821,
+      "mqtt.sub.qos": 12081090,
+      "mqtt.suback.qos": 12081090,
+      "mqtt.ver": 12077887,
+      "mqtt.willmsg": 12081179,
+      "mqtt.willmsg_len": 12081179,
+      "mqtt.willtopic": 12081179,
+      "mqtt.willtopic_len": 12081179
+    },
+    "tcp_time_delta": {
+      "rows": 12081179,
+      "null_or_empty_count": 0,
+      "invalid_or_nonfinite_count": 0,
+      "numeric_count": 12081179,
+      "unique_numeric_values": 23393,
+      "minimum_seconds": -2e-06,
+      "maximum_seconds": 60.001888,
+      "mean_seconds": 0.5010468883243099,
+      "median_seconds": 7.3e-05,
+      "quantiles_seconds": {
+        "min": -2e-06,
+        "q1": 4e-06,
+        "median": 7.3e-05,
+        "q3": 0.998826,
+        "max": 60.001888
+      },
+      "absolute_magnitude_distribution": {
+        "less_than_or_equal_1us": 67761,
+        "greater_1us_to_100us": 7061906,
+        "greater_100us_to_1ms": 1759728,
+        "greater_1ms_to_10ms": 13153,
+        "greater_10ms_to_1s": 2436783,
+        "at_least_1s": 741848
+      },
+      "written_decimal_places_distribution": {
+        "9": 12081179
+      },
+      "unique_raw_numeric_spellings": 23393,
+      "representative_values": [
+        "0.000003000",
+        "0.000004000",
+        "0.000002000",
+        "0.000005000",
+        "0.000008000",
+        "0.000007000",
+        "0.000009000",
+        "0.000010000",
+        "0.000006000",
+        "0.000011000",
+        "0.000019000",
+        "0.000018000"
+      ],
+      "most_common_values": [
+        {
+          "value": "0.000003000",
+          "count": 2091909
+        },
+        {
+          "value": "0.000004000",
+          "count": 646040
+        },
+        {
+          "value": "0.000002000",
+          "count": 600266
+        },
+        {
+          "value": "0.000005000",
+          "count": 514836
+        },
+        {
+          "value": "0.000007000",
+          "count": 276825
+        },
+        {
+          "value": "0.000008000",
+          "count": 258523
+        },
+        {
+          "value": "0.000009000",
+          "count": 213297
+        },
+        {
+          "value": "0.000010000",
+          "count": 208313
+        },
+        {
+          "value": "0.000006000",
+          "count": 181348
+        },
+        {
+          "value": "0.000018000",
+          "count": 85933
+        }
+      ],
+      "training_dtype_by_source": {
+        "legitimate_1w.csv": "float64",
+        "slowite.csv": "float64",
+        "malaria.csv": "float64",
+        "malformed.csv": "float64",
+        "flood.csv": "float64",
+        "bruteforce.csv": "float64"
+      },
+      "per_source": {
+        "legitimate_1w.csv": {
+          "rows": 11915716,
+          "null_or_empty_count": 0,
+          "invalid_or_nonfinite_count": 0,
+          "numeric_count": 11915716,
+          "unique_numeric_values": 16232,
+          "minimum_seconds": 0.0,
+          "maximum_seconds": 60.001888,
+          "mean_seconds": 0.5078185146061721,
+          "median_seconds": 7.5e-05,
+          "quantiles_seconds": {
+            "min": 0.0,
+            "q1": 4e-06,
+            "median": 7.5e-05,
+            "q3": 0.998879,
+            "max": 60.001888
+          },
+          "absolute_magnitude_distribution": {
+            "less_than_or_equal_1us": 4737,
+            "greater_1us_to_100us": 7001211,
+            "greater_100us_to_1ms": 1733902,
+            "greater_1ms_to_10ms": 15,
+            "greater_10ms_to_1s": 2434597,
+            "at_least_1s": 741254
+          },
+          "written_decimal_places_distribution": {
+            "9": 11915716
+          },
+          "unique_raw_numeric_spellings": 16232,
+          "representative_values": [
+            "0.000003000",
+            "0.000004000",
+            "0.000002000",
+            "0.000005000",
+            "0.000008000",
+            "0.000007000",
+            "0.000009000",
+            "0.000010000",
+            "0.000006000",
+            "0.000011000",
+            "0.000019000",
+            "0.000018000"
+          ],
+          "most_common_values": [
+            {
+              "value": "0.000003000",
+              "count": 2086697
+            },
+            {
+              "value": "0.000004000",
+              "count": 643263
+            },
+            {
+              "value": "0.000002000",
+              "count": 596468
+            },
+            {
+              "value": "0.000005000",
+              "count": 513091
+            },
+            {
+              "value": "0.000007000",
+              "count": 275554
+            },
+            {
+              "value": "0.000008000",
+              "count": 257459
+            },
+            {
+              "value": "0.000009000",
+              "count": 212485
+            },
+            {
+              "value": "0.000010000",
+              "count": 207522
+            },
+            {
+              "value": "0.000006000",
+              "count": 179917
+            },
+            {
+              "value": "0.000018000",
+              "count": 85713
+            }
+          ]
+        },
+        "slowite.csv": {
+          "rows": 9202,
+          "null_or_empty_count": 0,
+          "invalid_or_nonfinite_count": 0,
+          "numeric_count": 9202,
+          "unique_numeric_values": 1860,
+          "minimum_seconds": 0.0,
+          "maximum_seconds": 0.204933,
+          "mean_seconds": 0.007857234514236035,
+          "median_seconds": 9.1e-05,
+          "quantiles_seconds": {
+            "min": 0.0,
+            "q1": 1e-05,
+            "median": 9.1e-05,
+            "q3": 0.000379,
+            "max": 0.204933
+          },
+          "absolute_magnitude_distribution": {
+            "less_than_or_equal_1us": 1024,
+            "greater_1us_to_100us": 3621,
+            "greater_100us_to_1ms": 3335,
+            "greater_1ms_to_10ms": 392,
+            "greater_10ms_to_1s": 830,
+            "at_least_1s": 0
+          },
+          "written_decimal_places_distribution": {
+            "9": 9202
+          },
+          "unique_raw_numeric_spellings": 1860,
+          "representative_values": [
+            "0.000000000",
+            "0.000010000",
+            "0.000009000",
+            "0.000011000",
+            "0.000006000",
+            "0.000008000",
+            "0.000007000",
+            "0.000012000",
+            "0.000014000",
+            "0.000015000",
+            "0.000013000",
+            "0.000005000"
+          ],
+          "most_common_values": [
+            {
+              "value": "0.000000000",
+              "count": 1024
+            },
+            {
+              "value": "0.000010000",
+              "count": 402
+            },
+            {
+              "value": "0.000009000",
+              "count": 256
+            },
+            {
+              "value": "0.000011000",
+              "count": 246
+            },
+            {
+              "value": "0.000006000",
+              "count": 236
+            },
+            {
+              "value": "0.000008000",
+              "count": 230
+            },
+            {
+              "value": "0.000007000",
+              "count": 216
+            },
+            {
+              "value": "0.000012000",
+              "count": 136
+            },
+            {
+              "value": "0.000014000",
+              "count": 133
+            },
+            {
+              "value": "0.000015000",
+              "count": 132
+            }
+          ]
+        },
+        "malaria.csv": {
+          "rows": 130223,
+          "null_or_empty_count": 0,
+          "invalid_or_nonfinite_count": 0,
+          "numeric_count": 130223,
+          "unique_numeric_values": 5122,
+          "minimum_seconds": 0.0,
+          "maximum_seconds": 9.051672,
+          "mean_seconds": 0.01216016125415633,
+          "median_seconds": 3e-06,
+          "quantiles_seconds": {
+            "min": 0.0,
+            "q1": 1e-06,
+            "median": 3e-06,
+            "q3": 6.4e-05,
+            "max": 9.051672
+          },
+          "absolute_magnitude_distribution": {
+            "less_than_or_equal_1us": 58724,
+            "greater_1us_to_100us": 48791,
+            "greater_100us_to_1ms": 14736,
+            "greater_1ms_to_10ms": 6716,
+            "greater_10ms_to_1s": 814,
+            "at_least_1s": 442
+          },
+          "written_decimal_places_distribution": {
+            "9": 130223
+          },
+          "unique_raw_numeric_spellings": 5122,
+          "representative_values": [
+            "0.000001000",
+            "0.000000000",
+            "0.000003000",
+            "0.000002000",
+            "0.000004000",
+            "0.000005000",
+            "0.000061000",
+            "0.000062000",
+            "0.000063000",
+            "0.000027000",
+            "0.000006000",
+            "0.000060000"
+          ],
+          "most_common_values": [
+            {
+              "value": "0.000001000",
+              "count": 31492
+            },
+            {
+              "value": "0.000000000",
+              "count": 27232
+            },
+            {
+              "value": "0.000003000",
+              "count": 4890
+            },
+            {
+              "value": "0.000002000",
+              "count": 3612
+            },
+            {
+              "value": "0.000004000",
+              "count": 2237
+            },
+            {
+              "value": "0.000005000",
+              "count": 1317
+            },
+            {
+              "value": "0.000061000",
+              "count": 1163
+            },
+            {
+              "value": "0.000062000",
+              "count": 1153
+            },
+            {
+              "value": "0.000063000",
+              "count": 1092
+            },
+            {
+              "value": "0.000027000",
+              "count": 1078
+            }
+          ]
+        },
+        "malformed.csv": {
+          "rows": 10924,
+          "null_or_empty_count": 0,
+          "invalid_or_nonfinite_count": 0,
+          "numeric_count": 10924,
+          "unique_numeric_values": 2655,
+          "minimum_seconds": 0.0,
+          "maximum_seconds": 11.276017,
+          "mean_seconds": 0.024580016752105457,
+          "median_seconds": 0.000136,
+          "quantiles_seconds": {
+            "min": 0.0,
+            "q1": 4e-05,
+            "median": 0.000136,
+            "q3": 0.00100325,
+            "max": 11.276017
+          },
+          "absolute_magnitude_distribution": {
+            "less_than_or_equal_1us": 1313,
+            "greater_1us_to_100us": 3344,
+            "greater_100us_to_1ms": 3526,
+            "greater_1ms_to_10ms": 2428,
+            "greater_10ms_to_1s": 271,
+            "at_least_1s": 42
+          },
+          "written_decimal_places_distribution": {
+            "9": 10924
+          },
+          "unique_raw_numeric_spellings": 2655,
+          "representative_values": [
+            "0.000000000",
+            "0.000001000",
+            "0.000002000",
+            "0.000003000",
+            "0.000005000",
+            "0.000004000",
+            "0.000037000",
+            "0.000047000",
+            "0.000028000",
+            "0.000035000",
+            "0.000081000",
+            "0.000034000"
+          ],
+          "most_common_values": [
+            {
+              "value": "0.000000000",
+              "count": 1054
+            },
+            {
+              "value": "0.000001000",
+              "count": 259
+            },
+            {
+              "value": "0.000002000",
+              "count": 153
+            },
+            {
+              "value": "0.000003000",
+              "count": 128
+            },
+            {
+              "value": "0.000005000",
+              "count": 123
+            },
+            {
+              "value": "0.000004000",
+              "count": 121
+            },
+            {
+              "value": "0.000037000",
+              "count": 50
+            },
+            {
+              "value": "0.000047000",
+              "count": 50
+            },
+            {
+              "value": "0.000028000",
+              "count": 50
+            },
+            {
+              "value": "0.000035000",
+              "count": 49
+            }
+          ]
+        },
+        "flood.csv": {
+          "rows": 613,
+          "null_or_empty_count": 0,
+          "invalid_or_nonfinite_count": 0,
+          "numeric_count": 613,
+          "unique_numeric_values": 160,
+          "minimum_seconds": -2e-06,
+          "maximum_seconds": 2.876853,
+          "mean_seconds": 0.33834962969004895,
+          "median_seconds": 1.7e-05,
+          "quantiles_seconds": {
+            "min": -2e-06,
+            "q1": 5e-06,
+            "median": 1.7e-05,
+            "q3": 3.8e-05,
+            "max": 2.876853
+          },
+          "absolute_magnitude_distribution": {
+            "less_than_or_equal_1us": 2,
+            "greater_1us_to_100us": 500,
+            "greater_100us_to_1ms": 1,
+            "greater_1ms_to_10ms": 3,
+            "greater_10ms_to_1s": 4,
+            "at_least_1s": 103
+          },
+          "written_decimal_places_distribution": {
+            "9": 613
+          },
+          "unique_raw_numeric_spellings": 160,
+          "representative_values": [
+            "0.000005000",
+            "0.000003000",
+            "0.000016000",
+            "0.000017000",
+            "0.000004000",
+            "0.000036000",
+            "0.000037000",
+            "0.000015000",
+            "0.000018000",
+            "0.000014000",
+            "0.000038000",
+            "0.000035000"
+          ],
+          "most_common_values": [
+            {
+              "value": "0.000005000",
+              "count": 69
+            },
+            {
+              "value": "0.000003000",
+              "count": 60
+            },
+            {
+              "value": "0.000016000",
+              "count": 44
+            },
+            {
+              "value": "0.000017000",
+              "count": 43
+            },
+            {
+              "value": "0.000004000",
+              "count": 43
+            },
+            {
+              "value": "0.000036000",
+              "count": 22
+            },
+            {
+              "value": "0.000037000",
+              "count": 21
+            },
+            {
+              "value": "0.000015000",
+              "count": 18
+            },
+            {
+              "value": "0.000018000",
+              "count": 16
+            },
+            {
+              "value": "0.000014000",
+              "count": 13
+            }
+          ]
+        },
+        "bruteforce.csv": {
+          "rows": 14501,
+          "null_or_empty_count": 0,
+          "invalid_or_nonfinite_count": 0,
+          "numeric_count": 14501,
+          "unique_numeric_values": 2811,
+          "minimum_seconds": 0.0,
+          "maximum_seconds": 11.003791,
+          "mean_seconds": 0.0058058253223915585,
+          "median_seconds": 0.000133,
+          "quantiles_seconds": {
+            "min": 0.0,
+            "q1": 5.1e-05,
+            "median": 0.000133,
+            "q3": 0.001058,
+            "max": 11.003791
+          },
+          "absolute_magnitude_distribution": {
+            "less_than_or_equal_1us": 1961,
+            "greater_1us_to_100us": 4439,
+            "greater_100us_to_1ms": 4228,
+            "greater_1ms_to_10ms": 3599,
+            "greater_10ms_to_1s": 267,
+            "at_least_1s": 7
+          },
+          "written_decimal_places_distribution": {
+            "9": 14501
+          },
+          "unique_raw_numeric_spellings": 2811,
+          "representative_values": [
+            "0.000000000",
+            "0.000001000",
+            "0.000004000",
+            "0.000003000",
+            "0.000005000",
+            "0.000006000",
+            "0.000069000",
+            "0.000068000",
+            "0.000078000",
+            "0.000079000",
+            "0.000062000",
+            "0.000074000"
+          ],
+          "most_common_values": [
+            {
+              "value": "0.000000000",
+              "count": 1627
+            },
+            {
+              "value": "0.000001000",
+              "count": 334
+            },
+            {
+              "value": "0.000004000",
+              "count": 309
+            },
+            {
+              "value": "0.000003000",
+              "count": 128
+            },
+            {
+              "value": "0.000005000",
+              "count": 111
+            },
+            {
+              "value": "0.000006000",
+              "count": 87
+            },
+            {
+              "value": "0.000069000",
+              "count": 81
+            },
+            {
+              "value": "0.000068000",
+              "count": 80
+            },
+            {
+              "value": "0.000078000",
+              "count": 80
+            },
+            {
+              "value": "0.000079000",
+              "count": 78
+            }
+          ]
+        }
+      },
+      "saved_vocabulary_category_count": 23393,
+      "sample_values_from_training_csvs": [
+        "0.000003000",
+        "0.000004000",
+        "0.000002000",
+        "0.000000000",
+        "0.000010000",
+        "0.000009000",
+        "0.000001000",
+        "0.000000000",
+        "0.000003000",
+        "0.000000000",
+        "0.000001000",
+        "0.000002000",
+        "0.000005000",
+        "0.000003000",
+        "0.000016000",
+        "0.000000000",
+        "0.000001000",
+        "0.000004000"
+      ]
+    },
+    "mqtt_msg": {
+      "training_dtype_by_source": {
+        "legitimate_1w.csv": "object",
+        "slowite.csv": "float64",
+        "malaria.csv": "object",
+        "malformed.csv": "object",
+        "flood.csv": "object",
+        "bruteforce.csv": "object"
+      },
+      "training_nonnull_payload_rows": 7364358,
+      "training_distinct_nonnull_payload_values": 49961,
+      "payload_categories_appearing_in_one_class": 49869,
+      "payload_categories_appearing_in_multiple_classes": 92,
+      "classes": {
+        "legitimate": {
+          "nonempty_payload_rows": 7307797,
+          "distinct_payload_values": 505,
+          "most_common_values": [
+            {
+              "value": "30",
+              "count": 2841430
+            },
+            {
+              "value": "31",
+              "count": 1626135
+            },
+            {
+              "value": "32",
+              "count": 1618310
+            },
+            {
+              "value": "3331",
+              "count": 3067
+            },
+            {
+              "value": "34",
+              "count": 3035
+            }
+          ]
+        },
+        "slowite": {
+          "nonempty_payload_rows": 0,
+          "distinct_payload_values": 0,
+          "most_common_values": []
+        },
+        "dos": {
+          "nonempty_payload_rows": 54431,
+          "distinct_payload_values": 49366,
+          "most_common_values": [
+            {
+              "value": "6643333943633062634537644146374331336544326537643534623644363039466238373834423465326261654645353839634664426439413145446566416541313141453641316665364664314532424339393034663245613444",
+              "count": 2
+            },
+            {
+              "value": "34643436443662454542324231644242304142424139393944336446666232624231323446624442616631626662463245663531303936373163333937633245343136646344386336394362344535446533384244646636434642463930",
+              "count": 2
+            },
+            {
+              "value": "346432343432303444663932323632653641323841373766463746613730376339446545454539333936643166464432664233413742373641356446423136413436623863443962314542394341454365323844663262353233443532393435453636",
+              "count": 2
+            },
+            {
+              "value": "3163323562453032383232643438394441333763356663303135396162643536413037356630333041424134443245646339633963654242396132623445446342374434416430653262383031453063643861636664653365446532466165",
+              "count": 2
+            },
+            {
+              "value": "3034633437363430394442323366324141444442394646454266613430634239664564343943373144443444653241614131333037643462316363664365656134653666433363393638444263433033623563383146414143316441453031373237623263453141653437396634",
+              "count": 2
+            }
+          ]
+        },
+        "malformed": {
+          "nonempty_payload_rows": 1777,
+          "distinct_payload_values": 85,
+          "most_common_values": [
+            {
+              "value": "74657374",
+              "count": 1559
+            },
+            {
+              "value": "746573747465737474657374",
+              "count": 43
+            },
+            {
+              "value": "6d6f7371756974746f2076657273696f6e20312e362e39",
+              "count": 40
+            },
+            {
+              "value": "3434",
+              "count": 15
+            },
+            {
+              "value": "30",
+              "count": 12
+            }
+          ]
+        },
+        "flood": {
+          "nonempty_payload_rows": 298,
+          "distinct_payload_values": 81,
+          "most_common_values": [
+            {
+              "value": "2d3337",
+              "count": 9
+            },
+            {
+              "value": "2d3230",
+              "count": 9
+            },
+            {
+              "value": "313436",
+              "count": 8
+            },
+            {
+              "value": "313334",
+              "count": 7
+            },
+            {
+              "value": "2d3135",
+              "count": 7
+            }
+          ]
+        },
+        "bruteforce": {
+          "nonempty_payload_rows": 55,
+          "distinct_payload_values": 16,
+          "most_common_values": [
+            {
+              "value": "746573747465737474657374",
+              "count": 40
+            },
+            {
+              "value": "6d6f7371756974746f2076657273696f6e20312e362e39",
+              "count": 1
+            },
+            {
+              "value": "33372e3237",
+              "count": 1
+            },
+            {
+              "value": "32323535207365636f6e6473",
+              "count": 1
+            },
+            {
+              "value": "33312e3033",
+              "count": 1
+            }
+          ]
+        }
+      },
+      "most_common_payload_values": [
+        {
+          "value": "30",
+          "rows": 2841442,
+          "classes": {
+            "legitimate": 2841430,
+            "malformed": 12
+          },
+          "class_count": 2,
+          "is_empty": false,
+          "is_valid_hex": true,
+          "byte_length": 1,
+          "utf8_text": "0",
+          "utf8_decodable": true
+        },
+        {
+          "value": "31",
+          "rows": 1626137,
+          "classes": {
+            "legitimate": 1626135,
+            "malformed": 2
+          },
+          "class_count": 2,
+          "is_empty": false,
+          "is_valid_hex": true,
+          "byte_length": 1,
+          "utf8_text": "1",
+          "utf8_decodable": true
+        },
+        {
+          "value": "32",
+          "rows": 1618316,
+          "classes": {
+            "legitimate": 1618310,
+            "malformed": 6
+          },
+          "class_count": 2,
+          "is_empty": false,
+          "is_valid_hex": true,
+          "byte_length": 1,
+          "utf8_text": "2",
+          "utf8_decodable": true
+        },
+        {
+          "value": "3331",
+          "rows": 3067,
+          "classes": {
+            "legitimate": 3067
+          },
+          "class_count": 1,
+          "is_empty": false,
+          "is_valid_hex": true,
+          "byte_length": 2,
+          "utf8_text": "31",
+          "utf8_decodable": true
+        },
+        {
+          "value": "34",
+          "rows": 3035,
+          "classes": {
+            "legitimate": 3035
+          },
+          "class_count": 1,
+          "is_empty": false,
+          "is_valid_hex": true,
+          "byte_length": 1,
+          "utf8_text": "4",
+          "utf8_decodable": true
+        },
+        {
+          "value": "3232",
+          "rows": 3014,
+          "classes": {
+            "legitimate": 3014
+          },
+          "class_count": 1,
+          "is_empty": false,
+          "is_valid_hex": true,
+          "byte_length": 2,
+          "utf8_text": "22",
+          "utf8_decodable": true
+        },
+        {
+          "value": "3633",
+          "rows": 2970,
+          "classes": {
+            "legitimate": 2965,
+            "flood": 5
+          },
+          "class_count": 2,
+          "is_empty": false,
+          "is_valid_hex": true,
+          "byte_length": 2,
+          "utf8_text": "63",
+          "utf8_decodable": true
+        },
+        {
+          "value": "3931",
+          "rows": 2968,
+          "classes": {
+            "legitimate": 2966,
+            "flood": 2
+          },
+          "class_count": 2,
+          "is_empty": false,
+          "is_valid_hex": true,
+          "byte_length": 2,
+          "utf8_text": "91",
+          "utf8_decodable": true
+        },
+        {
+          "value": "3332",
+          "rows": 2961,
+          "classes": {
+            "legitimate": 2959,
+            "flood": 2
+          },
+          "class_count": 2,
+          "is_empty": false,
+          "is_valid_hex": true,
+          "byte_length": 2,
+          "utf8_text": "32",
+          "utf8_decodable": true
+        },
+        {
+          "value": "3838",
+          "rows": 2955,
+          "classes": {
+            "legitimate": 2955
+          },
+          "class_count": 1,
+          "is_empty": false,
+          "is_valid_hex": true,
+          "byte_length": 2,
+          "utf8_text": "88",
+          "utf8_decodable": true
+        },
+        {
+          "value": "3330",
+          "rows": 2954,
+          "classes": {
+            "legitimate": 2952,
+            "flood": 2
+          },
+          "class_count": 2,
+          "is_empty": false,
+          "is_valid_hex": true,
+          "byte_length": 2,
+          "utf8_text": "30",
+          "utf8_decodable": true
+        },
+        {
+          "value": "3737",
+          "rows": 2947,
+          "classes": {
+            "legitimate": 2945,
+            "flood": 2
+          },
+          "class_count": 2,
+          "is_empty": false,
+          "is_valid_hex": true,
+          "byte_length": 2,
+          "utf8_text": "77",
+          "utf8_decodable": true
+        }
+      ],
+      "captured_payload_examples": {
+        "A": {
+          "4d51545447756172642074657374206d657373616765": {
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 22,
+            "utf8_text": "MQTTGuard test message",
+            "utf8_decodable": true
+          },
+          "54656d70657261747572653a203238": {
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 15,
+            "utf8_text": "Temperature: 28",
+            "utf8_decodable": true
+          }
+        },
+        "B": {
+          "4d51545447756172642074657374206d657373616765": {
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 22,
+            "utf8_text": "MQTTGuard test message",
+            "utf8_decodable": true
+          },
+          "54656d70657261747572653a203238": {
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 15,
+            "utf8_text": "Temperature: 28",
+            "utf8_decodable": true
+          }
+        }
+      },
+      "interpretation": "Training class association is descriptive of the source records, not a causal or held-out feature-importance analysis. Frozen category encoding uses exact values.",
+      "training_null_or_empty_count": 4716821,
+      "saved_vocabulary_category_count": 49962,
+      "saved_numeric_zero_category_present": true,
+      "test_a": {
+        "empty_count": 14,
+        "nonempty_count": 7,
+        "distinct_nonempty_values": 2,
+        "examples": [
+          {
+            "value": "4d51545447756172642074657374206d657373616765",
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 22,
+            "utf8_text": "MQTTGuard test message",
+            "utf8_decodable": true
+          },
+          {
+            "value": "54656d70657261747572653a203238",
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 15,
+            "utf8_text": "Temperature: 28",
+            "utf8_decodable": true
+          }
+        ]
+      },
+      "test_b": {
+        "empty_count": 63,
+        "nonempty_count": 7,
+        "distinct_nonempty_values": 2,
+        "examples": [
+          {
+            "value": "4d51545447756172642074657374206d657373616765",
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 22,
+            "utf8_text": "MQTTGuard test message",
+            "utf8_decodable": true
+          },
+          {
+            "value": "54656d70657261747572653a203238",
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 15,
+            "utf8_text": "Temperature: 28",
+            "utf8_decodable": true
+          }
+        ]
+      },
+      "encoder_behavior": "FrozenCategoryEncoder uses exact pandas categorical membership; a new payload category is rejected."
+    },
+    "packet_presence": {
+      "packet_type_counts": {
+        "1": 3292,
+        "12": 100853,
+        "13": 100853,
+        "2": 3292,
+        "3": 7364355,
+        "8": 89,
+        "9": 89,
+        "<missing>": 4469419,
+        "14": 18,
+        "4": 38880,
+        "5": 39
+      },
+      "by_packet_type": {
+        "1": {
+          "mqtt.conack.flags": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.conack.flags.reserved": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.conack.flags.sp": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.conack.val": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.conflag.cleansess": {
+            "rows": 3292,
+            "present": 3292,
+            "missing": 0
+          },
+          "mqtt.conflag.passwd": {
+            "rows": 3292,
+            "present": 3292,
+            "missing": 0
+          },
+          "mqtt.conflag.qos": {
+            "rows": 3292,
+            "present": 3292,
+            "missing": 0
+          },
+          "mqtt.conflag.reserved": {
+            "rows": 3292,
+            "present": 3292,
+            "missing": 0
+          },
+          "mqtt.conflag.retain": {
+            "rows": 3292,
+            "present": 3292,
+            "missing": 0
+          },
+          "mqtt.conflag.uname": {
+            "rows": 3292,
+            "present": 3292,
+            "missing": 0
+          },
+          "mqtt.conflag.willflag": {
+            "rows": 3292,
+            "present": 3292,
+            "missing": 0
+          },
+          "mqtt.conflags": {
+            "rows": 3292,
+            "present": 3292,
+            "missing": 0
+          },
+          "mqtt.dupflag": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.hdrflags": {
+            "rows": 3292,
+            "present": 3292,
+            "missing": 0
+          },
+          "mqtt.kalive": {
+            "rows": 3292,
+            "present": 3292,
+            "missing": 0
+          },
+          "mqtt.len": {
+            "rows": 3292,
+            "present": 3292,
+            "missing": 0
+          },
+          "mqtt.msg": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.msgid": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.msgtype": {
+            "rows": 3292,
+            "present": 3292,
+            "missing": 0
+          },
+          "mqtt.proto_len": {
+            "rows": 3292,
+            "present": 3292,
+            "missing": 0
+          },
+          "mqtt.protoname": {
+            "rows": 3292,
+            "present": 3292,
+            "missing": 0
+          },
+          "mqtt.qos": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.retain": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.sub.qos": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.suback.qos": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.ver": {
+            "rows": 3292,
+            "present": 3292,
+            "missing": 0
+          },
+          "mqtt.willmsg": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.willmsg_len": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.willtopic": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.willtopic_len": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          }
+        },
+        "12": {
+          "mqtt.conack.flags": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.conack.flags.reserved": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.conack.flags.sp": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.conack.val": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.conflag.cleansess": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.conflag.passwd": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.conflag.qos": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.conflag.reserved": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.conflag.retain": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.conflag.uname": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.conflag.willflag": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.conflags": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.dupflag": {
+            "rows": 100853,
+            "present": 3,
+            "missing": 100850
+          },
+          "mqtt.hdrflags": {
+            "rows": 100853,
+            "present": 100853,
+            "missing": 0
+          },
+          "mqtt.kalive": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.len": {
+            "rows": 100853,
+            "present": 100853,
+            "missing": 0
+          },
+          "mqtt.msg": {
+            "rows": 100853,
+            "present": 3,
+            "missing": 100850
+          },
+          "mqtt.msgid": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.msgtype": {
+            "rows": 100853,
+            "present": 100853,
+            "missing": 0
+          },
+          "mqtt.proto_len": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.protoname": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.qos": {
+            "rows": 100853,
+            "present": 3,
+            "missing": 100850
+          },
+          "mqtt.retain": {
+            "rows": 100853,
+            "present": 3,
+            "missing": 100850
+          },
+          "mqtt.sub.qos": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.suback.qos": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.ver": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.willmsg": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.willmsg_len": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.willtopic": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.willtopic_len": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          }
+        },
+        "13": {
+          "mqtt.conack.flags": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.conack.flags.reserved": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.conack.flags.sp": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.conack.val": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.conflag.cleansess": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.conflag.passwd": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.conflag.qos": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.conflag.reserved": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.conflag.retain": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.conflag.uname": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.conflag.willflag": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.conflags": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.dupflag": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.hdrflags": {
+            "rows": 100853,
+            "present": 100853,
+            "missing": 0
+          },
+          "mqtt.kalive": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.len": {
+            "rows": 100853,
+            "present": 100853,
+            "missing": 0
+          },
+          "mqtt.msg": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.msgid": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.msgtype": {
+            "rows": 100853,
+            "present": 100853,
+            "missing": 0
+          },
+          "mqtt.proto_len": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.protoname": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.qos": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.retain": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.sub.qos": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.suback.qos": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.ver": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.willmsg": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.willmsg_len": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.willtopic": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          },
+          "mqtt.willtopic_len": {
+            "rows": 100853,
+            "present": 0,
+            "missing": 100853
+          }
+        },
+        "14": {
+          "mqtt.conack.flags": {
+            "rows": 18,
+            "present": 0,
+            "missing": 18
+          },
+          "mqtt.conack.flags.reserved": {
+            "rows": 18,
+            "present": 0,
+            "missing": 18
+          },
+          "mqtt.conack.flags.sp": {
+            "rows": 18,
+            "present": 0,
+            "missing": 18
+          },
+          "mqtt.conack.val": {
+            "rows": 18,
+            "present": 0,
+            "missing": 18
+          },
+          "mqtt.conflag.cleansess": {
+            "rows": 18,
+            "present": 0,
+            "missing": 18
+          },
+          "mqtt.conflag.passwd": {
+            "rows": 18,
+            "present": 0,
+            "missing": 18
+          },
+          "mqtt.conflag.qos": {
+            "rows": 18,
+            "present": 0,
+            "missing": 18
+          },
+          "mqtt.conflag.reserved": {
+            "rows": 18,
+            "present": 0,
+            "missing": 18
+          },
+          "mqtt.conflag.retain": {
+            "rows": 18,
+            "present": 0,
+            "missing": 18
+          },
+          "mqtt.conflag.uname": {
+            "rows": 18,
+            "present": 0,
+            "missing": 18
+          },
+          "mqtt.conflag.willflag": {
+            "rows": 18,
+            "present": 0,
+            "missing": 18
+          },
+          "mqtt.conflags": {
+            "rows": 18,
+            "present": 0,
+            "missing": 18
+          },
+          "mqtt.dupflag": {
+            "rows": 18,
+            "present": 0,
+            "missing": 18
+          },
+          "mqtt.hdrflags": {
+            "rows": 18,
+            "present": 18,
+            "missing": 0
+          },
+          "mqtt.kalive": {
+            "rows": 18,
+            "present": 0,
+            "missing": 18
+          },
+          "mqtt.len": {
+            "rows": 18,
+            "present": 18,
+            "missing": 0
+          },
+          "mqtt.msg": {
+            "rows": 18,
+            "present": 0,
+            "missing": 18
+          },
+          "mqtt.msgid": {
+            "rows": 18,
+            "present": 0,
+            "missing": 18
+          },
+          "mqtt.msgtype": {
+            "rows": 18,
+            "present": 18,
+            "missing": 0
+          },
+          "mqtt.proto_len": {
+            "rows": 18,
+            "present": 0,
+            "missing": 18
+          },
+          "mqtt.protoname": {
+            "rows": 18,
+            "present": 0,
+            "missing": 18
+          },
+          "mqtt.qos": {
+            "rows": 18,
+            "present": 0,
+            "missing": 18
+          },
+          "mqtt.retain": {
+            "rows": 18,
+            "present": 0,
+            "missing": 18
+          },
+          "mqtt.sub.qos": {
+            "rows": 18,
+            "present": 0,
+            "missing": 18
+          },
+          "mqtt.suback.qos": {
+            "rows": 18,
+            "present": 0,
+            "missing": 18
+          },
+          "mqtt.ver": {
+            "rows": 18,
+            "present": 0,
+            "missing": 18
+          },
+          "mqtt.willmsg": {
+            "rows": 18,
+            "present": 0,
+            "missing": 18
+          },
+          "mqtt.willmsg_len": {
+            "rows": 18,
+            "present": 0,
+            "missing": 18
+          },
+          "mqtt.willtopic": {
+            "rows": 18,
+            "present": 0,
+            "missing": 18
+          },
+          "mqtt.willtopic_len": {
+            "rows": 18,
+            "present": 0,
+            "missing": 18
+          }
+        },
+        "2": {
+          "mqtt.conack.flags": {
+            "rows": 3292,
+            "present": 3292,
+            "missing": 0
+          },
+          "mqtt.conack.flags.reserved": {
+            "rows": 3292,
+            "present": 3292,
+            "missing": 0
+          },
+          "mqtt.conack.flags.sp": {
+            "rows": 3292,
+            "present": 3292,
+            "missing": 0
+          },
+          "mqtt.conack.val": {
+            "rows": 3292,
+            "present": 3292,
+            "missing": 0
+          },
+          "mqtt.conflag.cleansess": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.conflag.passwd": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.conflag.qos": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.conflag.reserved": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.conflag.retain": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.conflag.uname": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.conflag.willflag": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.conflags": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.dupflag": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.hdrflags": {
+            "rows": 3292,
+            "present": 3292,
+            "missing": 0
+          },
+          "mqtt.kalive": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.len": {
+            "rows": 3292,
+            "present": 3292,
+            "missing": 0
+          },
+          "mqtt.msg": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.msgid": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.msgtype": {
+            "rows": 3292,
+            "present": 3292,
+            "missing": 0
+          },
+          "mqtt.proto_len": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.protoname": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.qos": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.retain": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.sub.qos": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.suback.qos": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.ver": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.willmsg": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.willmsg_len": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.willtopic": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          },
+          "mqtt.willtopic_len": {
+            "rows": 3292,
+            "present": 0,
+            "missing": 3292
+          }
+        },
+        "3": {
+          "mqtt.conack.flags": {
+            "rows": 7364355,
+            "present": 0,
+            "missing": 7364355
+          },
+          "mqtt.conack.flags.reserved": {
+            "rows": 7364355,
+            "present": 0,
+            "missing": 7364355
+          },
+          "mqtt.conack.flags.sp": {
+            "rows": 7364355,
+            "present": 0,
+            "missing": 7364355
+          },
+          "mqtt.conack.val": {
+            "rows": 7364355,
+            "present": 0,
+            "missing": 7364355
+          },
+          "mqtt.conflag.cleansess": {
+            "rows": 7364355,
+            "present": 0,
+            "missing": 7364355
+          },
+          "mqtt.conflag.passwd": {
+            "rows": 7364355,
+            "present": 0,
+            "missing": 7364355
+          },
+          "mqtt.conflag.qos": {
+            "rows": 7364355,
+            "present": 0,
+            "missing": 7364355
+          },
+          "mqtt.conflag.reserved": {
+            "rows": 7364355,
+            "present": 0,
+            "missing": 7364355
+          },
+          "mqtt.conflag.retain": {
+            "rows": 7364355,
+            "present": 0,
+            "missing": 7364355
+          },
+          "mqtt.conflag.uname": {
+            "rows": 7364355,
+            "present": 0,
+            "missing": 7364355
+          },
+          "mqtt.conflag.willflag": {
+            "rows": 7364355,
+            "present": 0,
+            "missing": 7364355
+          },
+          "mqtt.conflags": {
+            "rows": 7364355,
+            "present": 0,
+            "missing": 7364355
+          },
+          "mqtt.dupflag": {
+            "rows": 7364355,
+            "present": 7364355,
+            "missing": 0
+          },
+          "mqtt.hdrflags": {
+            "rows": 7364355,
+            "present": 7364355,
+            "missing": 0
+          },
+          "mqtt.kalive": {
+            "rows": 7364355,
+            "present": 0,
+            "missing": 7364355
+          },
+          "mqtt.len": {
+            "rows": 7364355,
+            "present": 7364355,
+            "missing": 0
+          },
+          "mqtt.msg": {
+            "rows": 7364355,
+            "present": 7364355,
+            "missing": 0
+          },
+          "mqtt.msgid": {
+            "rows": 7364355,
+            "present": 54470,
+            "missing": 7309885
+          },
+          "mqtt.msgtype": {
+            "rows": 7364355,
+            "present": 7364355,
+            "missing": 0
+          },
+          "mqtt.proto_len": {
+            "rows": 7364355,
+            "present": 0,
+            "missing": 7364355
+          },
+          "mqtt.protoname": {
+            "rows": 7364355,
+            "present": 0,
+            "missing": 7364355
+          },
+          "mqtt.qos": {
+            "rows": 7364355,
+            "present": 7364355,
+            "missing": 0
+          },
+          "mqtt.retain": {
+            "rows": 7364355,
+            "present": 7364355,
+            "missing": 0
+          },
+          "mqtt.sub.qos": {
+            "rows": 7364355,
+            "present": 0,
+            "missing": 7364355
+          },
+          "mqtt.suback.qos": {
+            "rows": 7364355,
+            "present": 0,
+            "missing": 7364355
+          },
+          "mqtt.ver": {
+            "rows": 7364355,
+            "present": 0,
+            "missing": 7364355
+          },
+          "mqtt.willmsg": {
+            "rows": 7364355,
+            "present": 0,
+            "missing": 7364355
+          },
+          "mqtt.willmsg_len": {
+            "rows": 7364355,
+            "present": 0,
+            "missing": 7364355
+          },
+          "mqtt.willtopic": {
+            "rows": 7364355,
+            "present": 0,
+            "missing": 7364355
+          },
+          "mqtt.willtopic_len": {
+            "rows": 7364355,
+            "present": 0,
+            "missing": 7364355
+          }
+        },
+        "4": {
+          "mqtt.conack.flags": {
+            "rows": 38880,
+            "present": 0,
+            "missing": 38880
+          },
+          "mqtt.conack.flags.reserved": {
+            "rows": 38880,
+            "present": 0,
+            "missing": 38880
+          },
+          "mqtt.conack.flags.sp": {
+            "rows": 38880,
+            "present": 0,
+            "missing": 38880
+          },
+          "mqtt.conack.val": {
+            "rows": 38880,
+            "present": 0,
+            "missing": 38880
+          },
+          "mqtt.conflag.cleansess": {
+            "rows": 38880,
+            "present": 0,
+            "missing": 38880
+          },
+          "mqtt.conflag.passwd": {
+            "rows": 38880,
+            "present": 0,
+            "missing": 38880
+          },
+          "mqtt.conflag.qos": {
+            "rows": 38880,
+            "present": 0,
+            "missing": 38880
+          },
+          "mqtt.conflag.reserved": {
+            "rows": 38880,
+            "present": 0,
+            "missing": 38880
+          },
+          "mqtt.conflag.retain": {
+            "rows": 38880,
+            "present": 0,
+            "missing": 38880
+          },
+          "mqtt.conflag.uname": {
+            "rows": 38880,
+            "present": 0,
+            "missing": 38880
+          },
+          "mqtt.conflag.willflag": {
+            "rows": 38880,
+            "present": 0,
+            "missing": 38880
+          },
+          "mqtt.conflags": {
+            "rows": 38880,
+            "present": 0,
+            "missing": 38880
+          },
+          "mqtt.dupflag": {
+            "rows": 38880,
+            "present": 0,
+            "missing": 38880
+          },
+          "mqtt.hdrflags": {
+            "rows": 38880,
+            "present": 38880,
+            "missing": 0
+          },
+          "mqtt.kalive": {
+            "rows": 38880,
+            "present": 0,
+            "missing": 38880
+          },
+          "mqtt.len": {
+            "rows": 38880,
+            "present": 38880,
+            "missing": 0
+          },
+          "mqtt.msg": {
+            "rows": 38880,
+            "present": 0,
+            "missing": 38880
+          },
+          "mqtt.msgid": {
+            "rows": 38880,
+            "present": 38880,
+            "missing": 0
+          },
+          "mqtt.msgtype": {
+            "rows": 38880,
+            "present": 38880,
+            "missing": 0
+          },
+          "mqtt.proto_len": {
+            "rows": 38880,
+            "present": 0,
+            "missing": 38880
+          },
+          "mqtt.protoname": {
+            "rows": 38880,
+            "present": 0,
+            "missing": 38880
+          },
+          "mqtt.qos": {
+            "rows": 38880,
+            "present": 0,
+            "missing": 38880
+          },
+          "mqtt.retain": {
+            "rows": 38880,
+            "present": 0,
+            "missing": 38880
+          },
+          "mqtt.sub.qos": {
+            "rows": 38880,
+            "present": 0,
+            "missing": 38880
+          },
+          "mqtt.suback.qos": {
+            "rows": 38880,
+            "present": 0,
+            "missing": 38880
+          },
+          "mqtt.ver": {
+            "rows": 38880,
+            "present": 0,
+            "missing": 38880
+          },
+          "mqtt.willmsg": {
+            "rows": 38880,
+            "present": 0,
+            "missing": 38880
+          },
+          "mqtt.willmsg_len": {
+            "rows": 38880,
+            "present": 0,
+            "missing": 38880
+          },
+          "mqtt.willtopic": {
+            "rows": 38880,
+            "present": 0,
+            "missing": 38880
+          },
+          "mqtt.willtopic_len": {
+            "rows": 38880,
+            "present": 0,
+            "missing": 38880
+          }
+        },
+        "5": {
+          "mqtt.conack.flags": {
+            "rows": 39,
+            "present": 0,
+            "missing": 39
+          },
+          "mqtt.conack.flags.reserved": {
+            "rows": 39,
+            "present": 0,
+            "missing": 39
+          },
+          "mqtt.conack.flags.sp": {
+            "rows": 39,
+            "present": 0,
+            "missing": 39
+          },
+          "mqtt.conack.val": {
+            "rows": 39,
+            "present": 0,
+            "missing": 39
+          },
+          "mqtt.conflag.cleansess": {
+            "rows": 39,
+            "present": 0,
+            "missing": 39
+          },
+          "mqtt.conflag.passwd": {
+            "rows": 39,
+            "present": 0,
+            "missing": 39
+          },
+          "mqtt.conflag.qos": {
+            "rows": 39,
+            "present": 0,
+            "missing": 39
+          },
+          "mqtt.conflag.reserved": {
+            "rows": 39,
+            "present": 0,
+            "missing": 39
+          },
+          "mqtt.conflag.retain": {
+            "rows": 39,
+            "present": 0,
+            "missing": 39
+          },
+          "mqtt.conflag.uname": {
+            "rows": 39,
+            "present": 0,
+            "missing": 39
+          },
+          "mqtt.conflag.willflag": {
+            "rows": 39,
+            "present": 0,
+            "missing": 39
+          },
+          "mqtt.conflags": {
+            "rows": 39,
+            "present": 0,
+            "missing": 39
+          },
+          "mqtt.dupflag": {
+            "rows": 39,
+            "present": 0,
+            "missing": 39
+          },
+          "mqtt.hdrflags": {
+            "rows": 39,
+            "present": 39,
+            "missing": 0
+          },
+          "mqtt.kalive": {
+            "rows": 39,
+            "present": 0,
+            "missing": 39
+          },
+          "mqtt.len": {
+            "rows": 39,
+            "present": 39,
+            "missing": 0
+          },
+          "mqtt.msg": {
+            "rows": 39,
+            "present": 0,
+            "missing": 39
+          },
+          "mqtt.msgid": {
+            "rows": 39,
+            "present": 39,
+            "missing": 0
+          },
+          "mqtt.msgtype": {
+            "rows": 39,
+            "present": 39,
+            "missing": 0
+          },
+          "mqtt.proto_len": {
+            "rows": 39,
+            "present": 0,
+            "missing": 39
+          },
+          "mqtt.protoname": {
+            "rows": 39,
+            "present": 0,
+            "missing": 39
+          },
+          "mqtt.qos": {
+            "rows": 39,
+            "present": 0,
+            "missing": 39
+          },
+          "mqtt.retain": {
+            "rows": 39,
+            "present": 0,
+            "missing": 39
+          },
+          "mqtt.sub.qos": {
+            "rows": 39,
+            "present": 0,
+            "missing": 39
+          },
+          "mqtt.suback.qos": {
+            "rows": 39,
+            "present": 0,
+            "missing": 39
+          },
+          "mqtt.ver": {
+            "rows": 39,
+            "present": 0,
+            "missing": 39
+          },
+          "mqtt.willmsg": {
+            "rows": 39,
+            "present": 0,
+            "missing": 39
+          },
+          "mqtt.willmsg_len": {
+            "rows": 39,
+            "present": 0,
+            "missing": 39
+          },
+          "mqtt.willtopic": {
+            "rows": 39,
+            "present": 0,
+            "missing": 39
+          },
+          "mqtt.willtopic_len": {
+            "rows": 39,
+            "present": 0,
+            "missing": 39
+          }
+        },
+        "8": {
+          "mqtt.conack.flags": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.conack.flags.reserved": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.conack.flags.sp": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.conack.val": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.conflag.cleansess": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.conflag.passwd": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.conflag.qos": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.conflag.reserved": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.conflag.retain": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.conflag.uname": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.conflag.willflag": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.conflags": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.dupflag": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.hdrflags": {
+            "rows": 89,
+            "present": 89,
+            "missing": 0
+          },
+          "mqtt.kalive": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.len": {
+            "rows": 89,
+            "present": 89,
+            "missing": 0
+          },
+          "mqtt.msg": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.msgid": {
+            "rows": 89,
+            "present": 89,
+            "missing": 0
+          },
+          "mqtt.msgtype": {
+            "rows": 89,
+            "present": 89,
+            "missing": 0
+          },
+          "mqtt.proto_len": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.protoname": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.qos": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.retain": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.sub.qos": {
+            "rows": 89,
+            "present": 89,
+            "missing": 0
+          },
+          "mqtt.suback.qos": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.ver": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.willmsg": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.willmsg_len": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.willtopic": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.willtopic_len": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          }
+        },
+        "9": {
+          "mqtt.conack.flags": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.conack.flags.reserved": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.conack.flags.sp": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.conack.val": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.conflag.cleansess": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.conflag.passwd": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.conflag.qos": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.conflag.reserved": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.conflag.retain": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.conflag.uname": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.conflag.willflag": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.conflags": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.dupflag": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.hdrflags": {
+            "rows": 89,
+            "present": 89,
+            "missing": 0
+          },
+          "mqtt.kalive": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.len": {
+            "rows": 89,
+            "present": 89,
+            "missing": 0
+          },
+          "mqtt.msg": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.msgid": {
+            "rows": 89,
+            "present": 89,
+            "missing": 0
+          },
+          "mqtt.msgtype": {
+            "rows": 89,
+            "present": 89,
+            "missing": 0
+          },
+          "mqtt.proto_len": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.protoname": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.qos": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.retain": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.sub.qos": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.suback.qos": {
+            "rows": 89,
+            "present": 89,
+            "missing": 0
+          },
+          "mqtt.ver": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.willmsg": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.willmsg_len": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.willtopic": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          },
+          "mqtt.willtopic_len": {
+            "rows": 89,
+            "present": 0,
+            "missing": 89
+          }
+        },
+        "<missing>": {
+          "mqtt.conack.flags": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          },
+          "mqtt.conack.flags.reserved": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          },
+          "mqtt.conack.flags.sp": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          },
+          "mqtt.conack.val": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          },
+          "mqtt.conflag.cleansess": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          },
+          "mqtt.conflag.passwd": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          },
+          "mqtt.conflag.qos": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          },
+          "mqtt.conflag.reserved": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          },
+          "mqtt.conflag.retain": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          },
+          "mqtt.conflag.uname": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          },
+          "mqtt.conflag.willflag": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          },
+          "mqtt.conflags": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          },
+          "mqtt.dupflag": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          },
+          "mqtt.hdrflags": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          },
+          "mqtt.kalive": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          },
+          "mqtt.len": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          },
+          "mqtt.msg": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          },
+          "mqtt.msgid": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          },
+          "mqtt.msgtype": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          },
+          "mqtt.proto_len": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          },
+          "mqtt.protoname": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          },
+          "mqtt.qos": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          },
+          "mqtt.retain": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          },
+          "mqtt.sub.qos": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          },
+          "mqtt.suback.qos": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          },
+          "mqtt.ver": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          },
+          "mqtt.willmsg": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          },
+          "mqtt.willmsg_len": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          },
+          "mqtt.willtopic": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          },
+          "mqtt.willtopic_len": {
+            "rows": 4469419,
+            "present": 0,
+            "missing": 4469419
+          }
+        }
+      },
+      "packet_names": {
+        "1": "CONNECT",
+        "2": "CONNACK",
+        "3": "PUBLISH",
+        "4": "PUBACK",
+        "5": "PUBREC",
+        "6": "PUBREL",
+        "7": "PUBCOMP",
+        "8": "SUBSCRIBE",
+        "9": "SUBACK",
+        "10": "UNSUBSCRIBE",
+        "11": "UNSUBACK",
+        "12": "PINGREQ",
+        "13": "PINGRESP",
+        "14": "DISCONNECT",
+        "15": "AUTH"
+      }
+    }
+  },
+  "extracted_tests": {
+    "A": {
+      "csv": "C:\\MQTTGuard\\results\\filter_compatibility_20261108\\test_a_mqtt_only.csv",
+      "filter": "mqtt",
+      "records": 21,
+      "packet_presence": {
+        "rows": 21,
+        "packet_type_counts": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7
+        },
+        "presence_by_packet_type": {
+          "1": {
+            "mqtt.conack.flags": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conack.flags.reserved": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conack.flags.sp": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conack.val": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflag.cleansess": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.conflag.passwd": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.conflag.qos": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.conflag.reserved": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.conflag.retain": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.conflag.uname": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.conflag.willflag": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.conflags": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.dupflag": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.hdrflags": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.kalive": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.len": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.msg": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.msgid": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.msgtype": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.proto_len": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.protoname": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.qos": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.retain": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.sub.qos": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.suback.qos": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.ver": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.willmsg": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.willmsg_len": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.willtopic": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.willtopic_len": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            }
+          },
+          "12": {
+            "mqtt.conack.flags": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conack.flags.reserved": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conack.flags.sp": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conack.val": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflag.cleansess": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflag.passwd": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflag.qos": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflag.reserved": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflag.retain": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflag.uname": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflag.willflag": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflags": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.dupflag": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.hdrflags": {
+              "rows": 1,
+              "present": 1,
+              "missing": 0
+            },
+            "mqtt.kalive": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.len": {
+              "rows": 1,
+              "present": 1,
+              "missing": 0
+            },
+            "mqtt.msg": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.msgid": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.msgtype": {
+              "rows": 1,
+              "present": 1,
+              "missing": 0
+            },
+            "mqtt.proto_len": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.protoname": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.qos": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.retain": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.sub.qos": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.suback.qos": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.ver": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.willmsg": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.willmsg_len": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.willtopic": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.willtopic_len": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            }
+          },
+          "13": {
+            "mqtt.conack.flags": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conack.flags.reserved": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conack.flags.sp": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conack.val": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflag.cleansess": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflag.passwd": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflag.qos": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflag.reserved": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflag.retain": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflag.uname": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflag.willflag": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflags": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.dupflag": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.hdrflags": {
+              "rows": 1,
+              "present": 1,
+              "missing": 0
+            },
+            "mqtt.kalive": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.len": {
+              "rows": 1,
+              "present": 1,
+              "missing": 0
+            },
+            "mqtt.msg": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.msgid": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.msgtype": {
+              "rows": 1,
+              "present": 1,
+              "missing": 0
+            },
+            "mqtt.proto_len": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.protoname": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.qos": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.retain": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.sub.qos": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.suback.qos": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.ver": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.willmsg": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.willmsg_len": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.willtopic": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.willtopic_len": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            }
+          },
+          "14": {
+            "mqtt.conack.flags": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conack.flags.reserved": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conack.flags.sp": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conack.val": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflag.cleansess": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflag.passwd": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflag.qos": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflag.reserved": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflag.retain": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflag.uname": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflag.willflag": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflags": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.dupflag": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.hdrflags": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.kalive": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.len": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.msg": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.msgid": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.msgtype": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.proto_len": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.protoname": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.qos": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.retain": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.sub.qos": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.suback.qos": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.ver": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.willmsg": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.willmsg_len": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.willtopic": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.willtopic_len": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            }
+          },
+          "2": {
+            "mqtt.conack.flags": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.conack.flags.reserved": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.conack.flags.sp": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.conack.val": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.conflag.cleansess": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflag.passwd": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflag.qos": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflag.reserved": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflag.retain": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflag.uname": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflag.willflag": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflags": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.dupflag": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.hdrflags": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.kalive": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.len": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.msg": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.msgid": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.msgtype": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.proto_len": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.protoname": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.qos": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.retain": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.sub.qos": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.suback.qos": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.ver": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.willmsg": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.willmsg_len": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.willtopic": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.willtopic_len": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            }
+          },
+          "3": {
+            "mqtt.conack.flags": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.conack.flags.reserved": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.conack.flags.sp": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.conack.val": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.conflag.cleansess": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.conflag.passwd": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.conflag.qos": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.conflag.reserved": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.conflag.retain": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.conflag.uname": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.conflag.willflag": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.conflags": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.dupflag": {
+              "rows": 7,
+              "present": 7,
+              "missing": 0
+            },
+            "mqtt.hdrflags": {
+              "rows": 7,
+              "present": 7,
+              "missing": 0
+            },
+            "mqtt.kalive": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.len": {
+              "rows": 7,
+              "present": 7,
+              "missing": 0
+            },
+            "mqtt.msg": {
+              "rows": 7,
+              "present": 7,
+              "missing": 0
+            },
+            "mqtt.msgid": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.msgtype": {
+              "rows": 7,
+              "present": 7,
+              "missing": 0
+            },
+            "mqtt.proto_len": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.protoname": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.qos": {
+              "rows": 7,
+              "present": 7,
+              "missing": 0
+            },
+            "mqtt.retain": {
+              "rows": 7,
+              "present": 7,
+              "missing": 0
+            },
+            "mqtt.sub.qos": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.suback.qos": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.ver": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.willmsg": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.willmsg_len": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.willtopic": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.willtopic_len": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            }
+          }
+        }
+      },
+      "tcp_time_delta": {
+        "rows": 21,
+        "null_or_empty_count": 0,
+        "invalid_or_nonfinite_count": 0,
+        "numeric_count": 21,
+        "unique_numeric_values": 21,
+        "minimum_seconds": 0.0,
+        "maximum_seconds": 27.0287388,
+        "mean_seconds": 2.0510743952380954,
+        "median_seconds": 0.0002171,
+        "quantiles_seconds": {
+          "min": 0.0,
+          "q1": 7.46e-05,
+          "median": 0.0002171,
+          "q3": 0.000772,
+          "max": 27.0287388
+        },
+        "absolute_magnitude_distribution": {
+          "less_than_or_equal_1us": 1,
+          "greater_1us_to_100us": 6,
+          "greater_100us_to_1ms": 10,
+          "greater_1ms_to_10ms": 1,
+          "greater_10ms_to_1s": 0,
+          "at_least_1s": 3
+        },
+        "written_decimal_places_distribution": {
+          "9": 21
+        },
+        "unique_raw_numeric_spellings": 21,
+        "representative_values": [
+          "0.001333200",
+          "0.000931300",
+          "0.000132500",
+          "0.000024300",
+          "0.000000000",
+          "0.000747800",
+          "0.000257400",
+          "0.000084200",
+          "0.000021300",
+          "0.000772000",
+          "0.000302700",
+          "0.000124000"
+        ],
+        "most_common_values": [
+          {
+            "value": "0.001333200",
+            "count": 1
+          },
+          {
+            "value": "0.000931300",
+            "count": 1
+          },
+          {
+            "value": "0.000132500",
+            "count": 1
+          },
+          {
+            "value": "0.000024300",
+            "count": 1
+          },
+          {
+            "value": "0.000000000",
+            "count": 1
+          },
+          {
+            "value": "0.000747800",
+            "count": 1
+          },
+          {
+            "value": "0.000257400",
+            "count": 1
+          },
+          {
+            "value": "0.000084200",
+            "count": 1
+          },
+          {
+            "value": "0.000021300",
+            "count": 1
+          },
+          {
+            "value": "0.000772000",
+            "count": 1
+          }
+        ]
+      },
+      "mqtt_msg": {
+        "empty_count": 14,
+        "nonempty_count": 7,
+        "distinct_nonempty_values": 2,
+        "examples": [
+          {
+            "value": "4d51545447756172642074657374206d657373616765",
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 22,
+            "utf8_text": "MQTTGuard test message",
+            "utf8_decodable": true
+          },
+          {
+            "value": "54656d70657261747572653a203238",
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 15,
+            "utf8_text": "Temperature: 28",
+            "utf8_decodable": true
+          }
+        ]
+      },
+      "empty_fields_by_packet_type": {
+        "mqtt.conack.flags": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "3": 7
+        },
+        "mqtt.conack.flags.reserved": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "3": 7
+        },
+        "mqtt.conack.flags.sp": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "3": 7
+        },
+        "mqtt.conack.val": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "3": 7
+        },
+        "mqtt.dupflag": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4
+        },
+        "mqtt.msg": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4
+        },
+        "mqtt.msgid": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7
+        },
+        "mqtt.qos": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4
+        },
+        "mqtt.retain": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4
+        },
+        "mqtt.sub.qos": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7
+        },
+        "mqtt.suback.qos": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7
+        },
+        "mqtt.willmsg": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7
+        },
+        "mqtt.willmsg_len": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7
+        },
+        "mqtt.willtopic": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7
+        },
+        "mqtt.willtopic_len": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7
+        },
+        "mqtt.conflag.cleansess": {
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7
+        },
+        "mqtt.conflag.passwd": {
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7
+        },
+        "mqtt.conflag.qos": {
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7
+        },
+        "mqtt.conflag.reserved": {
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7
+        },
+        "mqtt.conflag.retain": {
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7
+        },
+        "mqtt.conflag.uname": {
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7
+        },
+        "mqtt.conflag.willflag": {
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7
+        },
+        "mqtt.conflags": {
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7
+        },
+        "mqtt.kalive": {
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7
+        },
+        "mqtt.proto_len": {
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7
+        },
+        "mqtt.protoname": {
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7
+        },
+        "mqtt.ver": {
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7
+        }
+      }
+    },
+    "B": {
+      "csv": "C:\\MQTTGuard\\results\\filter_compatibility_20261108\\test_b_tcp_port.csv",
+      "filter": "tcp.port==1884",
+      "records": 70,
+      "packet_presence": {
+        "rows": 70,
+        "packet_type_counts": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7,
+          "<missing>": 49
+        },
+        "presence_by_packet_type": {
+          "1": {
+            "mqtt.conack.flags": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conack.flags.reserved": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conack.flags.sp": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conack.val": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflag.cleansess": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.conflag.passwd": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.conflag.qos": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.conflag.reserved": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.conflag.retain": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.conflag.uname": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.conflag.willflag": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.conflags": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.dupflag": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.hdrflags": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.kalive": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.len": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.msg": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.msgid": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.msgtype": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.proto_len": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.protoname": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.qos": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.retain": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.sub.qos": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.suback.qos": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.ver": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.willmsg": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.willmsg_len": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.willtopic": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.willtopic_len": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            }
+          },
+          "12": {
+            "mqtt.conack.flags": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conack.flags.reserved": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conack.flags.sp": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conack.val": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflag.cleansess": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflag.passwd": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflag.qos": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflag.reserved": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflag.retain": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflag.uname": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflag.willflag": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflags": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.dupflag": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.hdrflags": {
+              "rows": 1,
+              "present": 1,
+              "missing": 0
+            },
+            "mqtt.kalive": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.len": {
+              "rows": 1,
+              "present": 1,
+              "missing": 0
+            },
+            "mqtt.msg": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.msgid": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.msgtype": {
+              "rows": 1,
+              "present": 1,
+              "missing": 0
+            },
+            "mqtt.proto_len": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.protoname": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.qos": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.retain": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.sub.qos": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.suback.qos": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.ver": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.willmsg": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.willmsg_len": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.willtopic": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.willtopic_len": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            }
+          },
+          "13": {
+            "mqtt.conack.flags": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conack.flags.reserved": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conack.flags.sp": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conack.val": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflag.cleansess": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflag.passwd": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflag.qos": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflag.reserved": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflag.retain": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflag.uname": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflag.willflag": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.conflags": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.dupflag": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.hdrflags": {
+              "rows": 1,
+              "present": 1,
+              "missing": 0
+            },
+            "mqtt.kalive": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.len": {
+              "rows": 1,
+              "present": 1,
+              "missing": 0
+            },
+            "mqtt.msg": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.msgid": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.msgtype": {
+              "rows": 1,
+              "present": 1,
+              "missing": 0
+            },
+            "mqtt.proto_len": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.protoname": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.qos": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.retain": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.sub.qos": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.suback.qos": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.ver": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.willmsg": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.willmsg_len": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.willtopic": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            },
+            "mqtt.willtopic_len": {
+              "rows": 1,
+              "present": 0,
+              "missing": 1
+            }
+          },
+          "14": {
+            "mqtt.conack.flags": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conack.flags.reserved": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conack.flags.sp": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conack.val": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflag.cleansess": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflag.passwd": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflag.qos": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflag.reserved": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflag.retain": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflag.uname": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflag.willflag": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflags": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.dupflag": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.hdrflags": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.kalive": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.len": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.msg": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.msgid": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.msgtype": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.proto_len": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.protoname": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.qos": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.retain": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.sub.qos": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.suback.qos": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.ver": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.willmsg": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.willmsg_len": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.willtopic": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.willtopic_len": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            }
+          },
+          "2": {
+            "mqtt.conack.flags": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.conack.flags.reserved": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.conack.flags.sp": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.conack.val": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.conflag.cleansess": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflag.passwd": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflag.qos": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflag.reserved": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflag.retain": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflag.uname": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflag.willflag": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.conflags": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.dupflag": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.hdrflags": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.kalive": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.len": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.msg": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.msgid": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.msgtype": {
+              "rows": 4,
+              "present": 4,
+              "missing": 0
+            },
+            "mqtt.proto_len": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.protoname": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.qos": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.retain": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.sub.qos": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.suback.qos": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.ver": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.willmsg": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.willmsg_len": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.willtopic": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            },
+            "mqtt.willtopic_len": {
+              "rows": 4,
+              "present": 0,
+              "missing": 4
+            }
+          },
+          "3": {
+            "mqtt.conack.flags": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.conack.flags.reserved": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.conack.flags.sp": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.conack.val": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.conflag.cleansess": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.conflag.passwd": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.conflag.qos": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.conflag.reserved": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.conflag.retain": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.conflag.uname": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.conflag.willflag": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.conflags": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.dupflag": {
+              "rows": 7,
+              "present": 7,
+              "missing": 0
+            },
+            "mqtt.hdrflags": {
+              "rows": 7,
+              "present": 7,
+              "missing": 0
+            },
+            "mqtt.kalive": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.len": {
+              "rows": 7,
+              "present": 7,
+              "missing": 0
+            },
+            "mqtt.msg": {
+              "rows": 7,
+              "present": 7,
+              "missing": 0
+            },
+            "mqtt.msgid": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.msgtype": {
+              "rows": 7,
+              "present": 7,
+              "missing": 0
+            },
+            "mqtt.proto_len": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.protoname": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.qos": {
+              "rows": 7,
+              "present": 7,
+              "missing": 0
+            },
+            "mqtt.retain": {
+              "rows": 7,
+              "present": 7,
+              "missing": 0
+            },
+            "mqtt.sub.qos": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.suback.qos": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.ver": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.willmsg": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.willmsg_len": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.willtopic": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            },
+            "mqtt.willtopic_len": {
+              "rows": 7,
+              "present": 0,
+              "missing": 7
+            }
+          },
+          "<missing>": {
+            "mqtt.conack.flags": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            },
+            "mqtt.conack.flags.reserved": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            },
+            "mqtt.conack.flags.sp": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            },
+            "mqtt.conack.val": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            },
+            "mqtt.conflag.cleansess": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            },
+            "mqtt.conflag.passwd": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            },
+            "mqtt.conflag.qos": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            },
+            "mqtt.conflag.reserved": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            },
+            "mqtt.conflag.retain": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            },
+            "mqtt.conflag.uname": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            },
+            "mqtt.conflag.willflag": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            },
+            "mqtt.conflags": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            },
+            "mqtt.dupflag": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            },
+            "mqtt.hdrflags": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            },
+            "mqtt.kalive": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            },
+            "mqtt.len": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            },
+            "mqtt.msg": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            },
+            "mqtt.msgid": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            },
+            "mqtt.msgtype": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            },
+            "mqtt.proto_len": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            },
+            "mqtt.protoname": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            },
+            "mqtt.qos": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            },
+            "mqtt.retain": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            },
+            "mqtt.sub.qos": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            },
+            "mqtt.suback.qos": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            },
+            "mqtt.ver": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            },
+            "mqtt.willmsg": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            },
+            "mqtt.willmsg_len": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            },
+            "mqtt.willtopic": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            },
+            "mqtt.willtopic_len": {
+              "rows": 49,
+              "present": 0,
+              "missing": 49
+            }
+          }
+        }
+      },
+      "tcp_time_delta": {
+        "rows": 70,
+        "null_or_empty_count": 0,
+        "invalid_or_nonfinite_count": 0,
+        "numeric_count": 70,
+        "unique_numeric_values": 64,
+        "minimum_seconds": 0.0,
+        "maximum_seconds": 27.0287388,
+        "mean_seconds": 0.6153711514285715,
+        "median_seconds": 3.325e-05,
+        "quantiles_seconds": {
+          "min": 0.0,
+          "q1": 1.455e-05,
+          "median": 3.325e-05,
+          "q3": 0.00011860000000000001,
+          "max": 27.0287388
+        },
+        "absolute_magnitude_distribution": {
+          "less_than_or_equal_1us": 5,
+          "greater_1us_to_100us": 46,
+          "greater_100us_to_1ms": 15,
+          "greater_1ms_to_10ms": 1,
+          "greater_10ms_to_1s": 0,
+          "at_least_1s": 3
+        },
+        "written_decimal_places_distribution": {
+          "9": 70
+        },
+        "unique_raw_numeric_spellings": 64,
+        "representative_values": [
+          "0.000000000",
+          "0.000097100",
+          "0.000043000",
+          "0.001333200",
+          "0.000028400",
+          "0.000931300",
+          "0.000063400",
+          "0.000132500",
+          "0.000017400",
+          "0.000024300",
+          "0.000006200",
+          "0.000012700"
+        ],
+        "most_common_values": [
+          {
+            "value": "0.000000000",
+            "count": 5
+          },
+          {
+            "value": "0.000024300",
+            "count": 2
+          },
+          {
+            "value": "0.000026400",
+            "count": 2
+          },
+          {
+            "value": "0.000097100",
+            "count": 1
+          },
+          {
+            "value": "0.000043000",
+            "count": 1
+          },
+          {
+            "value": "0.001333200",
+            "count": 1
+          },
+          {
+            "value": "0.000028400",
+            "count": 1
+          },
+          {
+            "value": "0.000931300",
+            "count": 1
+          },
+          {
+            "value": "0.000063400",
+            "count": 1
+          },
+          {
+            "value": "0.000132500",
+            "count": 1
+          }
+        ]
+      },
+      "mqtt_msg": {
+        "empty_count": 63,
+        "nonempty_count": 7,
+        "distinct_nonempty_values": 2,
+        "examples": [
+          {
+            "value": "4d51545447756172642074657374206d657373616765",
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 22,
+            "utf8_text": "MQTTGuard test message",
+            "utf8_decodable": true
+          },
+          {
+            "value": "54656d70657261747572653a203238",
+            "is_empty": false,
+            "is_valid_hex": true,
+            "byte_length": 15,
+            "utf8_text": "Temperature: 28",
+            "utf8_decodable": true
+          }
+        ]
+      },
+      "empty_fields_by_packet_type": {
+        "mqtt.conack.flags": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "3": 7,
+          "<missing>": 49
+        },
+        "mqtt.conack.flags.reserved": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "3": 7,
+          "<missing>": 49
+        },
+        "mqtt.conack.flags.sp": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "3": 7,
+          "<missing>": 49
+        },
+        "mqtt.conack.val": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "3": 7,
+          "<missing>": 49
+        },
+        "mqtt.dupflag": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "<missing>": 49
+        },
+        "mqtt.msg": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "<missing>": 49
+        },
+        "mqtt.msgid": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7,
+          "<missing>": 49
+        },
+        "mqtt.qos": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "<missing>": 49
+        },
+        "mqtt.retain": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "<missing>": 49
+        },
+        "mqtt.sub.qos": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7,
+          "<missing>": 49
+        },
+        "mqtt.suback.qos": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7,
+          "<missing>": 49
+        },
+        "mqtt.willmsg": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7,
+          "<missing>": 49
+        },
+        "mqtt.willmsg_len": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7,
+          "<missing>": 49
+        },
+        "mqtt.willtopic": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7,
+          "<missing>": 49
+        },
+        "mqtt.willtopic_len": {
+          "1": 4,
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7,
+          "<missing>": 49
+        },
+        "mqtt.conflag.cleansess": {
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7,
+          "<missing>": 49
+        },
+        "mqtt.conflag.passwd": {
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7,
+          "<missing>": 49
+        },
+        "mqtt.conflag.qos": {
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7,
+          "<missing>": 49
+        },
+        "mqtt.conflag.reserved": {
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7,
+          "<missing>": 49
+        },
+        "mqtt.conflag.retain": {
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7,
+          "<missing>": 49
+        },
+        "mqtt.conflag.uname": {
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7,
+          "<missing>": 49
+        },
+        "mqtt.conflag.willflag": {
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7,
+          "<missing>": 49
+        },
+        "mqtt.conflags": {
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7,
+          "<missing>": 49
+        },
+        "mqtt.kalive": {
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7,
+          "<missing>": 49
+        },
+        "mqtt.proto_len": {
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7,
+          "<missing>": 49
+        },
+        "mqtt.protoname": {
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7,
+          "<missing>": 49
+        },
+        "mqtt.ver": {
+          "12": 1,
+          "13": 1,
+          "14": 4,
+          "2": 4,
+          "3": 7,
+          "<missing>": 49
+        },
+        "mqtt.hdrflags": {
+          "<missing>": 49
+        },
+        "mqtt.len": {
+          "<missing>": 49
+        },
+        "mqtt.msgtype": {
+          "<missing>": 49
+        }
+      }
+    }
+  },
+  "extraction_metadata": {
+    "A": {
+      "input_file": "mqttguard_test.pcap",
+      "output_csv": "results\\filter_compatibility_20261108\\test_a_mqtt_only.csv",
+      "extraction_time_utc": "2026-11-08T19:22:00.101222",
+      "tshark_version": "TShark (Wireshark) 4.6.9 (v4.6.9-0-g2d548b197c75).",
+      "record_count": 21,
+      "extraction_time_seconds": 0.245431,
+      "errors": [],
+      "warnings": [],
+      "validation": {
+        "is_compatible": false,
+        "valid_records": 0,
+        "total_records": 21
+      }
+    },
+    "B": {
+      "input_file": "mqttguard_test.pcap",
+      "output_csv": "results\\filter_compatibility_20261108\\test_b_tcp_port.csv",
+      "extraction_time_utc": "2026-11-08T19:22:02.344428",
+      "tshark_version": "TShark (Wireshark) 4.6.9 (v4.6.9-0-g2d548b197c75).",
+      "record_count": 70,
+      "extraction_time_seconds": 0.240026,
+      "errors": [],
+      "warnings": [],
+      "validation": {
+        "is_compatible": false,
+        "valid_records": 0,
+        "total_records": 70
+      }
+    }
+  },
+  "tshark_field_registry": {
+    "source": "installed TShark -G fields output inspected during this phase",
+    "tshark_version": "TShark (Wireshark) 4.6.9 (v4.6.9-0-g2d548b197c75).",
+    "tcp.time_delta": {
+      "field_type": "FT_RELATIVE_TIME",
+      "description": "Time delta from previous frame in this TCP stream"
+    },
+    "mqtt.msg": {
+      "field_type": "FT_BYTES",
+      "description": "MQTT message payload bytes"
+    },
+    "mqtt.msgtype": {
+      "field_type": "FT_UINT8",
+      "display_base": "BASE_DEC"
+    }
+  },
+  "phase_2c_results": {
+    "A": {
+      "records": 21,
+      "compatible_after_all_supported_conversions": 0
+    },
+    "B": {
+      "records": 70,
+      "compatible_after_all_supported_conversions": 0
+    }
+  },
+  "source_pipeline_findings": {
+    "training_reader": "train_rf.py uses pandas read_csv(low_memory=False), then fillna(0), then category conversion.",
+    "current_extractor": "Project extractor uses TShark -T fields with 33 -e fields; it reads output as dtype=str and preserves empty cells. Current extraction reports identify TShark 4.6.9.",
+    "original_mqttset_command_or_version": "not located in project files",
+    "original_mqttset_display_filter": "not located in project files",
+    "original_mqttset_pcaps_found": false,
+    "current_project_pcap_files": [
+      "C:\\MQTTGuard\\mqttguard_test.pcap"
+    ],
+    "current_test_filters": {
+      "A": "mqtt",
+      "B": "tcp.port==1884"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "warning": "This is a small sample evaluation and must not be confused with the original held-out test-set evaluation. It does not prove real-world attack detection.",
+  "sample_size_per_dataset_max": 200,
+  "sampled_counts": {
+    "slowite.csv": 200,
+    "malaria.csv": 200,
+    "malformed.csv": 200,
+    "flood.csv": 200,
+    "bruteforce.csv": 200
+  },
+  "sampled_rows": 1000,
+  "successful_predictions": 1000,
+  "invalid_records": 0,
+  "api_errors": 0,
+  "missing_or_unreadable_datasets": [
+    {
+      "dataset": "legitimate_1w.csv",
+      "error": "File not found: C:\\MQTTGuard\\data\\Data\\CSV\\legitimate_1w.csv"
+    }
+  ],
+  "accuracy": 0.669,
+  "macro_f1": 0.6220801749053587,
+  "balanced_accuracy": 0.6689999999999999,
+  "results_directory": "C:\\MQTTGuard\\results\\api_evaluation\\run_20261031_182247"
+}

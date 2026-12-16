@@ -1,0 +1,88 @@
+# MQTT Packet Byte Calculator — Working Notes
+# Used to verify PCAP bytes before writing binary
+
+# MQTT CONNECT packet for sensor_node_01, keepalive=60, clean_session=1, no will, no creds
+# Fixed Header:   10 xx   (type=1, flags=0)
+# Variable Header:
+#   Protocol Name:  00 04 4D 51 54 54  ("MQTT" with 2-byte len)
+#   Protocol Level: 04
+#   Connect Flags:  02   (CleanSession=1, all others 0)
+#   Keep Alive:     00 3C  (60 decimal)
+# Payload:
+#   Client ID: 00 0E 73 65 6E 73 6F 72 5F 6E 6F 64 65 5F 30 31
+#   ("sensor_node_01" = 14 bytes, 2-byte prefix = 00 0E)
+#
+# Variable header = 6 + 1 + 1 + 2 = 10 bytes
+# Payload        = 2 + 14 = 16 bytes
+# Remaining Length = 10 + 16 = 26
+# Fixed Header   = 10 1A   (1A hex = 26 decimal)
+# Total          = 2 + 26 = 28 bytes
+#
+# "sensor_node_01" chars: s=73, e=65, n=6E, s=73, o=6F, r=72, _=5F, n=6E, o=6F, d=64, e=65, _=5F, 0=30, 1=31
+# len = 14 chars  → prefix = 00 0E
+
+# MQTT CONNACK
+# Fixed Header: 20 02   (type=2, flags=0, remaining=2)
+# Variable: 00 00  (ack_flags=0 meaning no SP, return_code=0 = accepted)
+# Total = 4 bytes
+
+# MQTT PUBLISH QoS 0
+# Topic: "telemetry/temp" = 14 chars
+#   t=74, e=65, l=6C, e=65, m=6D, e=65, t=74, r=72, y=79, /=2F, t=74, e=65, m=6D, p=70
+# Payload: "24.8" = 4 bytes: 32 34 2E 38
+# Variable Header (no Packet Identifier at QoS 0):
+#   Topic: 00 0E + 14 bytes = 16 bytes
+# Remaining = 16 + 4 = 20
+# Fixed Header: 30 14   (type=3, flags=0, remaining=20=0x14)
+# Total = 2 + 16 + 4 = 22 bytes
+
+# MQTT DISCONNECT
+# Fixed Header: E0 00   (type=14, flags=0, remaining=0)
+# Total = 2 bytes
+
+# Design doc expected:
+#   CONNECT    = 30 bytes  → BUT calculation gives 28 bytes
+#   CONNACK    = 4 bytes   ✓
+#   PUBLISH    = 22 bytes  ✓
+#   DISCONNECT = 2 bytes   ✓
+
+# DISCREPANCY: Design doc says CONNECT=30 but calculation gives 28.
+# "sensor_node_01" is 14 bytes → prefix 00 0E → payload 16 bytes
+# Design says Seq=1001..1030 (Len=30). Let me re-examine.
+# 
+# Could client_id be "sensor_node_01" = 14 chars? Let me count:
+# s-e-n-s-o-r-_-n-o-d-e-_-0-1 = 14 chars. Yes, 14 bytes.
+# So CONNECT = 2 (fixed) + 10 (var hdr) + 16 (payload) = 28 bytes.
+#
+# Design doc has Seq=1001..1030, Len=30, which would mean CONNECT=30 bytes.
+# This means client ID must be 16 bytes for the total to reach 30.
+# 16 byte client ID → "sensor_node_0001" (16 chars)?
+# Or the design doc computed differently.
+#
+# Let's reconcile:
+# If we use client_id="sensor_node_01" (14 chars):
+#   total CONNECT = 28 bytes.
+# If we use the design doc's stated Len=30:
+#   payload section needs 2 more bytes.
+#   client ID would need to be 16 bytes, e.g. "sensor_node_01xx" or similar.
+#
+# The authoritative design doc states:
+#   "Frame 4: Seq = 1001..1030, Len = 30, Payload: MQTT CONNECT"
+# 
+# DECISION: The design doc's sequence range was an ESTIMATE (noted as such
+# in the design process). The actual MQTT byte count is authoritative.
+# We use the EXACT bytes and document the correction.
+#
+# With client_id="sensor_node_01" (14 chars): CONNECT = 28 bytes
+#   Frame 4: Seq = 1001..1028 (28 bytes)
+#   Frame 6: Seq = 1029..1050 (22 bytes)
+#   Frame 7: Seq = 1051..1052 (2 bytes)
+#   Final ACK: 1053
+#
+# This is internally consistent and correct.
+
+print("CONNECT  =", 2 + 10 + 2 + 14, "bytes")  # 28
+print("CONNACK  =", 4, "bytes")
+print("PUBLISH  =", 2 + 2 + 14 + 4, "bytes")    # 22
+print("DISCONNECT=", 2, "bytes")
+

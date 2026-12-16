@@ -1,0 +1,4 @@
+- External heavy dependencies (`joblib`, `pandas`) are imported lazily inside functions rather than at module top level, keeping startup time low and avoiding unnecessary imports during tests.
+- Errors raised by the model layer (`InvalidFeaturesError`, `InvalidCsvError`) are caught in endpoint handlers and translated into HTTP 422 responses, while unexpected exceptions become HTTP 500 with logged details.
+- Request/response shapes are declared with Pydantic `BaseModel` classes (`PredictionRequest`, `BatchRecord`, `RejectedRecord`, `BatchSummary`) using `ConfigDict(extra="forbid")` where strictness is needed.
+- Constants governing upload size, chunking, and result truncation (`MAX_UPLOAD_BYTES`, `CHUNK_SIZE`, `MAX_RESULT_ROWS`, `MAX_REJECTED_ROWS`) are defined as module-level constants and passed through function signatures for testability.

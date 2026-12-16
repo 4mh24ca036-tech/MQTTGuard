@@ -1,0 +1,23 @@
+{
+  "accuracy": 0.9967723903349397,
+  "weighted_f1": 0.9965927308835936,
+  "macro_f1": 0.7764377696648362,
+  "balanced_accuracy": 0.7117910147940766,
+  "training_seconds": 1037.5774740479999,
+  "inference_seconds": 27.63318613199999,
+  "majority_class_accuracy": 0.9863572929134405,
+  "difference_from_paper": {
+    "accuracy": 0.0024732494645088865,
+    "weighted_f1": 0.002292009492032454,
+    "training_seconds": -338.0873259520001,
+    "inference_seconds": -8.23931386800001
+  },
+  "test_support_difference_from_paper": {
+    "bruteforce": -9,
+    "dos": -93,
+    "flood": -3,
+    "legitimate": 193,
+    "malformed": -73,
+    "slowite": -27
+  }
+}

@@ -1,0 +1,20 @@
+CLASSIFICATION REPORT (sampled API predictions)
+API errors and invalid records count as incorrect predictions.
+
+class              precision      recall    f1-score     support
+legitimate            0.0000      0.0000      0.0000           0
+slowite               0.9421      0.5700      0.7103         200
+dos                   0.8764      0.7800      0.8254         200
+malformed             0.9403      0.6300      0.7545         200
+flood                 1.0000      0.5100      0.6755         200
+bruteforce            0.6951      0.8550      0.7668         200
+
+Accuracy: 0.6690
+Macro F1: 0.6221
+Balanced accuracy: 0.6690
+Sampled rows: 1000
+Successful predictions: 1000
+Invalid records: 0
+API errors: 0
+
+WARNING: This is a small sample evaluation, not the original held-out test-set evaluation. It does not prove real-world attack detection.

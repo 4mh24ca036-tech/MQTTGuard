@@ -1,0 +1,1 @@
+React 19 + TypeScript compiled via `tsc -b` then bundled by Vite 6 with `@vitejs/plugin-react`; end-to-end testing uses Playwright with Chromium; unit tests run directly under Node using the built-in `--test` runner with `--experimental-strip-types` (no separate test framework).

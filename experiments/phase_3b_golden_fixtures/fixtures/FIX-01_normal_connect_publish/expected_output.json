@@ -1,0 +1,85 @@
+{
+  "expected_diagnostic_error_count": 0,
+  "expected_mqtt_pdu_count": 4,
+  "expected_packet_count": 7,
+  "fixture_id": "FIX-01_normal_connect_publish",
+  "mqtt_pdus": [
+    {
+      "connect": {
+        "clean_session": 1,
+        "client_identifier_length_bytes": 14,
+        "keep_alive_seconds": 60,
+        "protocol_level": 4,
+        "will_flag": 0
+      },
+      "contributing_frame_ids": [
+        4
+      ],
+      "decoder_status": "decoded",
+      "direction": "initiator_to_responder",
+      "mqtt_message_index": 0,
+      "packet_type": "CONNECT",
+      "packet_type_code": 1,
+      "reassembly_status": "complete",
+      "remaining_length_bytes": 26,
+      "wire_length_bytes": 28
+    },
+    {
+      "connack": {
+        "return_code": 0,
+        "session_present": 0
+      },
+      "contributing_frame_ids": [
+        5
+      ],
+      "decoder_status": "decoded",
+      "direction": "responder_to_initiator",
+      "mqtt_message_index": 1,
+      "packet_type": "CONNACK",
+      "packet_type_code": 2,
+      "reassembly_status": "complete",
+      "remaining_length_bytes": 2,
+      "wire_length_bytes": 4
+    },
+    {
+      "contributing_frame_ids": [
+        6
+      ],
+      "decoder_status": "decoded",
+      "direction": "initiator_to_responder",
+      "mqtt_message_index": 2,
+      "packet_type": "PUBLISH",
+      "packet_type_code": 3,
+      "publish": {
+        "dup": 0,
+        "packet_identifier": null,
+        "payload_length_bytes": 4,
+        "qos": 0,
+        "retain": 0,
+        "topic_length_bytes": 14
+      },
+      "reassembly_status": "complete",
+      "remaining_length_bytes": 20,
+      "wire_length_bytes": 22
+    },
+    {
+      "contributing_frame_ids": [
+        7
+      ],
+      "decoder_status": "decoded",
+      "direction": "initiator_to_responder",
+      "mqtt_message_index": 3,
+      "packet_type": "DISCONNECT",
+      "packet_type_code": 14,
+      "reassembly_status": "complete",
+      "remaining_length_bytes": 0,
+      "wire_length_bytes": 2
+    }
+  ],
+  "prediction_unit": "reconstructed_mqtt_pdu",
+  "privacy": {
+    "raw_application_payload_retained": false,
+    "raw_credentials_retained": false
+  },
+  "tcp_stream_id": "flow-192.0.2.10:54321-192.0.2.20:1883"
+}

@@ -1,0 +1,61 @@
+{
+  "expected_diagnostic_error_count": 0,
+  "expected_mqtt_pdu_count": 2,
+  "expected_packet_count": 5,
+  "expected_tcp_data_segment_count": 1,
+  "expected_tcp_handshake_frames": 3,
+  "fixture_id": "FIX-03_multiple_pdus_one_segment",
+  "mqtt_pdus": [
+    {
+      "contributing_frame_ids": [
+        4
+      ],
+      "decoder_status": "decoded",
+      "direction": "initiator_to_responder",
+      "mqtt_message_index": 0,
+      "packet_type": "PUBLISH",
+      "packet_type_code": 3,
+      "publish": {
+        "dup": 0,
+        "packet_identifier": null,
+        "payload_length_bytes": 13,
+        "qos": 0,
+        "retain": 0,
+        "topic_length_bytes": 13
+      },
+      "reassembly_status": "complete",
+      "remaining_length_bytes": 28,
+      "tcp_segment_offset_bytes": 0,
+      "wire_length_bytes": 30
+    },
+    {
+      "contributing_frame_ids": [
+        4
+      ],
+      "decoder_status": "decoded",
+      "direction": "initiator_to_responder",
+      "mqtt_message_index": 1,
+      "packet_type": "PUBLISH",
+      "packet_type_code": 3,
+      "publish": {
+        "dup": 0,
+        "packet_identifier": null,
+        "payload_length_bytes": 12,
+        "qos": 0,
+        "retain": 0,
+        "topic_length_bytes": 12
+      },
+      "reassembly_status": "complete",
+      "remaining_length_bytes": 26,
+      "tcp_segment_offset_bytes": 30,
+      "wire_length_bytes": 28
+    }
+  ],
+  "prediction_unit": "reconstructed_mqtt_pdu",
+  "privacy": {
+    "raw_application_payload_retained": false,
+    "raw_credentials_retained": false,
+    "raw_topic_string_retained": false
+  },
+  "tcp_stream_id": "flow-192.0.2.10:54321-192.0.2.20:1883"
+}

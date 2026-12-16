@@ -1,0 +1,226 @@
+[{"stream_name":"stderr","time":8.164830096,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.164988563,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.164995105,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.164998761,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.919025428,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.919072578,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.919077451,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.91908042,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.205538605,"data":"numpy 2.1.3\n"}
+,{"stream_name":"stdout","time":10.205573252,"data":"pandas 2.3.3\n"}
+,{"stream_name":"stdout","time":10.205579044,"data":"scikit-learn 1.6.1\n"}
+,{"stream_name":"stdout","time":10.205583443,"data":"matplotlib 3.10.0\n"}
+,{"stream_name":"stdout","time":10.205587242,"data":"joblib 1.6.0\n"}
+,{"stream_name":"stdout","time":10.205591829,"data":"Free disk GiB: 19.5\n"}
+,{"stream_name":"stdout","time":10.224743042,"data":"Prepared preprocessing.py\n"}
+,{"stream_name":"stdout","time":10.245691275,"data":"Prepared train_rf.py\n"}
+,{"stream_name":"stdout","time":10.39464515,"data":"Source: /kaggle/input/datasets/cnrieiit/mqttset/Data/CSV\n"}
+,{"stream_name":"stdout","time":13.712536631,"data":"{\n"}
+,{"stream_name":"stdout","time":13.712584722999999,"data":"  \"status\": \"input headers and environment validated; no training\",\n"}
+,{"stream_name":"stdout","time":13.712604709,"data":"  \"data_root\": \"/kaggle/input/datasets/cnrieiit/mqttset/Data/CSV\",\n"}
+,{"stream_name":"stdout","time":13.712610244,"data":"  \"versions\": {\n"}
+,{"stream_name":"stdout","time":13.712615026,"data":"    \"numpy\": \"2.1.3\",\n"}
+,{"stream_name":"stdout","time":13.712620107,"data":"    \"pandas\": \"2.3.3\",\n"}
+,{"stream_name":"stdout","time":13.71262507,"data":"    \"scikit-learn\": \"1.6.1\",\n"}
+,{"stream_name":"stdout","time":13.712634073,"data":"    \"joblib\": \"1.6.0\",\n"}
+,{"stream_name":"stdout","time":13.712638907,"data":"    \"matplotlib\": \"3.10.0\"\n"}
+,{"stream_name":"stdout","time":13.712643323,"data":"  },\n"}
+,{"stream_name":"stdout","time":13.71264763,"data":"  \"rf_parameters\": {\n"}
+,{"stream_name":"stdout","time":13.712652278,"data":"    \"bootstrap\": true,\n"}
+,{"stream_name":"stdout","time":13.712656677,"data":"    \"ccp_alpha\": 0.0,\n"}
+,{"stream_name":"stdout","time":13.712660363,"data":"    \"class_weight\": null,\n"}
+,{"stream_name":"stdout","time":13.712664148,"data":"    \"criterion\": \"gini\",\n"}
+,{"stream_name":"stdout","time":13.712667713,"data":"    \"max_depth\": null,\n"}
+,{"stream_name":"stdout","time":13.712671568,"data":"    \"max_features\": \"sqrt\",\n"}
+,{"stream_name":"stdout","time":13.712675486,"data":"    \"max_leaf_nodes\": null,\n"}
+,{"stream_name":"stdout","time":13.712679974,"data":"    \"max_samples\": null,\n"}
+,{"stream_name":"stdout","time":13.712684884,"data":"    \"min_impurity_decrease\": 0.0,\n"}
+,{"stream_name":"stdout","time":13.712689351,"data":"    \"min_samples_leaf\": 1,\n"}
+,{"stream_name":"stdout","time":13.712693833,"data":"    \"min_samples_split\": 2,\n"}
+,{"stream_name":"stdout","time":13.712733583,"data":"    \"min_weight_fraction_leaf\": 0.0,\n"}
+,{"stream_name":"stdout","time":13.712741265,"data":"    \"monotonic_cst\": null,\n"}
+,{"stream_name":"stdout","time":13.712745782,"data":"    \"n_estimators\": 100,\n"}
+,{"stream_name":"stdout","time":13.712750915,"data":"    \"n_jobs\": null,\n"}
+,{"stream_name":"stdout","time":13.712754974,"data":"    \"oob_score\": false,\n"}
+,{"stream_name":"stdout","time":13.712759336,"data":"    \"random_state\": 7,\n"}
+,{"stream_name":"stdout","time":13.712763454,"data":"    \"verbose\": 0,\n"}
+,{"stream_name":"stdout","time":13.712767243,"data":"    \"warm_start\": false\n"}
+,{"stream_name":"stdout","time":13.712771499,"data":"  }\n"}
+,{"stream_name":"stdout","time":13.712775911,"data":"}\n"}
+,{"stream_name":"stdout","time":13.915498888,"data":"{\n"}
+,{"stream_name":"stdout","time":13.915600261,"data":"  \"status\": \"input headers and environment validated; no training\",\n"}
+,{"stream_name":"stdout","time":13.915609208,"data":"  \"data_root\": \"/kaggle/input/datasets/cnrieiit/mqttset/Data/CSV\",\n"}
+,{"stream_name":"stdout","time":13.915614574,"data":"  \"versions\": {\n"}
+,{"stream_name":"stdout","time":13.915619015,"data":"    \"numpy\": \"2.1.3\",\n"}
+,{"stream_name":"stdout","time":13.915623751,"data":"    \"pandas\": \"2.3.3\",\n"}
+,{"stream_name":"stdout","time":13.915628277,"data":"    \"scikit-learn\": \"1.6.1\",\n"}
+,{"stream_name":"stdout","time":13.915632713,"data":"    \"joblib\": \"1.6.0\",\n"}
+,{"stream_name":"stdout","time":13.915637103,"data":"    \"matplotlib\": \"3.10.0\"\n"}
+,{"stream_name":"stdout","time":13.915641568,"data":"  },\n"}
+,{"stream_name":"stdout","time":13.915645797,"data":"  \"rf_parameters\": {\n"}
+,{"stream_name":"stdout","time":13.915650248,"data":"    \"bootstrap\": true,\n"}
+,{"stream_name":"stdout","time":13.915654763,"data":"    \"ccp_alpha\": 0.0,\n"}
+,{"stream_name":"stdout","time":13.915659318,"data":"    \"class_weight\": null,\n"}
+,{"stream_name":"stdout","time":13.915683258,"data":"    \"criterion\": \"gini\",\n"}
+,{"stream_name":"stdout","time":13.915689036,"data":"    \"max_depth\": null,\n"}
+,{"stream_name":"stdout","time":13.915694442,"data":"    \"max_features\": \"sqrt\",\n"}
+,{"stream_name":"stdout","time":13.915699637,"data":"    \"max_leaf_nodes\": null,\n"}
+,{"stream_name":"stdout","time":13.915704513,"data":"    \"max_samples\": null,\n"}
+,{"stream_name":"stdout","time":13.915709903,"data":"    \"min_impurity_decrease\": 0.0,\n"}
+,{"stream_name":"stdout","time":13.91573078,"data":"    \"min_samples_leaf\": 1,\n"}
+,{"stream_name":"stdout","time":13.915740079,"data":"    \"min_samples_split\": 2,\n"}
+,{"stream_name":"stdout","time":13.915745812,"data":"    \"min_weight_fraction_leaf\": 0.0,\n"}
+,{"stream_name":"stdout","time":13.91575042,"data":"    \"monotonic_cst\": null,\n"}
+,{"stream_name":"stdout","time":13.915754357,"data":"    \"n_estimators\": 100,\n"}
+,{"stream_name":"stdout","time":13.915758807,"data":"    \"n_jobs\": null,\n"}
+,{"stream_name":"stdout","time":13.915762754,"data":"    \"oob_score\": false,\n"}
+,{"stream_name":"stdout","time":13.915767592,"data":"    \"random_state\": 7,\n"}
+,{"stream_name":"stdout","time":13.915772755999999,"data":"    \"verbose\": 0,\n"}
+,{"stream_name":"stdout","time":13.915778195,"data":"    \"warm_start\": false\n"}
+,{"stream_name":"stdout","time":13.915782841,"data":"  }\n"}
+,{"stream_name":"stdout","time":13.915787362,"data":"}\n"}
+,{"stream_name":"stdout","time":15.556008299,"data":"2026-10-15 15:11:27,094 Output: /kaggle/working/rf_baseline_seed7/20261015_151127\n"}
+,{"stream_name":"stdout","time":15.556534541,"data":"2026-10-15 15:11:27,095 Full raw dataset; seed 7 mix; 70/30 split; no balancing, scaling or feature selection.\n"}
+,{"stream_name":"stdout","time":15.557671943999999,"data":"2026-10-15 15:11:27,095 Default RF parameters: {'bootstrap': True, 'ccp_alpha': 0.0, 'class_weight': None, 'criterion': 'gini', 'max_depth': None, 'max_features': 'sqrt', 'max_leaf_nodes': None, 'max_samples': None, 'min_impurity_decrease': 0.0, 'min_samples_leaf': 1, 'min_samples_split': 2, 'min_weight_fraction_leaf': 0.0, 'monotonic_cst': None, 'n_estimators': 100, 'n_jobs': None, 'oob_score': False, 'random_state': 7, 'verbose': 0, 'warm_start': False}\n"}
+,{"stream_name":"stdout","time":15.558656695,"data":"2026-10-15 15:11:27,095 Loading legitimate_1w.csv\n"}
+,{"stream_name":"stdout","time":129.234213194,"data":"2026-10-15 15:13:20,763 legitimate: 11,915,716 records\n"}
+,{"stream_name":"stdout","time":129.322340151,"data":"2026-10-15 15:13:20,859 Loading slowite.csv\n"}
+,{"stream_name":"stdout","time":129.434075293,"data":"2026-10-15 15:13:20,974 slowite: 9,202 records\n"}
+,{"stream_name":"stdout","time":129.495689859,"data":"2026-10-15 15:13:21,035 Loading malaria.csv\n"}
+,{"stream_name":"stdout","time":131.3699302,"data":"2026-10-15 15:13:22,906 dos: 130,223 records\n"}
+,{"stream_name":"stdout","time":131.444263491,"data":"2026-10-15 15:13:22,984 Loading malformed.csv\n"}
+,{"stream_name":"stdout","time":131.590164547,"data":"2026-10-15 15:13:23,129 malformed: 10,924 records\n"}
+,{"stream_name":"stdout","time":131.651684888,"data":"2026-10-15 15:13:23,191 Loading flood.csv\n"}
+,{"stream_name":"stdout","time":131.67945531,"data":"2026-10-15 15:13:23,219 flood: 613 records\n"}
+,{"stream_name":"stdout","time":131.73994257,"data":"2026-10-15 15:13:23,280 Loading bruteforce.csv\n"}
+,{"stream_name":"stdout","time":131.885262243,"data":"2026-10-15 15:13:23,425 bruteforce: 14,501 records\n"}
+,{"stream_name":"stdout","time":167.126803463,"data":"2026-10-15 15:13:58,664 Materializing training matrix: 8,456,825 x 33\n"}
+,{"stream_name":"stdout","time":169.245519196,"data":"2026-10-15 15:14:00,785 Training RandomForestClassifier(random_state=7). This can take a long time.\n"}
+,{"stream_name":"stdout","time":1206.922288668,"data":"2026-10-15 15:31:18,444 Training complete in 1037.577 s; preparing test matrix.\n"}
+,{"stream_name":"stdout","time":1241.853831224,"data":"2026-10-15 15:31:53,387 Saving frozen RF and complete prediction pipeline.\n"}
+,{"stream_name":"stdout","time":1243.464859378,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.465693439,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.467907069,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.468992289,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.470634438,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.472100244,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.473612559,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.475096292,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.476572881,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.477828509,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.479093985,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.480304945,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.481778065,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.483175851,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.484443015,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.485906127,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.487868138,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.488768266,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.490154256,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.491544048,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.492941475,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.494217233,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.495494655,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.496750897,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.497998878,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.499499563,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.500510759,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.501778456,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.502813967,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.504067736,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.505620432,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.506685297,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.507856219,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.509068803,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.51031238,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.511513569,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.512773899,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.513918935,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.515196115,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.516245018,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.517140999,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.518053506,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.519099728,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.520081492,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.521088654,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.522030512,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.522960461,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.523874525,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.524961265,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.525920434,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.526950745,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.527916257,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.528806928,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.529797151,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.928014691,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.929962812,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.931754487,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.933117789,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.934328011,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.935858184,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.937216746,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.938765457,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.939940555,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.940980582,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.942057486,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.943007094,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.943918779,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.944968734,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.945925665,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.946933636,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.947946081,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.94900287,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.950009638,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.950976291,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.951983507,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.952876366,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.953850734,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.954849812,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.955820038,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.956734249,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.95779681,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.958742994,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.959740681,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.960592002,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.971109988,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.972496156,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.974069797,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.975481997,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.976810149,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.97800281,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.979257549,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.9804967,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.981779919,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.983147612,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.984766032,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.98647831,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.987453643,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.988595103,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.98987672,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.991156953,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.992328324,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.993388389,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.994423084,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.99543047,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.996468346,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.997469329,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1243.998569825,"data":"/kaggle/working/mqtt_rf_source/preprocessing.py:54: FutureWarning: Downcasting object dtype arrays on .fillna, .ffill, .bfill is deprecated and will change in a future version. Call result.infer_objects(copy=False) instead. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`\n"}
+,{"stream_name":"stdout","time":1243.999436495,"data":"  values = values.fillna(0)\n"}
+,{"stream_name":"stdout","time":1245.918530268,"data":"2026-10-15 15:31:57,458 COMPLETE. Metrics: {'accuracy': 0.9967723903349397, 'weighted_f1': 0.9965927308835936, 'macro_f1': 0.7764377696648362, 'balanced_accuracy': np.float64(0.7117910147940766), 'training_seconds': 1037.5774740479999, 'inference_seconds': 27.63318613199999, 'majority_class_accuracy': 0.9863572929134405, 'difference_from_paper': {'accuracy': 0.0024732494645088865, 'weighted_f1': 0.002292009492032454, 'training_seconds': -338.0873259520001, 'inference_seconds': -8.23931386800001}, 'test_support_difference_from_paper': {'bruteforce': -9, 'dos': -93, 'flood': -3, 'legitimate': 193, 'malformed': -73, 'slowite': -27}}\n"}
+,{"stream_name":"stdout","time":1245.920156951,"data":"2026-10-15 15:31:57,458 Results saved in /kaggle/working/rf_baseline_seed7/20261015_151127\n"}
+,{"stream_name":"stdout","time":1246.44811064,"data":"Completed: /kaggle/working/rf_baseline_seed7/20261015_151127\n"}
+,{"stream_name":"stdout","time":1247.135392057,"data":"All results: /kaggle/working/rf_baseline_seed7/20261015_151127\n"}
+,{"stream_name":"stderr","time":1250.871384452,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1250.871468478,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1251.11544284,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1251.115489327,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1252.088561271,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1252.214056341,"data":"[NbConvertApp] Writing 369094 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1255.489282132,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1256.232318308,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":1256.232394164,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":1256.232847553,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":1256.233183556,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":1256.233391555,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":1256.233666105,"data":"[NbConvertApp] Writing 393070 bytes to __results__.html\n"}
+]

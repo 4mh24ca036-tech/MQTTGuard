@@ -1,0 +1,1 @@
+Python 3.9+ with pandas/numpy for DataFrame handling, subprocess-based invocation of Wireshark/TShark for packet parsing, and optional `joblib` for loading the pretrained model's category vocabularies.

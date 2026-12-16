@@ -1,0 +1,149 @@
+{
+  "api": "http://127.0.0.1:8000/predict",
+  "health": {
+    "status": "ok",
+    "model_loaded": true
+  },
+  "samples": [
+    {
+      "id": "bruteforce-4",
+      "file": "bruteforce.csv row 4",
+      "contract_holds": {
+        "stored_values_match_csv_cells": true,
+        "csv_error": null,
+        "mismatches": []
+      },
+      "eligibility": "mqtt",
+      "recorded_prediction": "bruteforce",
+      "input_methods_send_identical_body": true,
+      "sample_method": {
+        "ok": true,
+        "imputed_features": 15,
+        "http_status": 200,
+        "prediction": "bruteforce",
+        "class_id": 0,
+        "matches_recorded_prediction": true
+      },
+      "guided_method": {
+        "ok": true,
+        "http_status": 200,
+        "prediction": "bruteforce",
+        "class_id": 0,
+        "matches_recorded_prediction": true
+      },
+      "batch_method": {
+        "http_status": 200,
+        "prediction": "bruteforce",
+        "eligibility": "mqtt",
+        "status": "classified",
+        "agrees_with_single_row": true
+      }
+    },
+    {
+      "id": "flood-4",
+      "file": "flood.csv row 4",
+      "contract_holds": {
+        "stored_values_match_csv_cells": true,
+        "csv_error": null,
+        "mismatches": []
+      },
+      "eligibility": "mqtt",
+      "recorded_prediction": "flood",
+      "input_methods_send_identical_body": true,
+      "sample_method": {
+        "ok": true,
+        "imputed_features": 15,
+        "http_status": 200,
+        "prediction": "flood",
+        "class_id": 2,
+        "matches_recorded_prediction": true
+      },
+      "guided_method": {
+        "ok": true,
+        "http_status": 200,
+        "prediction": "flood",
+        "class_id": 2,
+        "matches_recorded_prediction": true
+      },
+      "batch_method": {
+        "http_status": 200,
+        "prediction": "flood",
+        "eligibility": "mqtt",
+        "status": "classified",
+        "agrees_with_single_row": true
+      }
+    },
+    {
+      "id": "malaria-21",
+      "file": "malaria.csv row 21",
+      "contract_holds": {
+        "stored_values_match_csv_cells": true,
+        "csv_error": null,
+        "mismatches": []
+      },
+      "eligibility": "mqtt",
+      "recorded_prediction": "dos",
+      "input_methods_send_identical_body": true,
+      "sample_method": {
+        "ok": true,
+        "imputed_features": 15,
+        "http_status": 200,
+        "prediction": "dos",
+        "class_id": 1,
+        "matches_recorded_prediction": true
+      },
+      "guided_method": {
+        "ok": true,
+        "http_status": 200,
+        "prediction": "dos",
+        "class_id": 1,
+        "matches_recorded_prediction": true
+      },
+      "batch_method": {
+        "http_status": 200,
+        "prediction": "dos",
+        "eligibility": "mqtt",
+        "status": "classified",
+        "agrees_with_single_row": true
+      }
+    },
+    {
+      "id": "bruteforce-100",
+      "file": "bruteforce.csv row 100",
+      "contract_holds": {
+        "stored_values_match_csv_cells": true,
+        "csv_error": null,
+        "mismatches": []
+      },
+      "eligibility": "no_payload",
+      "recorded_prediction": "bruteforce",
+      "input_methods_send_identical_body": true,
+      "sample_method": {
+        "ok": true,
+        "imputed_features": 30,
+        "http_status": 200,
+        "prediction": "bruteforce",
+        "class_id": 0,
+        "matches_recorded_prediction": true
+      },
+      "guided_method": {
+        "ok": true,
+        "http_status": 200,
+        "prediction": "bruteforce",
+        "class_id": 0,
+        "matches_recorded_prediction": true
+      },
+      "batch_method": {
+        "http_status": 200,
+        "prediction": "bruteforce",
+        "eligibility": "no_payload",
+        "status": "not_eligible",
+        "agrees_with_single_row": true
+      }
+    }
+  ],
+  "all_bodies_identical": true,
+  "all_values_match_csv": true,
+  "all_predictions_match_recorded": true,
+  "all_batch_paths_agree": true
+}

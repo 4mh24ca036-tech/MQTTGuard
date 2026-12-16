@@ -1,0 +1,38 @@
+{
+  "checks": [
+    "classic libpcap global header is valid",
+    "packet count is 6",
+    "timestamps are monotonic",
+    "all IPv4 and TCP checksums are valid",
+    "TCP sequence numbers, acknowledgements, flags, and payload lengths match the fixture map",
+    "TCP data segment count is 2",
+    "TCP data segment sequence numbers are contiguous (1001+1400 -> 2401)",
+    "neither TCP data segment alone contains a complete MQTT PDU",
+    "combined TCP payloads are exactly 2400 bytes",
+    "combined bytes form exactly one complete MQTT PDU",
+    "reconstructed topic length matches expected (topic string not retained in result)",
+    "reconstructed payload length is 2381",
+    "PUBLISH QoS=0 DUP=0 Retain=0"
+  ],
+  "errors": [],
+  "fixture_id": "FIX-02_tcp_fragmented_pdu",
+  "limitation": "This is a structural checker, not an independent TShark/Wireshark dissection. See tshark_validation.json for independent reassembly verification.",
+  "mqtt_pdu_count_reconstructed_from_tcp_payloads": 1,
+  "mqtt_summary": {
+    "dup": 0,
+    "packet_type_code": 3,
+    "payload_length_bytes": 2381,
+    "qos": 0,
+    "remaining_length_bytes": 2397,
+    "retain": 0,
+    "topic_length_bytes": 14,
+    "wire_length_bytes": 2400
+  },
+  "packet_count": 6,
+  "pcap_sha256": "67208fedb4b12f1463be6db2033b0ff2aa964e00d7c18743258665306892128c",
+  "raw_application_payload_retained": false,
+  "raw_topic_string_retained": false,
+  "status": "PASS",
+  "tcp_data_segment_count": 2,
+  "validator": "separate Python standard-library structural checker"
+}

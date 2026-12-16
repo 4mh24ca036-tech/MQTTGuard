@@ -1,0 +1,1 @@
+Python ML stack from the upstream mqqset package: pandas/numpy for data, scikit-learn (RandomForest, GaussianNB, DecisionTree, MLPClassifier, GradientBoosting, SVC) plus TensorFlow/Keras (Sequential, Dense, EarlyStopping) for the neural network; PCAP sources were originally produced by IoT-Flock and MQTTSA with tshark extraction.

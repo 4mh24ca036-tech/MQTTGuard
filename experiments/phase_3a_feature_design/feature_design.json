@@ -1,0 +1,694 @@
+{
+  "phase": "3A",
+  "purpose": "Analysis-only design for a future, separately versioned feature representation. This file does not change or replace the saved baseline model.",
+  "source_of_truth": {
+    "feature_order": "models/rf_baseline_seed7/20261015_151127/features.json",
+    "training_dtypes": "models/rf_baseline_seed7/20261015_151127/dataset_manifest.json",
+    "preprocessing": "models/rf_baseline_seed7/20261015_151127/preprocessing.py and train_rf.py",
+    "diagnostics": [
+      "experiments/phase_2c_representation_probe/PHASE_2C_REPRESENTATION_PROBE_REPORT.md",
+      "experiments/phase_2d_incompatibility_investigation/PHASE_2D_INVESTIGATION_REPORT.md"
+    ],
+    "type_qualification": "Original data types below are the manifest dtypes after training fillna(0), before category encoding. mqtt.msg differs by source: object in payload-bearing sources and float64 in slowite, which has no non-null payload values. The manifest does not record a separate raw CSV parser dtype."
+  },
+  "baseline_constraints": [
+    "The existing 33-feature schema, saved FrozenCategoryEncoder, Random Forest and artifacts remain unchanged.",
+    "The baseline fills parsed nulls with numeric zero and then performs exact frozen-category membership; it does not normalize values or provide an unknown-category fallback.",
+    "This design is not an implementation, prediction result, retraining result or claim of improved detection."
+  ],
+  "original_features": [
+    {
+      "feature_name": "tcp.flags",
+      "original_data_type": "object",
+      "recommended_future_representation": "Normalized TCP flag bit fields, with the original integer mask optionally retained for comparison.",
+      "recommendation_action": "Normalize representation; derive documented flag bits.",
+      "explanation": "The field is a TCP control-flag mask exported as hexadecimal text. The Phase 2C probe established equal integer values for observed differently padded hexadecimal strings. Bit representation can avoid exact-string categories for new combinations.",
+      "missing_value_handling": "Present mask and decoded/unavailable status must be distinct. Do not treat missing as an all-zero mask unless packet evidence establishes that meaning.",
+      "packet_applicability": "TCP records; absent if the TCP layer or field cannot be extracted.",
+      "risks_limitations": "TCP flag meaning and supported bits depend on protocol version and capture/dissector behavior. Derived flags may be redundant with the mask.",
+      "further_investigation_required": true
+    },
+    {
+      "feature_name": "tcp.time_delta",
+      "original_data_type": "float64",
+      "recommended_future_representation": "Continuous numeric seconds; compare raw value with a train-fitted signed transform and causal per-stream window summaries.",
+      "recommendation_action": "Convert to numeric; evaluate justified transformations and timing statistics.",
+      "explanation": "The saved vocabulary contains 23,393 distinct values. TShark defines the value as time from the previous frame in the same TCP stream. Phase 2C found many capture values not in the exact vocabulary; no rounding rule is established.",
+      "missing_value_handling": "Preserve a distinct missing/unavailable state and the reason when known. Do not convert an absent delta to zero without confirming semantics.",
+      "packet_applicability": "TCP stream frames; calculation requires the prior frame in the same stream.",
+      "risks_limitations": "Capture timestamp precision, stream context and packet loss affect values. Window features must not use future packets or cross data-split groups.",
+      "further_investigation_required": true
+    },
+    {
+      "feature_name": "tcp.len",
+      "original_data_type": "int64",
+      "recommended_future_representation": "Nonnegative numeric byte count.",
+      "recommendation_action": "Convert to numeric.",
+      "explanation": "This is TCP payload length in bytes. Numeric representation allows unseen lengths without exact category rejection and preserves ordering and magnitude.",
+      "missing_value_handling": "A valid zero length is distinct from missing or unavailable; encode missingness separately.",
+      "packet_applicability": "TCP records.",
+      "risks_limitations": "Do not confuse TCP payload length with MQTT remaining length or application payload length.",
+      "further_investigation_required": false
+    },
+    {
+      "feature_name": "mqtt.conack.flags",
+      "original_data_type": "object",
+      "recommended_future_representation": "Validated integer mask and documented CONNACK flag bits; assess redundancy against the component features.",
+      "recommendation_action": "Normalize representation; derive documented flag bits.",
+      "explanation": "This is the CONNACK flags byte. Phase 2C verified integer equivalence for observed padded and short hexadecimal forms. The separate reserved and Session Present fields overlap with this mask.",
+      "missing_value_handling": "Applicable only to decoded CONNACK. Distinguish not applicable from undecoded/missing CONNACK data.",
+      "packet_applicability": "CONNACK (message type 2).",
+      "risks_limitations": "Exact hex categories reject representational variants; a mask/bit representation must retain protocol-defined meaning and invalid states.",
+      "further_investigation_required": true
+    },
+    {
+      "feature_name": "mqtt.conack.flags.reserved",
+      "original_data_type": "float64",
+      "recommended_future_representation": "Boolean indicator.",
+      "recommendation_action": "Convert to Boolean.",
+      "explanation": "The documented field is the reserved bit within CONNACK flags. Explicit Boolean representation matches its semantics better than an exact numeric category.",
+      "missing_value_handling": "Only define true/false when the relevant CONNACK field was decoded; otherwise retain applicability and decode status.",
+      "packet_applicability": "CONNACK (message type 2).",
+      "risks_limitations": "The saved baseline vocabulary has only one category for this field; a true value may be unseen there. Reserved-bit values require protocol validation.",
+      "further_investigation_required": true
+    },
+    {
+      "feature_name": "mqtt.conack.flags.sp",
+      "original_data_type": "float64",
+      "recommended_future_representation": "Boolean Session Present indicator.",
+      "recommendation_action": "Convert to Boolean.",
+      "explanation": "The field is the CONNACK Session Present flag and has Boolean semantics.",
+      "missing_value_handling": "Not applicable outside CONNACK; do not encode absent as false.",
+      "packet_applicability": "CONNACK (message type 2).",
+      "risks_limitations": "Session state and MQTT protocol version can affect its interpretation. Validate values against decoded packet context.",
+      "further_investigation_required": true
+    },
+    {
+      "feature_name": "mqtt.conack.val",
+      "original_data_type": "float64",
+      "recommended_future_representation": "Nominal categorical protocol result code.",
+      "recommendation_action": "Keep as a categorical code.",
+      "explanation": "This is a finite CONNACK return/result code, not a continuous measurement; numeric distance between codes is not necessarily meaningful.",
+      "missing_value_handling": "Applicable only to CONNACK. Keep absence separate from a valid result code of zero.",
+      "packet_applicability": "CONNACK (message type 2).",
+      "risks_limitations": "Codes can vary by protocol version; unseen codes need explicit validation and handling.",
+      "further_investigation_required": true
+    },
+    {
+      "feature_name": "mqtt.conflag.cleansess",
+      "original_data_type": "float64",
+      "recommended_future_representation": "Boolean CONNECT Clean Session indicator.",
+      "recommendation_action": "Convert to Boolean.",
+      "explanation": "The field is a CONNECT option with binary semantics.",
+      "missing_value_handling": "Not applicable outside CONNECT; unknown decode state is not false.",
+      "packet_applicability": "CONNECT (message type 1); terminology/semantics may differ across MQTT versions.",
+      "risks_limitations": "Validate protocol-version interpretation before combining versions.",
+      "further_investigation_required": true
+    },
+    {
+      "feature_name": "mqtt.conflag.passwd",
+      "original_data_type": "float64",
+      "recommended_future_representation": "Boolean password-present indicator.",
+      "recommendation_action": "Convert to Boolean.",
+      "explanation": "This is a CONNECT flag indicating password presence, not the password value.",
+      "missing_value_handling": "Not applicable outside CONNECT; do not infer false from a missing CONNECT flag.",
+      "packet_applicability": "CONNECT (message type 1).",
+      "risks_limitations": "Do not collect or expose credential contents. Presence alone does not establish authentication success or maliciousness.",
+      "further_investigation_required": false
+    },
+    {
+      "feature_name": "mqtt.conflag.qos",
+      "original_data_type": "float64",
+      "recommended_future_representation": "Discrete categorical/ordinal Will QoS code.",
+      "recommendation_action": "Keep as a discrete protocol code.",
+      "explanation": "This CONNECT field describes the Will QoS level. It is a small protocol code; do not treat it as an unrestricted continuous variable.",
+      "missing_value_handling": "Applicable when CONNECT is decoded and Will settings are meaningful; preserve not-applicable status separately.",
+      "packet_applicability": "CONNECT (message type 1), associated with Will settings.",
+      "risks_limitations": "Validate allowed values and relationship to willflag; the documentation lists a range, but no broader protocol inference is assumed here.",
+      "further_investigation_required": true
+    },
+    {
+      "feature_name": "mqtt.conflag.reserved",
+      "original_data_type": "float64",
+      "recommended_future_representation": "Boolean reserved-bit indicator.",
+      "recommendation_action": "Convert to Boolean.",
+      "explanation": "A bit-valued CONNECT flag is more naturally represented as Boolean than as an exact numeric category.",
+      "missing_value_handling": "Not applicable outside a decoded CONNECT packet; preserve invalid/reserved states for protocol validation.",
+      "packet_applicability": "CONNECT (message type 1).",
+      "risks_limitations": "The saved baseline observed only a single numeric category. Do not collapse invalid protocol states into false.",
+      "further_investigation_required": true
+    },
+    {
+      "feature_name": "mqtt.conflag.retain",
+      "original_data_type": "float64",
+      "recommended_future_representation": "Boolean Will Retain indicator.",
+      "recommendation_action": "Convert to Boolean.",
+      "explanation": "This is the Will Retain flag and has Boolean semantics.",
+      "missing_value_handling": "Not applicable outside CONNECT or when Will settings do not apply; distinguish from decode failure.",
+      "packet_applicability": "CONNECT (message type 1), associated with Will settings.",
+      "risks_limitations": "Validate consistency with willflag and protocol version.",
+      "further_investigation_required": true
+    },
+    {
+      "feature_name": "mqtt.conflag.uname",
+      "original_data_type": "float64",
+      "recommended_future_representation": "Boolean username-present indicator.",
+      "recommendation_action": "Convert to Boolean.",
+      "explanation": "The field indicates username presence and does not contain the username itself.",
+      "missing_value_handling": "Not applicable outside CONNECT; preserve unavailable decode state separately.",
+      "packet_applicability": "CONNECT (message type 1).",
+      "risks_limitations": "Do not infer authentication outcome from this flag; avoid collecting username contents unless separately justified.",
+      "further_investigation_required": false
+    },
+    {
+      "feature_name": "mqtt.conflag.willflag",
+      "original_data_type": "float64",
+      "recommended_future_representation": "Boolean Will-present indicator.",
+      "recommendation_action": "Convert to Boolean.",
+      "explanation": "This CONNECT flag indicates whether Will properties are present and can govern their applicability.",
+      "missing_value_handling": "Not applicable outside CONNECT; unknown if CONNECT could not be decoded.",
+      "packet_applicability": "CONNECT (message type 1).",
+      "risks_limitations": "Use this with decode status and validate consistency with Will fields.",
+      "further_investigation_required": true
+    },
+    {
+      "feature_name": "mqtt.conflags",
+      "original_data_type": "object",
+      "recommended_future_representation": "Validated integer CONNECT flag mask, optionally represented by documented component bits.",
+      "recommendation_action": "Normalize representation; derive documented flag bits.",
+      "explanation": "This is the CONNECT flags byte. Phase 2C confirmed integer equivalence for observed zero-padded and short hex strings. Individual CONNECT flags are already separate features, so evaluate redundancy.",
+      "missing_value_handling": "Applicable only to decoded CONNECT; distinguish not applicable and undecoded.",
+      "packet_applicability": "CONNECT (message type 1).",
+      "risks_limitations": "Exact hex categories are brittle; mask and individual flags may duplicate information.",
+      "further_investigation_required": true
+    },
+    {
+      "feature_name": "mqtt.dupflag",
+      "original_data_type": "float64",
+      "recommended_future_representation": "Boolean DUP indicator when defined for the decoded packet.",
+      "recommendation_action": "Convert to Boolean.",
+      "explanation": "The feature is a packet flag with Boolean semantics. Phase 2D observed field presence primarily on PUBLISH, with a small source exception on PINGREQ.",
+      "missing_value_handling": "Use packet-type applicability and decode status; an empty field is not false.",
+      "packet_applicability": "Packet-dependent; observed mainly on PUBLISH in the source data.",
+      "risks_limitations": "Applicability can depend on protocol version and dissector behavior; verify before imposing a global mask.",
+      "further_investigation_required": true
+    },
+    {
+      "feature_name": "mqtt.hdrflags",
+      "original_data_type": "object",
+      "recommended_future_representation": "Validated MQTT header flag mask plus packet-type-aware documented bits.",
+      "recommendation_action": "Normalize representation; derive packet-type-aware bits.",
+      "explanation": "This field is the MQTT fixed-header flags byte. Phase 2C established integer equivalence for observed short and padded hex spellings. Some bit meanings depend on packet type.",
+      "missing_value_handling": "Only applicable for decoded MQTT packets; a TCP record without MQTT decode is unknown, not a zero header.",
+      "packet_applicability": "Decoded MQTT control packets.",
+      "risks_limitations": "Do not interpret the mask without message type; malformed packets and reserved bits may need a distinct state.",
+      "further_investigation_required": true
+    },
+    {
+      "feature_name": "mqtt.kalive",
+      "original_data_type": "float64",
+      "recommended_future_representation": "Numeric seconds.",
+      "recommendation_action": "Convert to numeric.",
+      "explanation": "Keep Alive is a duration and numeric modeling supports values beyond the saved exact categories.",
+      "missing_value_handling": "Applicable to CONNECT; valid zero, if permitted by protocol/version, must differ from absent and undecoded.",
+      "packet_applicability": "CONNECT (message type 1).",
+      "risks_limitations": "Confirm protocol-version semantics and units from capture/export evidence.",
+      "further_investigation_required": true
+    },
+    {
+      "feature_name": "mqtt.len",
+      "original_data_type": "float64",
+      "recommended_future_representation": "Nonnegative numeric MQTT Remaining Length in bytes.",
+      "recommendation_action": "Convert to numeric.",
+      "explanation": "A length is numeric and unseen lengths should not cause category rejection.",
+      "missing_value_handling": "Applicable to decoded MQTT records; separate valid zero from missing or undecoded.",
+      "packet_applicability": "Decoded MQTT control packets.",
+      "risks_limitations": "It is not the same quantity as tcp.len or mqtt.msg payload length; confirm field semantics across exporter versions.",
+      "further_investigation_required": true
+    },
+    {
+      "feature_name": "mqtt.msg",
+      "original_data_type": "object in payload-bearing sources; float64 in slowite after fill",
+      "recommended_future_representation": "Retain the original payload for separately controlled research; use byte-derived numeric/Boolean summaries in a new model.",
+      "recommendation_action": "Derive payload features; investigate raw payload handling.",
+      "explanation": "The source contains 49,961 distinct non-null payload strings and the encoder uses exact categories. New payloads are expected; Phase 2D showed the current capture payloads were unseen. Candidate summaries include length, printable-byte ratio, byte diversity, entropy and text/binary indicators.",
+      "missing_value_handling": "Distinguish a valid zero-byte PUBLISH payload from an unavailable payload, a non-PUBLISH not-applicable field, an undecoded packet and encrypted traffic.",
+      "packet_applicability": "Primarily PUBLISH according to observed source data and feature documentation; source data has a small PINGREQ exception.",
+      "risks_limitations": "Historical hex-like source strings do not prove the exact exporter encoding. Summaries lose ordering/content information; reassembly, multiple messages per segment, TLS and payload boundaries need defined handling.",
+      "further_investigation_required": true
+    },
+    {
+      "feature_name": "mqtt.msgid",
+      "original_data_type": "float64",
+      "recommended_future_representation": "Investigate as a bounded protocol identifier or derive transaction-aware indicators; do not model raw identifier as continuous magnitude by default.",
+      "recommendation_action": "Investigate further before deciding.",
+      "explanation": "A message identifier is a protocol correlation value, not a physical measurement. The source shows it on selected packet types and selected PUBLISH records; packet type and QoS affect applicability.",
+      "missing_value_handling": "Separate not-applicable from expected-but-unavailable/decode failure. A valid identifier must not be conflated with absence.",
+      "packet_applicability": "Observed in PUBACK, PUBREC, SUBSCRIBE, SUBACK and some PUBLISH rows; confirm protocol/version-specific rules.",
+      "risks_limitations": "Values may be session-local and sequential, creating capture/session leakage or spurious patterns. Transaction-aware use needs flow/session context.",
+      "further_investigation_required": true
+    },
+    {
+      "feature_name": "mqtt.msgtype",
+      "original_data_type": "float64",
+      "recommended_future_representation": "Nominal categorical MQTT control-packet type, with explicit undecoded/non-MQTT state separate.",
+      "recommendation_action": "Keep as a categorical code.",
+      "explanation": "Message type is a small protocol code, not a continuous measurement. Phase 2D found 4,469,419 source rows with missing msgtype, and Test B included 49 TCP records without decoded MQTT type.",
+      "missing_value_handling": "Do not turn a missing message type into a valid type code. Distinguish non-MQTT/TCP-only, decode failure and unknown status when evidence allows.",
+      "packet_applicability": "All decoded MQTT control packets; absent when no MQTT type was extracted.",
+      "risks_limitations": "Reserved/future message types and dissection failures need explicit validation.",
+      "further_investigation_required": true
+    },
+    {
+      "feature_name": "mqtt.proto_len",
+      "original_data_type": "float64",
+      "recommended_future_representation": "Numeric protocol-name length in bytes; evaluate with protocol name for redundancy.",
+      "recommendation_action": "Convert to numeric.",
+      "explanation": "This is a length measurement rather than a category. Numeric representation accepts unseen lengths. It is likely correlated with mqtt.protoname.",
+      "missing_value_handling": "Applicable to CONNECT; distinguish not applicable from an unavailable protocol name/length.",
+      "packet_applicability": "CONNECT (message type 1).",
+      "risks_limitations": "Exact meaning/units should be verified against original exporter and protocol version.",
+      "further_investigation_required": true
+    },
+    {
+      "feature_name": "mqtt.protoname",
+      "original_data_type": "object",
+      "recommended_future_representation": "Nominal categorical protocol name with explicit unknown-category policy.",
+      "recommendation_action": "Keep as categorical.",
+      "explanation": "Protocol names are identifiers, not numeric quantities. The saved source vocabulary is small, but alternate protocol names are possible.",
+      "missing_value_handling": "Applicable on CONNECT; distinguish not applicable from decode failure and empty/malformed value.",
+      "packet_applicability": "CONNECT (message type 1).",
+      "risks_limitations": "Unseen protocol names must not silently map to a known name.",
+      "further_investigation_required": true
+    },
+    {
+      "feature_name": "mqtt.qos",
+      "original_data_type": "float64",
+      "recommended_future_representation": "Discrete categorical QoS code; optionally compare ordinal treatment in ablation.",
+      "recommendation_action": "Keep as a discrete protocol code.",
+      "explanation": "QoS is a bounded protocol level. Numeric spacing is not automatically a meaningful distance for classification.",
+      "missing_value_handling": "Packet-type-aware; distinguish not applicable and undecoded from a valid QoS level.",
+      "packet_applicability": "Observed primarily on PUBLISH; validate other protocol-version cases before restricting applicability.",
+      "risks_limitations": "The source has a small category set; verify representation and protocol-version scope.",
+      "further_investigation_required": true
+    },
+    {
+      "feature_name": "mqtt.retain",
+      "original_data_type": "float64",
+      "recommended_future_representation": "Boolean Retain indicator.",
+      "recommendation_action": "Convert to Boolean.",
+      "explanation": "The Retain flag has Boolean semantics, not continuous magnitude.",
+      "missing_value_handling": "Packet-type-aware; missing does not mean false.",
+      "packet_applicability": "Observed on PUBLISH; confirm protocol/version-specific field presence.",
+      "risks_limitations": "Boolean parsing must accept only recognized values; do not coerce arbitrary strings.",
+      "further_investigation_required": true
+    },
+    {
+      "feature_name": "mqtt.sub.qos",
+      "original_data_type": "float64",
+      "recommended_future_representation": "Discrete categorical/ordinal requested QoS code.",
+      "recommendation_action": "Keep as a discrete protocol code.",
+      "explanation": "This represents requested QoS in subscription data, a bounded protocol code. It was observed on SUBSCRIBE records in the source.",
+      "missing_value_handling": "Not applicable outside SUBSCRIBE; distinguish empty extraction on an applicable packet from not applicable.",
+      "packet_applicability": "SUBSCRIBE (message type 8).",
+      "risks_limitations": "The source has only one non-null value category; broader behavior and repeated-field export semantics require investigation.",
+      "further_investigation_required": true
+    },
+    {
+      "feature_name": "mqtt.suback.qos",
+      "original_data_type": "float64",
+      "recommended_future_representation": "Categorical SUBACK granted-QoS/result code.",
+      "recommendation_action": "Keep as a categorical code.",
+      "explanation": "SUBACK values include protocol outcomes; treat as categories rather than assuming continuous spacing.",
+      "missing_value_handling": "Not applicable outside SUBACK; distinguish applicable but absent from not applicable.",
+      "packet_applicability": "SUBACK (message type 9).",
+      "risks_limitations": "The source has only one non-null value category. Verify how multiple subscriptions/acknowledgements are exported.",
+      "further_investigation_required": true
+    },
+    {
+      "feature_name": "mqtt.ver",
+      "original_data_type": "float64",
+      "recommended_future_representation": "Nominal categorical MQTT protocol version.",
+      "recommendation_action": "Keep as categorical.",
+      "explanation": "Version is an identifier; numerical ordering does not imply a continuous relationship.",
+      "missing_value_handling": "Applicable to CONNECT; preserve not-applicable and decode-failure states.",
+      "packet_applicability": "CONNECT (message type 1).",
+      "risks_limitations": "Future versions may be unseen and require an explicit policy.",
+      "further_investigation_required": true
+    },
+    {
+      "feature_name": "mqtt.willmsg",
+      "original_data_type": "float64 after fill; all six source files have no non-null values",
+      "recommended_future_representation": "Investigate whether the field can be reliably extracted; if retained in a future schema, represent its bytes through summaries rather than exact strings.",
+      "recommendation_action": "Investigate further before deciding.",
+      "explanation": "The training CSVs contain no non-null Will message values, so the baseline category does not demonstrate a learned distribution over Will payloads.",
+      "missing_value_handling": "If a CONNECT Will flag is false, classify as not applicable; if true and data is missing, record applicable-but-missing or decode failure. Do not infer this from blank alone.",
+      "packet_applicability": "CONNECT when Will is present; the four Will columns were empty throughout the observed training source.",
+      "risks_limitations": "No training evidence establishes how a nonempty value would be encoded or generalize. Will bytes may be high-cardinality.",
+      "further_investigation_required": true
+    },
+    {
+      "feature_name": "mqtt.willmsg_len",
+      "original_data_type": "float64 after fill; all six source files have no non-null values",
+      "recommended_future_representation": "Investigate before use; if supported, model as numeric byte length.",
+      "recommendation_action": "Investigate further before deciding.",
+      "explanation": "Length is naturally numeric, but no non-null training values exist to validate its predictive use.",
+      "missing_value_handling": "Not applicable when no Will is present; applicable-but-missing and decode failure must remain distinct.",
+      "packet_applicability": "CONNECT with Will present.",
+      "risks_limitations": "The saved baseline only has the fill-derived category; it cannot establish behavior for real Will lengths.",
+      "further_investigation_required": true
+    },
+    {
+      "feature_name": "mqtt.willtopic",
+      "original_data_type": "float64 after fill; all six source files have no non-null values",
+      "recommended_future_representation": "Investigate whether to use the topic category or derive topic properties; do not assume baseline support.",
+      "recommendation_action": "Investigate further before deciding.",
+      "explanation": "The source contains no non-null Will Topic values; topic names can be high-cardinality and exact matching is unlikely to generalize.",
+      "missing_value_handling": "Not applicable when Will is absent; distinguish applicable but empty/unavailable from a decoded empty topic.",
+      "packet_applicability": "CONNECT with Will present.",
+      "risks_limitations": "No training evidence supports the representation or semantics of nonempty values.",
+      "further_investigation_required": true
+    },
+    {
+      "feature_name": "mqtt.willtopic_len",
+      "original_data_type": "float64 after fill; all six source files have no non-null values",
+      "recommended_future_representation": "Investigate before use; if supported, model as numeric byte length.",
+      "recommendation_action": "Investigate further before deciding.",
+      "explanation": "Topic length is naturally numeric, but no non-null source values support evaluation.",
+      "missing_value_handling": "Not applicable when Will is absent; distinguish applicable-but-missing and decode failure.",
+      "packet_applicability": "CONNECT with Will present.",
+      "risks_limitations": "The saved baseline only contains fill-derived values for this feature.",
+      "further_investigation_required": true
+    }
+  ],
+  "proposed_derived_features": [
+    {
+      "name": "tcp_timing_raw_seconds",
+      "kind": "numeric",
+      "derived_from": [
+        "tcp.time_delta"
+      ],
+      "definition": "The unrounded TCP stream-relative delta in seconds.",
+      "rationale": "Retains the observed interval and permits generalization to values outside the baseline's frozen categories.",
+      "availability_and_missingness": "Compute only when the previous-frame/stream context is known; otherwise emit a separate unavailable status.",
+      "risks_and_validation": "Capture timing and stream state affect values; evaluate on independent captures."
+    },
+    {
+      "name": "tcp_timing_signed_transform",
+      "kind": "numeric",
+      "derived_from": [
+        "tcp.time_delta"
+      ],
+      "definition": "A train-fitted monotonic signed transform, such as asinh(delta / scale), with scale estimated only from training folds.",
+      "rationale": "Candidate to compress a skewed timing distribution while preserving sign and order.",
+      "availability_and_missingness": "Only transform valid finite timings; preserve missing/decode status separately.",
+      "risks_and_validation": "Candidate only; transformation choice and scale must be fit inside training folds and compared against raw timing."
+    },
+    {
+      "name": "tcp_timing_causal_window_statistics",
+      "kind": "numeric vector",
+      "derived_from": [
+        "tcp.time_delta"
+      ],
+      "definition": "Causal, per-stream trailing summaries such as median, spread and rate over a documented prior-packet window.",
+      "rationale": "Adds local burstiness/context beyond one inter-frame delta.",
+      "availability_and_missingness": "Use only current and prior observations from the same stream; define warm-up, reset and unavailable states.",
+      "risks_and_validation": "Window boundaries must not cross capture/session train-test groups; no future data or labels may enter the calculation."
+    },
+    {
+      "name": "tcp_flag_bits",
+      "kind": "Boolean vector",
+      "derived_from": [
+        "tcp.flags"
+      ],
+      "definition": "Protocol-documented individual TCP control-flag indicators parsed from a validated integer mask.",
+      "rationale": "Equivalent mask spellings map to the same bits and unseen combinations need not be unseen strings.",
+      "availability_and_missingness": "Parse only valid mask values; separate invalid, missing and decode-unavailable states.",
+      "risks_and_validation": "Select bits based on verified TShark/protocol definitions and avoid assuming bit support beyond evidence."
+    },
+    {
+      "name": "mqtt_flag_masks_and_bits",
+      "kind": "integer masks and Boolean vectors",
+      "derived_from": [
+        "mqtt.conack.flags",
+        "mqtt.conack.flags.reserved",
+        "mqtt.conack.flags.sp",
+        "mqtt.conflags",
+        "mqtt.conflag.cleansess",
+        "mqtt.conflag.passwd",
+        "mqtt.conflag.qos",
+        "mqtt.conflag.reserved",
+        "mqtt.conflag.retain",
+        "mqtt.conflag.uname",
+        "mqtt.conflag.willflag",
+        "mqtt.hdrflags",
+        "mqtt.dupflag",
+        "mqtt.retain",
+        "mqtt.msgtype"
+      ],
+      "definition": "Strictly parsed integer masks and packet-type-aware documented bit indicators; retain or omit redundant whole-mask representations only after ablation.",
+      "rationale": "Removes formatting-only category differences while retaining flag semantics.",
+      "availability_and_missingness": "Only derive where the corresponding decoded MQTT packet/field is applicable; preserve unavailable and invalid states.",
+      "risks_and_validation": "Some meanings depend on message type or protocol version; component features may duplicate mask bits."
+    },
+    {
+      "name": "mqtt_payload_length_bytes",
+      "kind": "numeric",
+      "derived_from": [
+        "mqtt.msg"
+      ],
+      "definition": "Number of payload bytes, not characters, for a consistently identified MQTT payload.",
+      "rationale": "Generalizes to new payload contents and is inexpensive to compute.",
+      "availability_and_missingness": "Distinguish valid zero-byte payload from unavailable, non-applicable and encrypted/un-decoded payload.",
+      "risks_and_validation": "Requires consistent payload boundaries, reassembly and handling of multiple MQTT messages in one TCP segment."
+    },
+    {
+      "name": "mqtt_payload_printable_ratio",
+      "kind": "numeric ratio",
+      "derived_from": [
+        "mqtt.msg"
+      ],
+      "definition": "Fraction of payload bytes meeting a documented printable-byte criterion.",
+      "rationale": "Summarizes text-likeness without exact payload matching.",
+      "availability_and_missingness": "Compute over bytes with a defined zero-length rule; no byte payload means unavailable, not zero ratio.",
+      "risks_and_validation": "Printable does not mean legitimate or valid UTF-8; criterion must be fixed and tested."
+    },
+    {
+      "name": "mqtt_payload_byte_diversity",
+      "kind": "numeric",
+      "derived_from": [
+        "mqtt.msg"
+      ],
+      "definition": "Count or normalized proportion of distinct byte values in the payload.",
+      "rationale": "Captures byte variety while generalizing beyond exact strings.",
+      "availability_and_missingness": "Compute from payload bytes only; distinguish empty payload from unavailable payload.",
+      "risks_and_validation": "Loses byte order and semantics; choose one definition before training and compare by ablation."
+    },
+    {
+      "name": "mqtt_payload_byte_entropy",
+      "kind": "numeric",
+      "derived_from": [
+        "mqtt.msg"
+      ],
+      "definition": "Shannon entropy of the empirical byte-value distribution within the payload.",
+      "rationale": "Summarizes byte-distribution complexity for unseen payloads.",
+      "availability_and_missingness": "Compute from bytes; define empty and single-byte behavior explicitly, and separately represent unavailable payload.",
+      "risks_and_validation": "Short payload estimates are unstable; different messages can have equal entropy."
+    },
+    {
+      "name": "mqtt_payload_text_binary_indicators",
+      "kind": "Boolean vector",
+      "derived_from": [
+        "mqtt.msg"
+      ],
+      "definition": "Candidate indicators such as strict UTF-8 decodability and presence of control bytes; do not assert payload intent.",
+      "rationale": "Provides simple properties that do not enumerate payload contents.",
+      "availability_and_missingness": "Derive only when bytes are present; preserve undecodable/unavailable as distinct status rather than automatically calling it binary.",
+      "risks_and_validation": "Text/binary status is not a class label or security conclusion; test for protocol and encoding consistency."
+    }
+  ],
+  "missingness_states": [
+    {
+      "state": "present",
+      "meaning": "The field was extracted and decoded with a valid value.",
+      "representation": "Value plus applicable/decode status."
+    },
+    {
+      "state": "valid_zero",
+      "meaning": "The protocol field is present and its actual value is zero.",
+      "representation": "Numeric/Boolean zero retained as a valid value, separate from missing-state metadata."
+    },
+    {
+      "state": "not_applicable",
+      "meaning": "The decoded packet type does not define or use this field.",
+      "representation": "Explicit applicability state; never silently equate with zero or false."
+    },
+    {
+      "state": "applicable_but_missing",
+      "meaning": "The packet should carry the field, but no value was extracted.",
+      "representation": "Separate state that may indicate truncation, export omission or incomplete data."
+    },
+    {
+      "state": "could_not_decode",
+      "meaning": "Available evidence indicates the packet/field could not be decoded.",
+      "representation": "Explicit decode-status feature; do not use the value as if it were a decoded zero."
+    },
+    {
+      "state": "unknown",
+      "meaning": "The available CSV/PCAP evidence cannot distinguish the cause of the blank.",
+      "representation": "Retain as unknown; do not infer not-applicable or decode failure."
+    }
+  ],
+  "packet_applicability_design": {
+    "CONNECT": {
+      "message_type": 1,
+      "expected_fields": [
+        "mqtt.msgtype",
+        "mqtt.hdrflags",
+        "mqtt.len",
+        "mqtt.conflag.cleansess",
+        "mqtt.conflag.passwd",
+        "mqtt.conflag.qos",
+        "mqtt.conflag.reserved",
+        "mqtt.conflag.retain",
+        "mqtt.conflag.uname",
+        "mqtt.conflag.willflag",
+        "mqtt.conflags",
+        "mqtt.kalive",
+        "mqtt.proto_len",
+        "mqtt.protoname",
+        "mqtt.ver"
+      ],
+      "conditional_fields": [
+        "mqtt.willmsg",
+        "mqtt.willmsg_len",
+        "mqtt.willtopic",
+        "mqtt.willtopic_len"
+      ],
+      "evidence_note": "Will-field applicability is conditional on Will being present, but all four Will columns are empty across the six observed training CSVs."
+    },
+    "CONNACK": {
+      "message_type": 2,
+      "expected_fields": [
+        "mqtt.msgtype",
+        "mqtt.hdrflags",
+        "mqtt.len",
+        "mqtt.conack.flags",
+        "mqtt.conack.flags.reserved",
+        "mqtt.conack.flags.sp",
+        "mqtt.conack.val"
+      ]
+    },
+    "PUBLISH": {
+      "message_type": 3,
+      "expected_fields": [
+        "mqtt.msgtype",
+        "mqtt.hdrflags",
+        "mqtt.len",
+        "mqtt.msg",
+        "mqtt.qos",
+        "mqtt.dupflag",
+        "mqtt.retain"
+      ],
+      "conditional_fields": [
+        "mqtt.msgid"
+      ],
+      "evidence_note": "Source data has message IDs on selected PUBLISH rows, not every PUBLISH row; retain packet/QoS context."
+    },
+    "SUBSCRIBE": {
+      "message_type": 8,
+      "expected_fields": [
+        "mqtt.msgtype",
+        "mqtt.hdrflags",
+        "mqtt.len",
+        "mqtt.msgid",
+        "mqtt.sub.qos"
+      ]
+    },
+    "SUBACK": {
+      "message_type": 9,
+      "expected_fields": [
+        "mqtt.msgtype",
+        "mqtt.hdrflags",
+        "mqtt.len",
+        "mqtt.msgid",
+        "mqtt.suback.qos"
+      ]
+    },
+    "PINGREQ": {
+      "message_type": 12,
+      "expected_fields": [
+        "mqtt.msgtype",
+        "mqtt.hdrflags",
+        "mqtt.len"
+      ],
+      "evidence_note": "Phase 2D observed rare source presence of mqtt.dupflag, mqtt.msg and mqtt.qos on PINGREQ records; validate these exceptions rather than imposing a universal absence rule."
+    },
+    "PINGRESP": {
+      "message_type": 13,
+      "expected_fields": [
+        "mqtt.msgtype",
+        "mqtt.hdrflags",
+        "mqtt.len"
+      ]
+    },
+    "DISCONNECT": {
+      "message_type": 14,
+      "expected_fields": [
+        "mqtt.msgtype",
+        "mqtt.hdrflags",
+        "mqtt.len"
+      ]
+    },
+    "TCP_without_decoded_MQTT": {
+      "message_type": null,
+      "expected_fields": [
+        "tcp.flags",
+        "tcp.time_delta",
+        "tcp.len"
+      ],
+      "evidence_note": "A missing mqtt.msgtype may represent non-MQTT TCP traffic or unsuccessful decoding; blank alone cannot distinguish them."
+    }
+  },
+  "future_model_evaluation": {
+    "preprocessing": [
+      "Fit numeric transforms only on training groups.",
+      "Use explicit Boolean parsing and categorical protocol codes; validate malformed and out-of-range values.",
+      "Keep applicability, decode status and valid values separate; document any imputation.",
+      "Define an explicit unseen-category policy and report rejected/unknown coverage."
+    ],
+    "splitting": [
+      "Split by independent capture/session, device/broker or attack campaign rather than random packet rows where identifiers permit.",
+      "Keep packets and derived timing windows from the same group together; compute window features causally and without future data.",
+      "Fit category vocabularies and all preprocessing from training groups only."
+    ],
+    "imbalance": "Compare class weighting or other imbalance methods using training folds only; preserve the untouched baseline as a comparator.",
+    "metrics": [
+      "macro F1",
+      "balanced accuracy",
+      "per-class precision",
+      "per-class recall",
+      "confusion matrix with fixed class order",
+      "per-class support",
+      "prediction coverage and rejection/unknown rate"
+    ],
+    "interpretation": "Accuracy alone is insufficient for the imbalanced classes. The baseline reports 99.68% accuracy, 77.64% macro F1 and 71.18% balanced accuracy; these are baseline results, not results for this design."
+  },
+  "phase_3b_entry_conditions": [
+    "The original MQTTset extraction configuration and, where possible, paired original PCAPs are obtained or the remaining equivalence uncertainty is explicitly accepted.",
+    "A precise feature contract documents numeric units/ranges, flag parsing, packet applicability, payload byte boundaries and all missing/decode states.",
+    "Each derived feature has a deterministic, testable definition that can be computed without future packets or label leakage.",
+    "The experimental train/test split is capture/session-aware and has adequate independent groups for each class, or limitations are documented.",
+    "Preprocessing, unknown-value policy, baseline comparison and reporting metrics are approved before training begins.",
+    "All Phase 3A deliverables remain design artifacts; Phase 3B requires separate authorization and must not overwrite baseline artifacts."
+  ],
+  "unresolved_questions": [
+    "What exact historical TShark/Wireshark version, display filter, decode-as mapping, field export options and timestamp precision produced MQTTset?",
+    "Can original MQTTset PCAPs be obtained and aligned row-by-row with the six CSV exports?",
+    "For source blanks, which are protocol-inapplicable, expected-but-missing, undecoded, malformed, encrypted or omitted by export?",
+    "What are the correct MQTT version-specific applicability rules for fields with source exceptions, including mqtt.dupflag, mqtt.qos and mqtt.msgid?",
+    "Why are all four mqtt.will* columns null in the available training sources, and can representative decoded Will packets be obtained?",
+    "How are multiple MQTT messages in a TCP segment and reassembled payload boundaries represented by the historical exporter?",
+    "Are independent capture/session identifiers available for leakage-resistant validation and reliable minority-class evaluation?"
+  ]
+}

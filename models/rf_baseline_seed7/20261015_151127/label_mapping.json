@@ -1,0 +1,8 @@
+{
+  "bruteforce": 0,
+  "dos": 1,
+  "flood": 2,
+  "legitimate": 3,
+  "malformed": 4,
+  "slowite": 5
+}

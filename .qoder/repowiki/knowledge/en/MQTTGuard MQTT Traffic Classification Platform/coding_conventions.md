@@ -1,0 +1,5 @@
+- Feature values carry an explicit applicability/decode-status alongside the value so that not-applicable, applicable-but-missing, valid-zero, and could-not-decode states are never collapsed into zero or false.
+- Protocol flag fields (TCP flags, MQTT header/CONNECT/CONNACK flags) are treated as integer masks with documented bit derivations rather than raw hex strings, while preserving the original mask for comparison.
+- Packet-type applicability gates each feature: CONNECT, CONNACK, PUBLISH, SUBSCRIBE, SUBACK, PINGREQ/PINGRESP, and TCP-without-MQTT have separate expected/conditional field tables defined centrally in `feature_design.json`.
+- Evaluation splits are capture/session-aware rather than random row shuffles, and all preprocessing transforms are fit only on training groups to prevent leakage.
+- Baseline artifacts under `models/rf_baseline_seed7/` are read-only; new designs and experiments live under `experiments/` and must not overwrite the saved RF pipeline, vocabulary, or dataset manifest.

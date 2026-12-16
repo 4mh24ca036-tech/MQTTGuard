@@ -1,0 +1,335 @@
+{
+  "reduced_sample": {
+    "dataset": "test30_reduced.csv",
+    "total_records": 99290,
+    "classified_records": 61911,
+    "not_eligible_records": 37379,
+    "rejected_records": 0,
+    "error_records": 0,
+    "eligibility_counts": {
+      "mqtt": 61911,
+      "no_payload": 36973,
+      "payload_without_mqtt": 406,
+      "invalid_mqtt": 0,
+      "undetermined": 0
+    },
+    "normalised_values": {
+      "mqtt.conack.flags": 98224,
+      "mqtt.conflags": 98225,
+      "mqtt.hdrflags": 37379,
+      "mqtt.msg": 51984,
+      "mqtt.protoname": 98225
+    },
+    "overall": {
+      "rows": 99290,
+      "correct": 88568,
+      "recall": 0.892,
+      "mqtt_rows": 61911,
+      "mqtt_correct": 61883,
+      "mqtt_recall": 0.9995
+    },
+    "classes": {
+      "legitimate": {
+        "rows": 49639,
+        "mqtt_rows": 31166,
+        "correct_all": 49639,
+        "correct_mqtt": 31166,
+        "recall_all": 1.0,
+        "recall_mqtt": 1.0,
+        "eligibility": {
+          "mqtt": 31166,
+          "no_payload": 18471,
+          "payload_without_mqtt": 2,
+          "invalid_mqtt": 0,
+          "undetermined": 0
+        }
+      },
+      "bruteforce": {
+        "rows": 4351,
+        "mqtt_rows": 899,
+        "correct_all": 3677,
+        "correct_mqtt": 892,
+        "recall_all": 0.8451,
+        "recall_mqtt": 0.9922,
+        "eligibility": {
+          "mqtt": 899,
+          "no_payload": 3452,
+          "payload_without_mqtt": 0,
+          "invalid_mqtt": 0,
+          "undetermined": 0
+        }
+      },
+      "dos": {
+        "rows": 39077,
+        "mqtt_rows": 27879,
+        "correct_all": 31366,
+        "correct_mqtt": 27879,
+        "recall_all": 0.8027,
+        "recall_mqtt": 1.0,
+        "eligibility": {
+          "mqtt": 27879,
+          "no_payload": 11198,
+          "payload_without_mqtt": 0,
+          "invalid_mqtt": 0,
+          "undetermined": 0
+        }
+      },
+      "flood": {
+        "rows": 184,
+        "mqtt_rows": 90,
+        "correct_all": 89,
+        "correct_mqtt": 89,
+        "recall_all": 0.4837,
+        "recall_mqtt": 0.9889,
+        "eligibility": {
+          "mqtt": 90,
+          "no_payload": 94,
+          "payload_without_mqtt": 0,
+          "invalid_mqtt": 0,
+          "undetermined": 0
+        }
+      },
+      "malformed": {
+        "rows": 3278,
+        "mqtt_rows": 1082,
+        "correct_all": 2062,
+        "correct_mqtt": 1071,
+        "recall_all": 0.629,
+        "recall_mqtt": 0.9898,
+        "eligibility": {
+          "mqtt": 1082,
+          "no_payload": 2196,
+          "payload_without_mqtt": 0,
+          "invalid_mqtt": 0,
+          "undetermined": 0
+        }
+      },
+      "slowite": {
+        "rows": 2761,
+        "mqtt_rows": 795,
+        "correct_all": 1735,
+        "correct_mqtt": 786,
+        "recall_all": 0.6284,
+        "recall_mqtt": 0.9887,
+        "eligibility": {
+          "mqtt": 795,
+          "no_payload": 1562,
+          "payload_without_mqtt": 404,
+          "invalid_mqtt": 0,
+          "undetermined": 0
+        }
+      }
+    }
+  },
+  "held_out_split": {
+    "predictions": "test_predictions.npz",
+    "manifest": "dataset_manifest.json",
+    "skipped_classes": [
+      "legitimate"
+    ],
+    "classes": {
+      "slowite": {
+        "rows": 2734,
+        "mqtt_rows": 649,
+        "correct_all": 1694,
+        "correct_mqtt": 628,
+        "recall_all": 0.6196,
+        "recall_mqtt": 0.9676
+      },
+      "dos": {
+        "rows": 38984,
+        "mqtt_rows": 27822,
+        "correct_all": 30669,
+        "correct_mqtt": 27816,
+        "recall_all": 0.7867,
+        "recall_mqtt": 0.9998
+      },
+      "malformed": {
+        "rows": 3205,
+        "mqtt_rows": 1083,
+        "correct_all": 1904,
+        "correct_mqtt": 1062,
+        "recall_all": 0.5941,
+        "recall_mqtt": 0.9806
+      },
+      "flood": {
+        "rows": 181,
+        "mqtt_rows": 83,
+        "correct_all": 82,
+        "correct_mqtt": 82,
+        "recall_all": 0.453,
+        "recall_mqtt": 0.988
+      },
+      "bruteforce": {
+        "rows": 4342,
+        "mqtt_rows": 892,
+        "correct_all": 3549,
+        "correct_mqtt": 885,
+        "recall_all": 0.8174,
+        "recall_mqtt": 0.9922
+      }
+    }
+  },
+  "class_files": {
+    "bruteforce.csv": {
+      "total_records": 14501,
+      "classified_records": 2921,
+      "not_eligible_records": 11580,
+      "rejected_records": 0,
+      "error_records": 0,
+      "eligibility_counts": {
+        "mqtt": 2921,
+        "no_payload": 11580,
+        "payload_without_mqtt": 0,
+        "invalid_mqtt": 0,
+        "undetermined": 0
+      },
+      "prediction_counts": {
+        "bruteforce": 2912,
+        "dos": 0,
+        "flood": 0,
+        "legitimate": 0,
+        "malformed": 9,
+        "slowite": 0
+      },
+      "ineligible_prediction_counts": {
+        "bruteforce": 9560,
+        "dos": 516,
+        "flood": 0,
+        "legitimate": 835,
+        "malformed": 610,
+        "slowite": 59
+      },
+      "label_column": null,
+      "seconds": 1.618
+    },
+    "flood.csv": {
+      "total_records": 613,
+      "classified_records": 303,
+      "not_eligible_records": 310,
+      "rejected_records": 0,
+      "error_records": 0,
+      "eligibility_counts": {
+        "mqtt": 303,
+        "no_payload": 310,
+        "payload_without_mqtt": 0,
+        "invalid_mqtt": 0,
+        "undetermined": 0
+      },
+      "prediction_counts": {
+        "bruteforce": 0,
+        "dos": 0,
+        "flood": 300,
+        "legitimate": 2,
+        "malformed": 0,
+        "slowite": 1
+      },
+      "ineligible_prediction_counts": {
+        "bruteforce": 4,
+        "dos": 2,
+        "flood": 1,
+        "legitimate": 302,
+        "malformed": 0,
+        "slowite": 1
+      },
+      "label_column": null,
+      "seconds": 0.145
+    },
+    "malaria.csv": {
+      "total_records": 130223,
+      "classified_records": 93317,
+      "not_eligible_records": 36906,
+      "rejected_records": 0,
+      "error_records": 0,
+      "eligibility_counts": {
+        "mqtt": 93317,
+        "no_payload": 36906,
+        "payload_without_mqtt": 0,
+        "invalid_mqtt": 0,
+        "undetermined": 0
+      },
+      "prediction_counts": {
+        "bruteforce": 0,
+        "dos": 93311,
+        "flood": 0,
+        "legitimate": 0,
+        "malformed": 6,
+        "slowite": 0
+      },
+      "ineligible_prediction_counts": {
+        "bruteforce": 841,
+        "dos": 9779,
+        "flood": 0,
+        "legitimate": 25890,
+        "malformed": 109,
+        "slowite": 287
+      },
+      "label_column": null,
+      "seconds": 20.817
+    },
+    "malformed.csv": {
+      "total_records": 10924,
+      "classified_records": 3656,
+      "not_eligible_records": 7268,
+      "rejected_records": 0,
+      "error_records": 0,
+      "eligibility_counts": {
+        "mqtt": 3656,
+        "no_payload": 7268,
+        "payload_without_mqtt": 0,
+        "invalid_mqtt": 0,
+        "undetermined": 0
+      },
+      "prediction_counts": {
+        "bruteforce": 6,
+        "dos": 4,
+        "flood": 0,
+        "legitimate": 0,
+        "malformed": 3614,
+        "slowite": 32
+      },
+      "ineligible_prediction_counts": {
+        "bruteforce": 2814,
+        "dos": 203,
+        "flood": 0,
+        "legitimate": 786,
+        "malformed": 3309,
+        "slowite": 156
+      },
+      "label_column": null,
+      "seconds": 1.716
+    },
+    "slowite.csv": {
+      "total_records": 9202,
+      "classified_records": 2032,
+      "not_eligible_records": 7170,
+      "rejected_records": 0,
+      "error_records": 0,
+      "eligibility_counts": {
+        "mqtt": 2032,
+        "no_payload": 6146,
+        "payload_without_mqtt": 1024,
+        "invalid_mqtt": 0,
+        "undetermined": 0
+      },
+      "prediction_counts": {
+        "bruteforce": 0,
+        "dos": 1,
+        "flood": 0,
+        "legitimate": 0,
+        "malformed": 27,
+        "slowite": 2004
+      },
+      "ineligible_prediction_counts": {
+        "bruteforce": 1095,
+        "dos": 150,
+        "flood": 0,
+        "legitimate": 2033,
+        "malformed": 79,
+        "slowite": 3813
+      },
+      "label_column": null,
+      "seconds": 1.101
+    }
+  }
+}

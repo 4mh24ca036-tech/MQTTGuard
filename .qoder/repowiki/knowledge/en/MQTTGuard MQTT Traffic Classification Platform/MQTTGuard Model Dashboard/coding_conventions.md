@@ -1,0 +1,5 @@
+- Feature inputs are driven declaratively from the `features` array in `modelMetadata.ts`, so form fields, validation, and grouping logic derive from metadata rather than being hard-coded per field.
+- Async side effects use a local `let active = true` guard inside `useEffect` to avoid stale state updates after unmount, applied consistently for health polling and baseline loading.
+- Error handling wraps every `fetch` call in try/catch, normalizes responses by reading `.text()` first and parsing JSON, and surfaces user-facing messages via a dedicated `error` state variable rendered as a `role="alert"` element.
+- Navigation sections are defined as a single `navigation` array of `{ id, label, icon }` tuples and rendered uniformly via `.map()`, with the active section highlighted by comparing `activeSection === item.id`.
+- User-visible numbers and durations are formatted through shared helpers (`formatCount`, `formatPercent`, `formatSeconds`, `percentOf`) instead of inline formatting logic.

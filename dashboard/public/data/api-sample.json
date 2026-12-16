@@ -1,0 +1,31 @@
+{
+  "source": "results/api_evaluation/run_20261031_182247",
+  "evaluation": "Separate 1,000-row attack-only API sample",
+  "sampled_rows": 1000,
+  "successful_predictions": 1000,
+  "invalid_records": 0,
+  "api_errors": 0,
+  "warning": "This is a small sample evaluation and must not be confused with the original held-out test-set evaluation. It does not prove real-world attack detection.",
+  "accuracy": 0.669,
+  "macro_f1": 0.6220801749053587,
+  "balanced_accuracy": 0.6689999999999999,
+  "classes": [
+    { "name": "legitimate", "precision": 0, "recall": 0, "f1": 0, "support": 0 },
+    { "name": "slowite", "precision": 0.9421487603305785, "recall": 0.57, "f1": 0.7102803738317757, "support": 200 },
+    { "name": "dos", "precision": 0.8764044943820225, "recall": 0.78, "f1": 0.8253968253968254, "support": 200 },
+    { "name": "malformed", "precision": 0.9402985074626866, "recall": 0.63, "f1": 0.7544910179640718, "support": 200 },
+    { "name": "flood", "precision": 1, "recall": 0.51, "f1": 0.6754966887417219, "support": 200 },
+    { "name": "bruteforce", "precision": 0.6951219512195121, "recall": 0.855, "f1": 0.7668161434977577, "support": 200 }
+  ],
+  "confusion_matrix": {
+    "labels": ["legitimate", "slowite", "dos", "malformed", "flood", "bruteforce"],
+    "rows": [
+      [0, 0, 0, 0, 0, 0],
+      [56, 114, 5, 2, 0, 23],
+      [42, 0, 156, 0, 0, 2],
+      [14, 6, 5, 126, 0, 49],
+      [95, 0, 2, 0, 102, 1],
+      [12, 1, 10, 6, 0, 171]
+    ]
+  }
+}

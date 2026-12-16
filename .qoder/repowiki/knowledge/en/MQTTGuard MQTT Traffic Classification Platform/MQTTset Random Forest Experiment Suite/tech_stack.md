@@ -1,0 +1,1 @@
+scikit-learn RandomForestClassifier + joblib for model serialization, pandas/numpy for chunked memmap-backed feature encoding, tshark for pcap fixture validation in the golden fixtures phase.

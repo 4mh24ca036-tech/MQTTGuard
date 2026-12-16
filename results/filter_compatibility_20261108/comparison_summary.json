@@ -1,0 +1,637 @@
+﻿{
+  "A": {
+    "csv": "test_a_mqtt_only.csv",
+    "records": 21,
+    "mqtt_msgtype_present_records": 21,
+    "no_mqtt_msgtype_records": 0,
+    "rows_with_any_missing_mqtt_field": 21,
+    "missing_mqtt_values_by_feature": {
+      "mqtt.conack.flags": 17,
+      "mqtt.conack.flags.reserved": 17,
+      "mqtt.conack.flags.sp": 17,
+      "mqtt.conack.val": 17,
+      "mqtt.conflag.cleansess": 17,
+      "mqtt.conflag.passwd": 17,
+      "mqtt.conflag.qos": 17,
+      "mqtt.conflag.reserved": 17,
+      "mqtt.conflag.retain": 17,
+      "mqtt.conflag.uname": 17,
+      "mqtt.conflag.willflag": 17,
+      "mqtt.conflags": 17,
+      "mqtt.dupflag": 14,
+      "mqtt.kalive": 17,
+      "mqtt.msg": 14,
+      "mqtt.msgid": 21,
+      "mqtt.proto_len": 17,
+      "mqtt.protoname": 17,
+      "mqtt.qos": 14,
+      "mqtt.retain": 14,
+      "mqtt.sub.qos": 21,
+      "mqtt.suback.qos": 21,
+      "mqtt.ver": 17,
+      "mqtt.willmsg": 21,
+      "mqtt.willmsg_len": 21,
+      "mqtt.willtopic": 21,
+      "mqtt.willtopic_len": 21
+    },
+    "compatible_records": 0,
+    "incompatible_records": 21,
+    "unseen_category_counts_by_feature": {
+      "tcp.flags": {
+        "distinct_values": 1,
+        "occurrences": 21,
+        "examples": [
+          "0x0018"
+        ]
+      },
+      "tcp.time_delta": {
+        "distinct_values": 21,
+        "occurrences": 21,
+        "examples": [
+          "0.000000000",
+          "0.000020800",
+          "0.000021300",
+          "0.000024300",
+          "0.000026400"
+        ]
+      },
+      "tcp.len": {
+        "distinct_values": 5,
+        "occurrences": 21,
+        "examples": [
+          "14",
+          "2",
+          "35",
+          "4",
+          "40"
+        ]
+      },
+      "mqtt.conack.flags": {
+        "distinct_values": 2,
+        "occurrences": 21,
+        "examples": [
+          "",
+          "0x00"
+        ]
+      },
+      "mqtt.conack.flags.reserved": {
+        "distinct_values": 2,
+        "occurrences": 21,
+        "examples": [
+          "",
+          "False"
+        ]
+      },
+      "mqtt.conack.flags.sp": {
+        "distinct_values": 2,
+        "occurrences": 21,
+        "examples": [
+          "",
+          "False"
+        ]
+      },
+      "mqtt.conack.val": {
+        "distinct_values": 2,
+        "occurrences": 21,
+        "examples": [
+          "",
+          "0"
+        ]
+      },
+      "mqtt.conflag.cleansess": {
+        "distinct_values": 2,
+        "occurrences": 21,
+        "examples": [
+          "",
+          "True"
+        ]
+      },
+      "mqtt.conflag.passwd": {
+        "distinct_values": 2,
+        "occurrences": 21,
+        "examples": [
+          "",
+          "False"
+        ]
+      },
+      "mqtt.conflag.qos": {
+        "distinct_values": 2,
+        "occurrences": 21,
+        "examples": [
+          "",
+          "0"
+        ]
+      },
+      "mqtt.conflag.reserved": {
+        "distinct_values": 2,
+        "occurrences": 21,
+        "examples": [
+          "",
+          "False"
+        ]
+      },
+      "mqtt.conflag.retain": {
+        "distinct_values": 2,
+        "occurrences": 21,
+        "examples": [
+          "",
+          "False"
+        ]
+      },
+      "mqtt.conflag.uname": {
+        "distinct_values": 2,
+        "occurrences": 21,
+        "examples": [
+          "",
+          "False"
+        ]
+      },
+      "mqtt.conflag.willflag": {
+        "distinct_values": 2,
+        "occurrences": 21,
+        "examples": [
+          "",
+          "False"
+        ]
+      },
+      "mqtt.conflags": {
+        "distinct_values": 2,
+        "occurrences": 21,
+        "examples": [
+          "",
+          "0x02"
+        ]
+      },
+      "mqtt.dupflag": {
+        "distinct_values": 2,
+        "occurrences": 21,
+        "examples": [
+          "",
+          "False"
+        ]
+      },
+      "mqtt.hdrflags": {
+        "distinct_values": 6,
+        "occurrences": 21,
+        "examples": [
+          "0x10",
+          "0x20",
+          "0x30",
+          "0xc0",
+          "0xd0"
+        ]
+      },
+      "mqtt.kalive": {
+        "distinct_values": 2,
+        "occurrences": 21,
+        "examples": [
+          "",
+          "60"
+        ]
+      },
+      "mqtt.len": {
+        "distinct_values": 5,
+        "occurrences": 21,
+        "examples": [
+          "0",
+          "12",
+          "2",
+          "33",
+          "38"
+        ]
+      },
+      "mqtt.msg": {
+        "distinct_values": 3,
+        "occurrences": 21,
+        "examples": [
+          "",
+          "4d51545447756172642074657374206d657373616765",
+          "54656d70657261747572653a203238"
+        ]
+      },
+      "mqtt.msgid": {
+        "distinct_values": 1,
+        "occurrences": 21,
+        "examples": [
+          ""
+        ]
+      },
+      "mqtt.msgtype": {
+        "distinct_values": 6,
+        "occurrences": 21,
+        "examples": [
+          "1",
+          "12",
+          "13",
+          "14",
+          "2"
+        ]
+      },
+      "mqtt.proto_len": {
+        "distinct_values": 2,
+        "occurrences": 21,
+        "examples": [
+          "",
+          "4"
+        ]
+      },
+      "mqtt.protoname": {
+        "distinct_values": 1,
+        "occurrences": 17,
+        "examples": [
+          ""
+        ]
+      },
+      "mqtt.qos": {
+        "distinct_values": 2,
+        "occurrences": 21,
+        "examples": [
+          "",
+          "0"
+        ]
+      },
+      "mqtt.retain": {
+        "distinct_values": 2,
+        "occurrences": 21,
+        "examples": [
+          "",
+          "False"
+        ]
+      },
+      "mqtt.sub.qos": {
+        "distinct_values": 1,
+        "occurrences": 21,
+        "examples": [
+          ""
+        ]
+      },
+      "mqtt.suback.qos": {
+        "distinct_values": 1,
+        "occurrences": 21,
+        "examples": [
+          ""
+        ]
+      },
+      "mqtt.ver": {
+        "distinct_values": 2,
+        "occurrences": 21,
+        "examples": [
+          "",
+          "4"
+        ]
+      },
+      "mqtt.willmsg": {
+        "distinct_values": 1,
+        "occurrences": 21,
+        "examples": [
+          ""
+        ]
+      },
+      "mqtt.willmsg_len": {
+        "distinct_values": 1,
+        "occurrences": 21,
+        "examples": [
+          ""
+        ]
+      },
+      "mqtt.willtopic": {
+        "distinct_values": 1,
+        "occurrences": 21,
+        "examples": [
+          ""
+        ]
+      },
+      "mqtt.willtopic_len": {
+        "distinct_values": 1,
+        "occurrences": 21,
+        "examples": [
+          ""
+        ]
+      }
+    }
+  },
+  "B": {
+    "csv": "test_b_tcp_port.csv",
+    "records": 70,
+    "mqtt_msgtype_present_records": 21,
+    "no_mqtt_msgtype_records": 49,
+    "rows_with_any_missing_mqtt_field": 70,
+    "missing_mqtt_values_by_feature": {
+      "mqtt.conack.flags": 66,
+      "mqtt.conack.flags.reserved": 66,
+      "mqtt.conack.flags.sp": 66,
+      "mqtt.conack.val": 66,
+      "mqtt.conflag.cleansess": 66,
+      "mqtt.conflag.passwd": 66,
+      "mqtt.conflag.qos": 66,
+      "mqtt.conflag.reserved": 66,
+      "mqtt.conflag.retain": 66,
+      "mqtt.conflag.uname": 66,
+      "mqtt.conflag.willflag": 66,
+      "mqtt.conflags": 66,
+      "mqtt.dupflag": 63,
+      "mqtt.hdrflags": 49,
+      "mqtt.kalive": 66,
+      "mqtt.len": 49,
+      "mqtt.msg": 63,
+      "mqtt.msgid": 70,
+      "mqtt.msgtype": 49,
+      "mqtt.proto_len": 66,
+      "mqtt.protoname": 66,
+      "mqtt.qos": 63,
+      "mqtt.retain": 63,
+      "mqtt.sub.qos": 70,
+      "mqtt.suback.qos": 70,
+      "mqtt.ver": 66,
+      "mqtt.willmsg": 70,
+      "mqtt.willmsg_len": 70,
+      "mqtt.willtopic": 70,
+      "mqtt.willtopic_len": 70
+    },
+    "compatible_records": 0,
+    "incompatible_records": 70,
+    "unseen_category_counts_by_feature": {
+      "tcp.flags": {
+        "distinct_values": 5,
+        "occurrences": 70,
+        "examples": [
+          "0x0002",
+          "0x0010",
+          "0x0011",
+          "0x0012",
+          "0x0018"
+        ]
+      },
+      "tcp.time_delta": {
+        "distinct_values": 64,
+        "occurrences": 70,
+        "examples": [
+          "0.000000000",
+          "0.000005700",
+          "0.000005900",
+          "0.000006200",
+          "0.000007300"
+        ]
+      },
+      "tcp.len": {
+        "distinct_values": 6,
+        "occurrences": 70,
+        "examples": [
+          "0",
+          "14",
+          "2",
+          "35",
+          "4"
+        ]
+      },
+      "mqtt.conack.flags": {
+        "distinct_values": 2,
+        "occurrences": 70,
+        "examples": [
+          "",
+          "0x00"
+        ]
+      },
+      "mqtt.conack.flags.reserved": {
+        "distinct_values": 2,
+        "occurrences": 70,
+        "examples": [
+          "",
+          "False"
+        ]
+      },
+      "mqtt.conack.flags.sp": {
+        "distinct_values": 2,
+        "occurrences": 70,
+        "examples": [
+          "",
+          "False"
+        ]
+      },
+      "mqtt.conack.val": {
+        "distinct_values": 2,
+        "occurrences": 70,
+        "examples": [
+          "",
+          "0"
+        ]
+      },
+      "mqtt.conflag.cleansess": {
+        "distinct_values": 2,
+        "occurrences": 70,
+        "examples": [
+          "",
+          "True"
+        ]
+      },
+      "mqtt.conflag.passwd": {
+        "distinct_values": 2,
+        "occurrences": 70,
+        "examples": [
+          "",
+          "False"
+        ]
+      },
+      "mqtt.conflag.qos": {
+        "distinct_values": 2,
+        "occurrences": 70,
+        "examples": [
+          "",
+          "0"
+        ]
+      },
+      "mqtt.conflag.reserved": {
+        "distinct_values": 2,
+        "occurrences": 70,
+        "examples": [
+          "",
+          "False"
+        ]
+      },
+      "mqtt.conflag.retain": {
+        "distinct_values": 2,
+        "occurrences": 70,
+        "examples": [
+          "",
+          "False"
+        ]
+      },
+      "mqtt.conflag.uname": {
+        "distinct_values": 2,
+        "occurrences": 70,
+        "examples": [
+          "",
+          "False"
+        ]
+      },
+      "mqtt.conflag.willflag": {
+        "distinct_values": 2,
+        "occurrences": 70,
+        "examples": [
+          "",
+          "False"
+        ]
+      },
+      "mqtt.conflags": {
+        "distinct_values": 2,
+        "occurrences": 70,
+        "examples": [
+          "",
+          "0x02"
+        ]
+      },
+      "mqtt.dupflag": {
+        "distinct_values": 2,
+        "occurrences": 70,
+        "examples": [
+          "",
+          "False"
+        ]
+      },
+      "mqtt.hdrflags": {
+        "distinct_values": 7,
+        "occurrences": 70,
+        "examples": [
+          "",
+          "0x10",
+          "0x20",
+          "0x30",
+          "0xc0"
+        ]
+      },
+      "mqtt.kalive": {
+        "distinct_values": 2,
+        "occurrences": 70,
+        "examples": [
+          "",
+          "60"
+        ]
+      },
+      "mqtt.len": {
+        "distinct_values": 6,
+        "occurrences": 70,
+        "examples": [
+          "",
+          "0",
+          "12",
+          "2",
+          "33"
+        ]
+      },
+      "mqtt.msg": {
+        "distinct_values": 3,
+        "occurrences": 70,
+        "examples": [
+          "",
+          "4d51545447756172642074657374206d657373616765",
+          "54656d70657261747572653a203238"
+        ]
+      },
+      "mqtt.msgid": {
+        "distinct_values": 1,
+        "occurrences": 70,
+        "examples": [
+          ""
+        ]
+      },
+      "mqtt.msgtype": {
+        "distinct_values": 7,
+        "occurrences": 70,
+        "examples": [
+          "",
+          "1",
+          "12",
+          "13",
+          "14"
+        ]
+      },
+      "mqtt.proto_len": {
+        "distinct_values": 2,
+        "occurrences": 70,
+        "examples": [
+          "",
+          "4"
+        ]
+      },
+      "mqtt.protoname": {
+        "distinct_values": 1,
+        "occurrences": 66,
+        "examples": [
+          ""
+        ]
+      },
+      "mqtt.qos": {
+        "distinct_values": 2,
+        "occurrences": 70,
+        "examples": [
+          "",
+          "0"
+        ]
+      },
+      "mqtt.retain": {
+        "distinct_values": 2,
+        "occurrences": 70,
+        "examples": [
+          "",
+          "False"
+        ]
+      },
+      "mqtt.sub.qos": {
+        "distinct_values": 1,
+        "occurrences": 70,
+        "examples": [
+          ""
+        ]
+      },
+      "mqtt.suback.qos": {
+        "distinct_values": 1,
+        "occurrences": 70,
+        "examples": [
+          ""
+        ]
+      },
+      "mqtt.ver": {
+        "distinct_values": 2,
+        "occurrences": 70,
+        "examples": [
+          "",
+          "4"
+        ]
+      },
+      "mqtt.willmsg": {
+        "distinct_values": 1,
+        "occurrences": 70,
+        "examples": [
+          ""
+        ]
+      },
+      "mqtt.willmsg_len": {
+        "distinct_values": 1,
+        "occurrences": 70,
+        "examples": [
+          ""
+        ]
+      },
+      "mqtt.willtopic": {
+        "distinct_values": 1,
+        "occurrences": 70,
+        "examples": [
+          ""
+        ]
+      },
+      "mqtt.willtopic_len": {
+        "distinct_values": 1,
+        "occurrences": 70,
+        "examples": [
+          ""
+        ]
+      }
+    },
+    "tshark_frame_protocol_counts": {
+      "tcp_without_mqtt_dissector": 49,
+      "mqtt_dissected": 21
+    },
+    "tshark_rows_total": 70,
+    "frame_rows_without_msgtype": 49
+  }
+}

@@ -1,0 +1,1 @@
+End-to-end platform that extracts TCP/MQTT features from PCAPs, trains and validates a Random Forest classifier, serves predictions via FastAPI, and exposes them through a React dashboard.

@@ -1,0 +1,26 @@
+{
+  "checks": [
+    "classic libpcap global header is valid",
+    "packet count is 7",
+    "timestamps are monotonic",
+    "all IPv4 and TCP checksums are valid",
+    "TCP sequence numbers, acknowledgements, flags, and payload lengths match the fixture map",
+    "four complete MQTT PDUs have valid framing and expected packet types"
+  ],
+  "errors": [],
+  "fixture_id": "FIX-01_normal_connect_publish",
+  "limitation": "This is a structural checker, not an independent TShark/Wireshark dissection. See tshark_validation.json for the independent dissection result.",
+  "mqtt_packet_types": [
+    "CONNECT",
+    "CONNACK",
+    "PUBLISH",
+    "DISCONNECT"
+  ],
+  "mqtt_pdu_count": 4,
+  "packet_count": 7,
+  "pcap_sha256": "a8f4922e5d72e184c8fb24a034a8854449ab01b863bcb22101c5d5232096bdc5",
+  "raw_application_payload_retained": false,
+  "status": "PASS",
+  "tcp_data_segment_count": 4,
+  "validator": "separate Python standard-library structural checker"
+}

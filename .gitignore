@@ -1,0 +1,51 @@
+# ---- Secrets / credentials (never commit) ----
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*credentials*
+*secret*
+
+# ---- Python ----
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# ---- Node / dashboard build output ----
+node_modules/
+dashboard/dist/
+dashboard/playwright-report/
+dashboard/test-results/
+*.local
+
+# ---- IDE / OS ----
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# ---- Windows junk: stray file named "nul" from a failed `dir` redirect ----
+/nul
+
+# ---- Large raw datasets (public MQTTset; > GitHub's 100 MB limit) ----
+# Download MQTTset separately and place it under data/Data/ to retrain.
+/data/Data/
+/recovery/mqqset_original/Data/CSV/
+/recovery/mqqset_original/Data/FINAL_CSV/
+/recovery/mqqset_original/Data/PCAP/
+
+# ---- Generated training temp files ----
+*.tmp

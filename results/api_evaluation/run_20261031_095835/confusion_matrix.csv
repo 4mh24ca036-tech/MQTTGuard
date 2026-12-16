@@ -1,0 +1,7 @@
+﻿expected_label,legitimate,slowite,dos,malformed,flood,bruteforce,__api_error__
+legitimate,0,0,0,0,0,0,0
+slowite,13,31,1,0,0,5,0
+dos,5,0,44,0,0,1,0
+malformed,4,4,3,31,0,8,0
+flood,29,0,0,0,21,0,0
+bruteforce,1,0,2,2,0,45,0

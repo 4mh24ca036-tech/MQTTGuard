@@ -1,0 +1,98 @@
+{
+  "actual": {
+    "decoded_frame_count": 7,
+    "decoded_mqtt_packet_type_codes": [
+      "1",
+      "2",
+      "3",
+      "14"
+    ],
+    "decoded_mqtt_pdu_count": 4,
+    "mqtt_field_export_rows": [
+      "4\t1\t26\tTrue\tFalse\t\t\t\t\t",
+      "5\t2\t2\t\t\tFalse\t0\t\t\t",
+      "6\t3\t20\t\t\t\t\t0\tFalse\tFalse",
+      "7\t14\t0\t\t\t\t\t\t\t"
+    ],
+    "tcp_sequence_acknowledgement_length_mismatches": []
+  },
+  "commands": {
+    "full_capture_field_export": [
+      "-n",
+      "-r",
+      "C:\\MQTTGuard\\experiments\\phase_3b_golden_fixtures\\fixtures\\FIX-01_normal_connect_publish\\traffic.pcap",
+      "-o",
+      "tcp.relative_sequence_numbers:FALSE",
+      "-T",
+      "fields",
+      "-E",
+      "separator=\t",
+      "-E",
+      "occurrence=a",
+      "-e",
+      "frame.number",
+      "-e",
+      "tcp.seq_raw",
+      "-e",
+      "tcp.ack_raw",
+      "-e",
+      "tcp.len",
+      "-e",
+      "mqtt.msgtype",
+      "-e",
+      "mqtt.len",
+      "-e",
+      "_ws.col.Protocol"
+    ],
+    "mqtt_field_export": [
+      "-n",
+      "-r",
+      "C:\\MQTTGuard\\experiments\\phase_3b_golden_fixtures\\fixtures\\FIX-01_normal_connect_publish\\traffic.pcap",
+      "-Y",
+      "mqtt",
+      "-T",
+      "fields",
+      "-E",
+      "separator=\t",
+      "-E",
+      "occurrence=a",
+      "-e",
+      "frame.number",
+      "-e",
+      "mqtt.msgtype",
+      "-e",
+      "mqtt.len",
+      "-e",
+      "mqtt.conflag.cleansess",
+      "-e",
+      "mqtt.conflag.willflag",
+      "-e",
+      "mqtt.conack.flags.sp",
+      "-e",
+      "mqtt.conack.val",
+      "-e",
+      "mqtt.qos",
+      "-e",
+      "mqtt.dupflag",
+      "-e",
+      "mqtt.retain"
+    ]
+  },
+  "errors": [],
+  "expert": {
+    "errors": [],
+    "warnings": []
+  },
+  "fixture_id": "FIX-01_normal_connect_publish",
+  "raw_application_payload_retained": false,
+  "status": "PASS",
+  "stderr": {
+    "expert_error": [],
+    "expert_warning": [],
+    "full_capture": [],
+    "mqtt": []
+  },
+  "tshark_executable": "C:\\Program Files\\Wireshark\\tshark.exe",
+  "tshark_version": "TShark (Wireshark) 4.6.9 (v4.6.9-0-g2d548b197c75).",
+  "validator": "TShark independent dissection"
+}

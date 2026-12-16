@@ -1,0 +1,1 @@
+Reproduces the published MQTTset Random Forest baseline by training on six raw CSV attack classes, emitting a frozen scikit-learn pipeline and full run artifacts.

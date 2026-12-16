@@ -1,0 +1,5 @@
+- The 33 MQTT/TCP feature names are declared as module-level list constants (`DEFAULT_FEATURES` in the extractor, `EXPECTED_FEATURES` in the validator) and duplicated verbatim across both modules to keep each class independently testable.
+- Public operations return structured result objects defined with `@dataclass` (`ExtractionResult`, `ValidationReport`) carrying typed fields plus `errors`/`warnings` lists initialized via `default_factory=list`.
+- External tool calls go through `subprocess.run` with explicit `capture_output=True`, `text=True`, and `check=False`, with non-zero return codes converted into `RuntimeError` messages that include stderr.
+- I/O paths are normalized through `pathlib.Path` at method boundaries, and parent directories are created lazily with `mkdir(parents=True, exist_ok=True)` before writing outputs.
+- Logging is done via `logging.getLogger(__name__)` with INFO-level defaults and DEBUG-level command strings, while user-facing errors are also appended to result object lists for programmatic inspection.

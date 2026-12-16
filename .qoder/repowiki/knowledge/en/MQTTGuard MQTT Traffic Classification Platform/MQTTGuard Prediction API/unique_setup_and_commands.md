@@ -1,0 +1,1 @@
+Requires the sibling `models/rf_baseline_seed7/20261015_151127` directory containing `features.json`, `label_mapping.json`, and `frozen_pipeline.joblib`; run with `python -m uvicorn backend.main:app --reload` from the repo root after installing `backend/requirements.txt`. Tests use `python -m pytest backend/tests` against a stubbed pipeline injected via `create_app`.

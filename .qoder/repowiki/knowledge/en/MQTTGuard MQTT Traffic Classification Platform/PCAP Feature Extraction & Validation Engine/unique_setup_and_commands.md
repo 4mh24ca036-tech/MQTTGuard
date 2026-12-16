@@ -1,0 +1,1 @@
+Requires an external TShark installation on PATH (or supplied via `--tshark`); run tests with `pytest tests/ -v` from the project root, optionally with `--cov=src --cov-report=html`. End-to-end extraction uses `python src/extract_pcap.py input.pcap output.csv [--model-dir ...] [--report ...] [--summary ...]`.

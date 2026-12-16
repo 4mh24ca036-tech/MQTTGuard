@@ -1,0 +1,1 @@
+Curated MQTT traffic datasets (CSV and PCAP) covering legitimate, bruteforce, flood, malformed, slowite, and malaria-DoS scenarios, plus the original mqqset recovery package with ML training scripts.

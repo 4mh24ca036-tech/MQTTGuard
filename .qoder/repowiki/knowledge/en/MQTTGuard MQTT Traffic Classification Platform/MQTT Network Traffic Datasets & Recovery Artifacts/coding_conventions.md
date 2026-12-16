@@ -1,0 +1,3 @@
+- Each attack scenario is represented as a separate CSV file named after the attack type (e.g. `bruteforce.csv`, `flood.csv`, `malware.csv`, `malformed.csv`, `slowite.csv`) alongside a `legitimate_1w.csv` baseline.
+- ML-ready datasets follow a train/test split naming convention: `train70*.csv` / `test30*.csv` variants with `_reduced` and `_augmented` suffixes indicating class-balance transformations.
+- Categorical features are normalized by converting columns to pandas `category` dtype and replacing them with integer codes via `.astype('category')` followed by `.apply(lambda x: x.cat.codes)` before feeding into sklearn/TensorFlow models.

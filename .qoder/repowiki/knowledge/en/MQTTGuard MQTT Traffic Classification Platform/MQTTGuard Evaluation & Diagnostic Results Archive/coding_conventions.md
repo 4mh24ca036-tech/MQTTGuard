@@ -1,0 +1,4 @@
+- Each evaluation run is isolated in its own timestamped subdirectory named `run_YYYYMMDD_HHMMSS`, keeping multiple runs side-by-side without overwriting.
+- Feature-level diagnostics use a uniform per-feature block containing `null_values`, `distinct_nonnull_values`, `examples`, and a nested `by_dataset` breakdown with matching fields per source CSV.
+- Filter-compatibility tests pair each `.csv` input with a sibling `.json` summary and a `_validation.json` file describing expected field presence.
+- API vs direct-prediction consistency is recorded as one row per mismatching sample with columns for both prediction labels, an equality flag, differing encoded features, and the HTTP status/error from the API call.

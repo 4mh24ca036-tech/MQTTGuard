@@ -1,0 +1,137 @@
+{
+  "capture": {
+    "expected_mqtt_pdu_count": 2,
+    "format": "libpcap 2.4",
+    "linktype": "Ethernet (1)",
+    "packet_count": 5,
+    "sha256": "6f2be83bd5af938be2004913dc02141260542324e0b901a25c101b0297ba41cd",
+    "tcp_data_segment_count": 1,
+    "tcp_handshake_frames": 3,
+    "timestamp_epoch_utc": "2024-01-01T00:00:00Z",
+    "timestamp_precision": "microseconds"
+  },
+  "coalescing": {
+    "dup": 0,
+    "pdu_a_payload_length_bytes": 13,
+    "pdu_a_remaining_length_bytes": 28,
+    "pdu_a_topic_length_bytes": 13,
+    "pdu_a_wire_length_bytes": 30,
+    "pdu_b_payload_length_bytes": 12,
+    "pdu_b_remaining_length_bytes": 26,
+    "pdu_b_topic_length_bytes": 12,
+    "pdu_b_wire_length_bytes": 28,
+    "qos": 0,
+    "retain": 0,
+    "tcp_data_frame": 4,
+    "tcp_payload_length_bytes": 58
+  },
+  "design_reconciliation": {
+    "folder_and_id": "The approved design names fixture FIX-03_tcp_coalesced_pdus with four PDUs (2 PUBLISH + PINGREQ + DISCONNECT). This generation follows the FIX-03 task specification: fixture id/folder FIX-03_multiple_pdus_one_segment with exactly two QoS 0 PUBLISH PDUs in one TCP segment.",
+    "frame_count": "Task requires handshake + one data segment + broker ACK (5 frames). Design's four-frame map omitted the broker ACK; this fixture includes the ACK for correct TCP acknowledgement of the combined payload.",
+    "pdu_content": "Task-mandated synthetic topics/payloads (fixture/alpha + message_alpha, fixture/beta + message_beta) replace the design's dev/1 and dev/2 examples. Raw topic/payload strings are not retained in JSON metadata.",
+    "status": "task_specification_supersedes_design_four_pdu_layout"
+  },
+  "fixture_id": "FIX-03_multiple_pdus_one_segment",
+  "fixture_version": "1.0",
+  "generation_method": "Python 3 standard library handcrafted classic libpcap; Ethernet II, IPv4, TCP, and MQTT 3.1.1 bytes with computed IPv4/TCP checksums; two complete PUBLISH PDUs concatenated in one TCP segment",
+  "network": {
+    "initiator": {
+      "ip_address": "192.0.2.10",
+      "mac_address": "02:00:00:00:00:10",
+      "port": 54321
+    },
+    "responder": {
+      "ip_address": "192.0.2.20",
+      "mac_address": "02:00:00:00:00:20",
+      "port": 1883
+    },
+    "tcp_stream_id": "flow-192.0.2.10:54321-192.0.2.20:1883"
+  },
+  "packet_order": [
+    {
+      "direction": "initiator_to_responder",
+      "frame": 1,
+      "tcp_acknowledgement_number": 0,
+      "tcp_flags": "SYN",
+      "tcp_payload_length_bytes": 0,
+      "tcp_sequence_number": 1000,
+      "timestamp_offset_us": 0
+    },
+    {
+      "direction": "responder_to_initiator",
+      "frame": 2,
+      "tcp_acknowledgement_number": 1001,
+      "tcp_flags": "SYN,ACK",
+      "tcp_payload_length_bytes": 0,
+      "tcp_sequence_number": 5000,
+      "timestamp_offset_us": 5000
+    },
+    {
+      "direction": "initiator_to_responder",
+      "frame": 3,
+      "tcp_acknowledgement_number": 5001,
+      "tcp_flags": "ACK",
+      "tcp_payload_length_bytes": 0,
+      "tcp_sequence_number": 1001,
+      "timestamp_offset_us": 6000
+    },
+    {
+      "direction": "initiator_to_responder",
+      "frame": 4,
+      "mqtt_pdu_count_in_segment": 2,
+      "mqtt_pdu_offsets_bytes": [
+        {
+          "mqtt_message_index": 0,
+          "offset": 0,
+          "packet_type": "PUBLISH",
+          "wire_length_bytes": 30
+        },
+        {
+          "mqtt_message_index": 1,
+          "offset": 30,
+          "packet_type": "PUBLISH",
+          "wire_length_bytes": 28
+        }
+      ],
+      "note": "Single TCP segment carries two complete concatenated MQTT PUBLISH PDUs.",
+      "tcp_acknowledgement_number": 5001,
+      "tcp_flags": "PSH,ACK",
+      "tcp_payload_length_bytes": 58,
+      "tcp_sequence_number": 1001,
+      "timestamp_offset_us": 10000
+    },
+    {
+      "direction": "responder_to_initiator",
+      "frame": 5,
+      "tcp_acknowledgement_number": 1059,
+      "tcp_flags": "ACK",
+      "tcp_payload_length_bytes": 0,
+      "tcp_sequence_number": 5001,
+      "timestamp_offset_us": 15000
+    }
+  ],
+  "privacy": {
+    "note": "Metadata records only protocol fields, flags, lengths, and hashes.",
+    "raw_application_payload_retained_outside_traffic_pcap": false,
+    "raw_credentials_retained": false,
+    "raw_topic_string_retained_in_metadata": false
+  },
+  "python": {
+    "executable": "C:\\Users\\ACER\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "version": "3.13.7"
+  },
+  "tshark": {
+    "availability": "available",
+    "executable": "C:\\Program Files\\Wireshark\\tshark.exe",
+    "version": "TShark (Wireshark) 4.6.9 (v4.6.9-0-g2d548b197c75)."
+  },
+  "tshark_preferences_verified": {
+    "mqtt.desegment": "not present in TShark 4.6.9",
+    "mqtt_preferences_present": [
+      "mqtt.default_version",
+      "mqtt.show_msg_as_text"
+    ],
+    "tcp.desegment_tcp_streams": "TRUE (default)",
+    "tcp.relative_sequence_numbers": "forced FALSE during validation"
+  }
+}

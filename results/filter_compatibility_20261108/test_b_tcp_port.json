@@ -1,0 +1,15 @@
+{
+  "input_file": "mqttguard_test.pcap",
+  "output_csv": "results\\filter_compatibility_20261108\\test_b_tcp_port.csv",
+  "extraction_time_utc": "2026-11-08T19:22:02.344428",
+  "tshark_version": "TShark (Wireshark) 4.6.9 (v4.6.9-0-g2d548b197c75).",
+  "record_count": 70,
+  "extraction_time_seconds": 0.240026,
+  "errors": [],
+  "warnings": [],
+  "validation": {
+    "is_compatible": false,
+    "valid_records": 0,
+    "total_records": 70
+  }
+}

@@ -1,0 +1,1 @@
+`python experiments/train_rf_class_weighted.py --check-only` validates baseline inputs and split without training; running without flags produces a timestamped run directory under `models/rf_class_weighted_experiment/`. The script refuses to overwrite an existing run directory and aborts if any source CSV hash differs from the baseline manifest.

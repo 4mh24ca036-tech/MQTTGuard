@@ -1,0 +1,205 @@
+{
+  "input_file": "mqttguard_test.pcap",
+  "validation_time": "2026-11-08T19:21:59.995623",
+  "total_records": 21,
+  "valid_records": 0,
+  "incompatible_records": 21,
+  "missing_value_stats": {},
+  "unseen_category_stats": {
+    "tcp.flags": [
+      "0x0018"
+    ],
+    "tcp.time_delta": [
+      "0.000000000",
+      "0.000020800",
+      "0.000021300",
+      "0.000024300",
+      "0.000026400",
+      "0.000074600",
+      "0.000084200",
+      "0.000124000",
+      "0.000132500",
+      "0.000176800",
+      "0.000217100",
+      "0.000257400",
+      "0.000302700",
+      "0.000569000",
+      "0.000747800",
+      "0.000772000",
+      "0.000931300",
+      "0.001333200",
+      "12.053120300",
+      "27.028738800",
+      "3.984887800"
+    ],
+    "tcp.len": [
+      "14",
+      "2",
+      "35",
+      "4",
+      "40"
+    ],
+    "mqtt.conack.flags": [
+      "",
+      "0x00"
+    ],
+    "mqtt.conack.flags.reserved": [
+      "",
+      "False"
+    ],
+    "mqtt.conack.flags.sp": [
+      "",
+      "False"
+    ],
+    "mqtt.conack.val": [
+      "",
+      "0"
+    ],
+    "mqtt.conflag.cleansess": [
+      "",
+      "True"
+    ],
+    "mqtt.conflag.passwd": [
+      "",
+      "False"
+    ],
+    "mqtt.conflag.qos": [
+      "",
+      "0"
+    ],
+    "mqtt.conflag.reserved": [
+      "",
+      "False"
+    ],
+    "mqtt.conflag.retain": [
+      "",
+      "False"
+    ],
+    "mqtt.conflag.uname": [
+      "",
+      "False"
+    ],
+    "mqtt.conflag.willflag": [
+      "",
+      "False"
+    ],
+    "mqtt.conflags": [
+      "",
+      "0x02"
+    ],
+    "mqtt.dupflag": [
+      "",
+      "False"
+    ],
+    "mqtt.hdrflags": [
+      "0x10",
+      "0x20",
+      "0x30",
+      "0xc0",
+      "0xd0",
+      "0xe0"
+    ],
+    "mqtt.kalive": [
+      "",
+      "60"
+    ],
+    "mqtt.len": [
+      "0",
+      "12",
+      "2",
+      "33",
+      "38"
+    ],
+    "mqtt.msg": [
+      "",
+      "4d51545447756172642074657374206d657373616765",
+      "54656d70657261747572653a203238"
+    ],
+    "mqtt.msgid": [
+      ""
+    ],
+    "mqtt.msgtype": [
+      "1",
+      "12",
+      "13",
+      "14",
+      "2",
+      "3"
+    ],
+    "mqtt.proto_len": [
+      "",
+      "4"
+    ],
+    "mqtt.protoname": [
+      ""
+    ],
+    "mqtt.qos": [
+      "",
+      "0"
+    ],
+    "mqtt.retain": [
+      "",
+      "False"
+    ],
+    "mqtt.sub.qos": [
+      ""
+    ],
+    "mqtt.suback.qos": [
+      ""
+    ],
+    "mqtt.ver": [
+      "",
+      "4"
+    ],
+    "mqtt.willmsg": [
+      ""
+    ],
+    "mqtt.willmsg_len": [
+      ""
+    ],
+    "mqtt.willtopic": [
+      ""
+    ],
+    "mqtt.willtopic_len": [
+      ""
+    ]
+  },
+  "column_errors": [],
+  "value_errors": [
+    "Unseen categories in tcp.flags: ['0x0018']. These will cause encoding errors.",
+    "Unseen categories in tcp.time_delta: ['0.000000000', '0.000020800', '0.000021300', '0.000024300', '0.000026400', '0.000074600', '0.000084200', '0.000124000', '0.000132500', '0.000176800', '0.000217100', '0.000257400', '0.000302700', '0.000569000', '0.000747800', '0.000772000', '0.000931300', '0.001333200', '12.053120300', '27.028738800', '3.984887800']. These will cause encoding errors.",
+    "Unseen categories in tcp.len: ['14', '2', '35', '4', '40']. These will cause encoding errors.",
+    "Unseen categories in mqtt.conack.flags: ['', '0x00']. These will cause encoding errors.",
+    "Unseen categories in mqtt.conack.flags.reserved: ['', 'False']. These will cause encoding errors.",
+    "Unseen categories in mqtt.conack.flags.sp: ['', 'False']. These will cause encoding errors.",
+    "Unseen categories in mqtt.conack.val: ['', '0']. These will cause encoding errors.",
+    "Unseen categories in mqtt.conflag.cleansess: ['', 'True']. These will cause encoding errors.",
+    "Unseen categories in mqtt.conflag.passwd: ['', 'False']. These will cause encoding errors.",
+    "Unseen categories in mqtt.conflag.qos: ['', '0']. These will cause encoding errors.",
+    "Unseen categories in mqtt.conflag.reserved: ['', 'False']. These will cause encoding errors.",
+    "Unseen categories in mqtt.conflag.retain: ['', 'False']. These will cause encoding errors.",
+    "Unseen categories in mqtt.conflag.uname: ['', 'False']. These will cause encoding errors.",
+    "Unseen categories in mqtt.conflag.willflag: ['', 'False']. These will cause encoding errors.",
+    "Unseen categories in mqtt.conflags: ['', '0x02']. These will cause encoding errors.",
+    "Unseen categories in mqtt.dupflag: ['', 'False']. These will cause encoding errors.",
+    "Unseen categories in mqtt.hdrflags: ['0x10', '0x20', '0x30', '0xc0', '0xd0', '0xe0']. These will cause encoding errors.",
+    "Unseen categories in mqtt.kalive: ['', '60']. These will cause encoding errors.",
+    "Unseen categories in mqtt.len: ['0', '12', '2', '33', '38']. These will cause encoding errors.",
+    "Unseen categories in mqtt.msg: ['', '4d51545447756172642074657374206d657373616765', '54656d70657261747572653a203238']. These will cause encoding errors.",
+    "Unseen categories in mqtt.msgid: ['']. These will cause encoding errors.",
+    "Unseen categories in mqtt.msgtype: ['1', '12', '13', '14', '2', '3']. These will cause encoding errors.",
+    "Unseen categories in mqtt.proto_len: ['', '4']. These will cause encoding errors.",
+    "Unseen categories in mqtt.protoname: ['']. These will cause encoding errors.",
+    "Unseen categories in mqtt.qos: ['', '0']. These will cause encoding errors.",
+    "Unseen categories in mqtt.retain: ['', 'False']. These will cause encoding errors.",
+    "Unseen categories in mqtt.sub.qos: ['']. These will cause encoding errors.",
+    "Unseen categories in mqtt.suback.qos: ['']. These will cause encoding errors.",
+    "Unseen categories in mqtt.ver: ['', '4']. These will cause encoding errors.",
+    "Unseen categories in mqtt.willmsg: ['']. These will cause encoding errors.",
+    "Unseen categories in mqtt.willmsg_len: ['']. These will cause encoding errors.",
+    "Unseen categories in mqtt.willtopic: ['']. These will cause encoding errors.",
+    "Unseen categories in mqtt.willtopic_len: ['']. These will cause encoding errors."
+  ],
+  "warnings": [],
+  "is_compatible": false
+}

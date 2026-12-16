@@ -1,0 +1,32 @@
+{
+  "bruteforce": {
+    "all": 14501,
+    "train": 10159,
+    "test": 4342
+  },
+  "dos": {
+    "all": 130223,
+    "train": 91239,
+    "test": 38984
+  },
+  "flood": {
+    "all": 613,
+    "train": 432,
+    "test": 181
+  },
+  "legitimate": {
+    "all": 11915716,
+    "train": 8340808,
+    "test": 3574908
+  },
+  "malformed": {
+    "all": 10924,
+    "train": 7719,
+    "test": 3205
+  },
+  "slowite": {
+    "all": 9202,
+    "train": 6468,
+    "test": 2734
+  }
+}

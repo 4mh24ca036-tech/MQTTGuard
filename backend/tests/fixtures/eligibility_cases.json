@@ -1,0 +1,70 @@
+{
+  "note": "Shared eligibility fixture. Both backend/tests/test_eligibility.py and dashboard/tests/eligibility.test.mjs assert against these cases, so the Python rules and the TypeScript mirror cannot drift apart.",
+  "cases": [
+    {
+      "name": "mqtt_message_decoded",
+      "values": { "tcp.len": 12, "mqtt.msgtype": 3, "mqtt.conflags": 2 },
+      "expected": "mqtt"
+    },
+    {
+      "name": "zero_payload_tcp_control_segment",
+      "values": { "tcp.len": 0, "mqtt.msgtype": null, "mqtt.conflags": null },
+      "expected": "no_payload"
+    },
+    {
+      "name": "zero_payload_with_blank_mqtt_cells",
+      "values": { "tcp.len": 0, "mqtt.msgtype": "", "mqtt.conflags": "" },
+      "expected": "no_payload"
+    },
+    {
+      "name": "zero_payload_with_fill_token_cells",
+      "values": { "tcp.len": "0", "mqtt.msgtype": "0", "mqtt.conflags": "0.0" },
+      "expected": "no_payload"
+    },
+    {
+      "name": "payload_without_decoded_mqtt",
+      "values": { "tcp.len": 40, "mqtt.msgtype": null, "mqtt.conflags": null },
+      "expected": "payload_without_mqtt"
+    },
+    {
+      "name": "payload_with_only_text_mqtt_field",
+      "values": { "tcp.len": 6, "mqtt.protoname": "MQTT" },
+      "expected": "mqtt"
+    },
+    {
+      "name": "payload_with_hex_flags_only",
+      "values": { "tcp.len": 4, "tcp.flags": "0x00000010" },
+      "expected": "payload_without_mqtt"
+    },
+    {
+      "name": "zero_payload_with_mqtt_evidence",
+      "values": { "tcp.len": 0, "mqtt.msgtype": 1 },
+      "expected": "invalid_mqtt"
+    },
+    {
+      "name": "tcp_length_missing",
+      "values": { "mqtt.msgtype": 3 },
+      "expected": "undetermined"
+    },
+    {
+      "name": "tcp_length_blank",
+      "values": { "tcp.len": "", "mqtt.msgtype": 3 },
+      "expected": "undetermined"
+    },
+    {
+      "name": "tcp_length_not_numeric",
+      "values": { "tcp.len": "n/a", "mqtt.msgtype": 3 },
+      "expected": "undetermined"
+    },
+    {
+      "name": "tcp_length_float_text",
+      "values": { "tcp.len": "0.0", "mqtt.msgtype": null },
+      "expected": "no_payload"
+    },
+    {
+      "name": "mqtt_len_only",
+      "values": { "tcp.len": 30, "mqtt.len": 24 },
+      "expected": "mqtt"
+    }
+  ]
+}

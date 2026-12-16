@@ -1,0 +1,1 @@
+Python scikit-learn (`RandomForestClassifier`, `Pipeline`, `BaseEstimator`/`TransformerMixin`), pandas categorical encoding, numpy memmap for out-of-core feature storage, joblib for model serialization, matplotlib Agg backend for plots, hashlib SHA-256 for input provenance.

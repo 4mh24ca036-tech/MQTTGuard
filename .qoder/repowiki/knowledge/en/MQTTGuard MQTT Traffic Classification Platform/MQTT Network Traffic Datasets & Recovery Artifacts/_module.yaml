@@ -1,0 +1,9 @@
+schema_version: 1
+module_path: datasets
+title: MQTT Network Traffic Datasets & Recovery Artifacts
+scope:
+    - data/
+    - recovery/
+source_files: []
+depends_on: []
+related_to: []

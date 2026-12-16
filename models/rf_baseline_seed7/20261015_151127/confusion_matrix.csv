@@ -1,0 +1,7 @@
+actual_class,bruteforce,dos,flood,legitimate,malformed,slowite
+bruteforce,3549,181,0,254,322,36
+dos,283,30669,0,7863,52,117
+flood,2,1,82,95,0,1
+legitimate,57,82,0,3574758,3,8
+malformed,919,76,0,223,1904,83
+slowite,318,74,0,586,62,1694

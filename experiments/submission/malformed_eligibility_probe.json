@@ -1,0 +1,266 @@
+{
+  "tshark": "TShark (Wireshark) 4.6.9 (v4.6.9-0-g2d548b197c75).",
+  "class_csv_split": [
+    {
+      "file": "bruteforce.csv",
+      "rows": 14501,
+      "zero_payload": 11580,
+      "payload_with_decoded_mqtt": 2921,
+      "payload_without_decoded_mqtt": 0,
+      "undetermined_tcp_len": 0,
+      "rows_with_any_mqtt_cell": 2921,
+      "rule_blind_spots": 0,
+      "msgtype_counts": {
+        "1": 1430,
+        "2": 1430,
+        "3": 55,
+        "14": 2,
+        "8": 2,
+        "9": 2
+      },
+      "tcp_flags_unclassified": {}
+    },
+    {
+      "file": "flood.csv",
+      "rows": 613,
+      "zero_payload": 310,
+      "payload_with_decoded_mqtt": 303,
+      "payload_without_decoded_mqtt": 0,
+      "undetermined_tcp_len": 0,
+      "rows_with_any_mqtt_cell": 303,
+      "rule_blind_spots": 0,
+      "msgtype_counts": {
+        "3": 295,
+        "13": 3,
+        "12": 3,
+        "1": 1,
+        "2": 1
+      },
+      "tcp_flags_unclassified": {}
+    },
+    {
+      "file": "malformed.csv",
+      "rows": 10924,
+      "zero_payload": 7268,
+      "payload_with_decoded_mqtt": 3656,
+      "payload_without_decoded_mqtt": 0,
+      "undetermined_tcp_len": 0,
+      "rows_with_any_mqtt_cell": 3656,
+      "rule_blind_spots": 0,
+      "msgtype_counts": {
+        "3": 1777,
+        "1": 820,
+        "2": 820,
+        "8": 80,
+        "9": 80,
+        "4": 39,
+        "5": 39,
+        "14": 1
+      },
+      "tcp_flags_unclassified": {}
+    },
+    {
+      "file": "slowite.csv",
+      "rows": 9202,
+      "zero_payload": 6146,
+      "payload_with_decoded_mqtt": 2032,
+      "payload_without_decoded_mqtt": 1024,
+      "undetermined_tcp_len": 0,
+      "rows_with_any_mqtt_cell": 2032,
+      "rule_blind_spots": 0,
+      "msgtype_counts": {
+        "1": 1016,
+        "2": 1016
+      },
+      "tcp_flags_unclassified": {
+        "0x00000018": 1024
+      }
+    },
+    {
+      "file": "malaria.csv",
+      "rows": 130223,
+      "zero_payload": 36906,
+      "payload_with_decoded_mqtt": 93317,
+      "payload_without_decoded_mqtt": 0,
+      "undetermined_tcp_len": 0,
+      "rows_with_any_mqtt_cell": 93317,
+      "rule_blind_spots": 0,
+      "msgtype_counts": {
+        "3": 54431,
+        "4": 38841,
+        "1": 15,
+        "2": 15,
+        "14": 15
+      },
+      "tcp_flags_unclassified": {}
+    }
+  ],
+  "malformed_pcap": {
+    "path": "recovery\\mqqset_original\\Data\\PCAP\\malformed.pcap",
+    "frames": 10924,
+    "zero_payload": 7268,
+    "payload_with_decoded_mqtt": 3656,
+    "payload_without_decoded_mqtt": 0,
+    "wireshark_malformed_flag": 0,
+    "wireshark_malformed_flag_with_payload": 0,
+    "undecoded_payload_tcp_flags": {}
+  },
+  "golden_fixtures": {
+    "FIX-01_normal_connect_publish": {
+      "frames": 7,
+      "zero_payload": 3,
+      "payload_with_decoded_mqtt": 4,
+      "payload_without_decoded_mqtt": 0,
+      "wireshark_malformed_flag": 0,
+      "wireshark_malformed_flag_with_payload": 0,
+      "undecoded_payload_tcp_flags": {}
+    },
+    "FIX-02_tcp_fragmented_pdu": {
+      "frames": 6,
+      "zero_payload": 4,
+      "payload_with_decoded_mqtt": 1,
+      "payload_without_decoded_mqtt": 1,
+      "wireshark_malformed_flag": 0,
+      "wireshark_malformed_flag_with_payload": 0,
+      "undecoded_payload_tcp_flags": {
+        "0x0010": 1
+      }
+    },
+    "FIX-03_multiple_pdus_one_segment": {
+      "frames": 5,
+      "zero_payload": 4,
+      "payload_with_decoded_mqtt": 1,
+      "payload_without_decoded_mqtt": 0,
+      "wireshark_malformed_flag": 0,
+      "wireshark_malformed_flag_with_payload": 0,
+      "undecoded_payload_tcp_flags": {}
+    }
+  },
+  "boundary_cases": [
+    {
+      "case": "truncated_connect",
+      "payload_bytes": 8,
+      "frames_seen_with_tcp_filter": 1,
+      "frames_extracted_with_default_mqtt_filter": 0,
+      "payload_with_decoded_mqtt": 0,
+      "payload_without_decoded_mqtt": 1,
+      "wireshark_malformed_flag": 0,
+      "msgtype_read_by_tshark": []
+    },
+    {
+      "case": "random_bytes",
+      "payload_bytes": 16,
+      "frames_seen_with_tcp_filter": 1,
+      "frames_extracted_with_default_mqtt_filter": 0,
+      "payload_with_decoded_mqtt": 0,
+      "payload_without_decoded_mqtt": 1,
+      "wireshark_malformed_flag": 0,
+      "msgtype_read_by_tshark": []
+    },
+    {
+      "case": "http_text_on_1883",
+      "payload_bytes": 18,
+      "frames_seen_with_tcp_filter": 1,
+      "frames_extracted_with_default_mqtt_filter": 0,
+      "payload_with_decoded_mqtt": 0,
+      "payload_without_decoded_mqtt": 1,
+      "wireshark_malformed_flag": 0,
+      "msgtype_read_by_tshark": []
+    },
+    {
+      "case": "reserved_msgtype_zero",
+      "payload_bytes": 2,
+      "frames_seen_with_tcp_filter": 1,
+      "frames_extracted_with_default_mqtt_filter": 1,
+      "payload_with_decoded_mqtt": 1,
+      "payload_without_decoded_mqtt": 0,
+      "wireshark_malformed_flag": 0,
+      "msgtype_read_by_tshark": [
+        "0"
+      ]
+    },
+    {
+      "case": "bad_protocol_name",
+      "payload_bytes": 12,
+      "frames_seen_with_tcp_filter": 1,
+      "frames_extracted_with_default_mqtt_filter": 0,
+      "payload_with_decoded_mqtt": 0,
+      "payload_without_decoded_mqtt": 1,
+      "wireshark_malformed_flag": 0,
+      "msgtype_read_by_tshark": []
+    }
+  ],
+  "end_to_end_malformed_csv": {
+    "total_records": 10924,
+    "classified_records": 3656,
+    "not_eligible_records": 7268,
+    "rejected_records": 0,
+    "error_records": 0,
+    "accounting_identity_holds": true,
+    "eligibility_counts": {
+      "mqtt": 3656,
+      "no_payload": 7268,
+      "payload_without_mqtt": 0,
+      "invalid_mqtt": 0,
+      "undetermined": 0
+    },
+    "prediction_counts": {
+      "bruteforce": 6,
+      "dos": 4,
+      "flood": 0,
+      "legitimate": 0,
+      "malformed": 3614,
+      "slowite": 32
+    },
+    "ineligible_prediction_counts": {
+      "bruteforce": 2814,
+      "dos": 203,
+      "flood": 0,
+      "legitimate": 786,
+      "malformed": 3309,
+      "slowite": 156
+    },
+    "record_rows_present": 10924,
+    "not_eligible_rows_kept_with_prediction": 7268,
+    "not_eligible_sample": [
+      {
+        "row_number": 1,
+        "eligibility": "no_payload",
+        "prediction": "bruteforce",
+        "status": "not_eligible"
+      },
+      {
+        "row_number": 2,
+        "eligibility": "no_payload",
+        "prediction": "malformed",
+        "status": "not_eligible"
+      },
+      {
+        "row_number": 3,
+        "eligibility": "no_payload",
+        "prediction": "malformed",
+        "status": "not_eligible"
+      }
+    ],
+    "classified_sample": [
+      {
+        "row_number": 4,
+        "eligibility": "mqtt",
+        "prediction": "malformed",
+        "status": "classified"
+      },
+      {
+        "row_number": 5,
+        "eligibility": "mqtt",
+        "prediction": "malformed",
+        "status": "classified"
+      },
+      {
+        "row_number": 7,
+        "eligibility": "mqtt",
+        "prediction": "malformed",
+        "status": "classified"
+      }
+    ]
+  }
+}

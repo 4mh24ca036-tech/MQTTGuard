@@ -1,0 +1,1 @@
+Python + scikit-learn Random Forest for modeling; FastAPI for inference serving; React for the dashboard; TShark/Wireshark for PCAP feature extraction; Mosquitto as the test MQTT broker; fixtures include a `.pcap` capture and broker config.

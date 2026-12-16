@@ -1,0 +1,49 @@
+{
+  "classes": {
+    "legitimate": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "support": 0
+    },
+    "slowite": {
+      "precision": 0.9421487603305785,
+      "recall": 0.57,
+      "f1_score": 0.7102803738317757,
+      "support": 200
+    },
+    "dos": {
+      "precision": 0.8764044943820225,
+      "recall": 0.78,
+      "f1_score": 0.8253968253968254,
+      "support": 200
+    },
+    "malformed": {
+      "precision": 0.9402985074626866,
+      "recall": 0.63,
+      "f1_score": 0.7544910179640718,
+      "support": 200
+    },
+    "flood": {
+      "precision": 1.0,
+      "recall": 0.51,
+      "f1_score": 0.6754966887417219,
+      "support": 200
+    },
+    "bruteforce": {
+      "precision": 0.6951219512195121,
+      "recall": 0.855,
+      "f1_score": 0.7668161434977577,
+      "support": 200
+    }
+  },
+  "accuracy": 0.669,
+  "macro_avg": {
+    "precision": 0.7423289522324666,
+    "recall": 0.5575,
+    "f1_score": 0.6220801749053587,
+    "support": 1000
+  },
+  "balanced_accuracy": 0.6689999999999999,
+  "metric_scope": "All sampled rows. API errors and invalid records count as incorrect predictions for their expected class."
+}

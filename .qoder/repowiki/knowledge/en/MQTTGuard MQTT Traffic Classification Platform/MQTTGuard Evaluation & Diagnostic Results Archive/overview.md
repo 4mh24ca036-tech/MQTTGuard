@@ -1,0 +1,1 @@
+Read-only archive of evaluation artifacts, feature-compatibility diagnostics, and preprocessing consistency reports produced by MQTTGuard's model validation and diagnostic scripts.

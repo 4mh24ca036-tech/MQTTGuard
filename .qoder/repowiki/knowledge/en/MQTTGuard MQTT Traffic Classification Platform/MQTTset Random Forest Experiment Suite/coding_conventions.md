@@ -1,0 +1,3 @@
+- Experiment runs create a timestamped subdirectory under `models/*/run_<YYYYMMDD_HHMMSS>/` containing `run_config.json`, `random_forest.joblib`, `preprocessing.joblib`, `frozen_pipeline.joblib`, `classification_report.{csv,json}`, `confusion_matrix.csv`, and `metrics.json`.
+- Baseline reproducibility is enforced by preflight checks on dataset_manifest.json SHA-256s, split_indices.npz partition validity, and preprocessing.artifact category ordering before any training occurs.
+- Large encoded feature matrices are streamed from CSV via pandas chunksize into numpy.memmap files under a temporary staging directory, which is atomically moved into place only after successful completion.

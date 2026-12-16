@@ -1,0 +1,1 @@
+Single-page React dashboard for inspecting MQTT traffic features, submitting live predictions, and running batch analysis against a local FastAPI inference backend.

@@ -1,0 +1,26 @@
+{
+  "source": "models/rf_baseline_seed7/20261015_151127",
+  "evaluation": "Original saved 70/30 held-out test evaluation",
+  "accuracy": 0.9967723903349397,
+  "macro_f1": 0.7764377696648362,
+  "balanced_accuracy": 0.7117910147940766,
+  "classes": [
+    { "name": "bruteforce", "precision": 0.6920826833073322, "recall": 0.8173652694610778, "f1": 0.7495248152059134, "support": 4342 },
+    { "name": "dos", "precision": 0.9866808223144484, "recall": 0.7867073671249744, "f1": 0.8754192415830562, "support": 38984 },
+    { "name": "flood", "precision": 1.0, "recall": 0.4530386740331492, "f1": 0.623574144486692, "support": 181 },
+    { "name": "legitimate", "precision": 0.9974828246942683, "recall": 0.9999580408782548, "f1": 0.9987188991500816, "support": 3574908 },
+    { "name": "malformed", "precision": 0.8126333760136577, "recall": 0.5940717628705148, "f1": 0.6863734679163662, "support": 3205 },
+    { "name": "slowite", "precision": 0.8736462093862816, "recall": 0.6196049743964887, "f1": 0.7250160496469078, "support": 2734 }
+  ],
+  "confusion_matrix": {
+    "labels": ["bruteforce", "dos", "flood", "legitimate", "malformed", "slowite"],
+    "rows": [
+      [3549, 181, 0, 254, 322, 36],
+      [283, 30669, 0, 7863, 52, 117],
+      [2, 1, 82, 95, 0, 1],
+      [57, 82, 0, 3574758, 3, 8],
+      [919, 76, 0, 223, 1904, 83],
+      [318, 74, 0, 586, 62, 1694]
+    ]
+  }
+}
